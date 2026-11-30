@@ -45,9 +45,9 @@
 ## EPIC B — Moteur (`packages/engine`)
 ### Sprint 1 — v0.1.0 · Cœur du moteur
 **Objectif** : un moteur pur et déterministe qui exécute des événements à choix.
-- [ ] (P1) `content-schema` : schémas zod (pack, stats, monnaies, power tiers, personnages, variantes, formes, événements)
-- [ ] (P1) PRNG avec seed (`sfc32`) + sérialisation de son état
-- [ ] (P1) `GameState` + `step(state, action, ctx)` (temps et aléa injectés)
+- [x] (P1) `content-schema` : schémas zod (pack, stats, monnaies, power tiers, personnages, variantes, formes, événements)
+- [x] (P1) PRNG avec seed (`sfc32`) + sérialisation de son état
+- [~] (P1) `GameState` + `step(state, action, ctx)` (temps et aléa injectés). *État, sérialisation et hash faits ; `step` arrive avec le sélecteur d'événements*
 - [ ] (P1) DSL de conditions : tokenizer → parseur (Pratt) → compilation en fonctions. Tests sur 40+ expressions
 - [ ] (P1) Effets : `set_flag`, `stat_add`, `give`, `goto`, `roll_table`, `divergence`, `relation_add`
 - [ ] (P1) Sélecteur d'événements (pré-index par mode, lieu et âge, puis DSL, poids, cooldown)

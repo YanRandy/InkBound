@@ -1,5 +1,13 @@
-/** Version du moteur, stockée dans chaque sauvegarde (migrations futures). */
-export const ENGINE_VERSION = '0.0.0';
-
 export { Rng, seedFromString } from './core/rng.js';
 export type { RngState, WeightedEntry } from './core/rng.js';
+
+export {
+  ENGINE_VERSION,
+  SaveVersionError,
+  canonicalJson,
+  createGameState,
+  deserializeState,
+  serializeState,
+  stateHash,
+} from './core/state.js';
+export type { EventLogEntry, GameModeId, GameState, NewGameParams } from './core/state.js';
