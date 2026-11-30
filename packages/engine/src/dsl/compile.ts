@@ -7,6 +7,15 @@ export type DslValue = number | string | boolean | undefined | readonly DslValue
 export interface DslContext {
   /** Lit un chemin, ex. `stat.soul`, `flag.awakened`, `mode`. */
   resolve(path: string): DslValue;
+  /** Fonctions qui dépendent du contexte (ex. `has('objet')` lit l'inventaire de la partie). */
+  readonly fns?: Readonly<Record<string, DslFn>>;
+}
+
+export interface CompileOptions {
+  /** Fonctions fixes, ajoutées aux fonctions intégrées. */
+  readonly fns?: Readonly<Record<string, DslFn>>;
+  /** Noms des fonctions fournies par le contexte à l'évaluation (`DslContext.fns`). */
+  readonly contextFns?: readonly string[];
 }
 
 export type DslFn = (...args: DslValue[]) => DslValue;
@@ -54,7 +63,12 @@ function compare(op: string, a: DslValue, b: DslValue): boolean {
 
 type Compiled = (ctx: DslContext) => DslValue;
 
-function build(n: Node, fns: Readonly<Record<string, DslFn>>): Compiled {
+function build(
+  n: Node,
+  fns: Readonly<Record<string, DslFn>>,
+  contextFns: ReadonlySet<string> = new Set(),
+): Compiled {
+  const b = (x: Node) => build(x, fns, contextFns);
   switch (n.k) {
     case 'lit': {
       const v = n.v;
@@ -65,42 +79,48 @@ function build(n: Node, fns: Readonly<Record<string, DslFn>>): Compiled {
       return (ctx) => ctx.resolve(p);
     }
     case 'list': {
-      const items = n.items.map((x) => build(x, fns));
+      const items = n.items.map(b);
       return (ctx) => items.map((f) => f(ctx));
     }
     case 'call': {
-      const fn = fns[n.fn];
-      if (!fn) throw new DslRuntimeError(`fonction inconnue « ${n.fn} »`);
-      const args = n.args.map((x) => build(x, fns));
-      return (ctx) => fn(...args.map((f) => f(ctx)));
+      const name = n.fn;
+      const args = n.args.map(b);
+      const fixed = fns[name];
+      if (fixed) return (ctx) => fixed(...args.map((f) => f(ctx)));
+      if (!contextFns.has(name)) throw new DslRuntimeError(`fonction inconnue « ${name} »`);
+      return (ctx) => {
+        const fn = ctx.fns?.[name];
+        if (!fn) throw new DslRuntimeError(`le contexte ne fournit pas la fonction « ${name} »`);
+        return fn(...args.map((f) => f(ctx)));
+      };
     }
     case 'not': {
-      const e = build(n.e, fns);
+      const e = b(n.e);
       return (ctx) => !truthy(e(ctx));
     }
     case 'neg': {
-      const e = build(n.e, fns);
+      const e = b(n.e);
       return (ctx) => -num(e(ctx));
     }
     case 'and': {
-      const l = build(n.l, fns);
-      const r = build(n.r, fns);
+      const l = b(n.l);
+      const r = b(n.r);
       return (ctx) => truthy(l(ctx)) && truthy(r(ctx));
     }
     case 'or': {
-      const l = build(n.l, fns);
-      const r = build(n.r, fns);
+      const l = b(n.l);
+      const r = b(n.r);
       return (ctx) => truthy(l(ctx)) || truthy(r(ctx));
     }
     case 'cmp': {
-      const l = build(n.l, fns);
-      const r = build(n.r, fns);
+      const l = b(n.l);
+      const r = b(n.r);
       const op = n.op;
       return (ctx) => compare(op, l(ctx), r(ctx));
     }
     case 'arith': {
-      const l = build(n.l, fns);
-      const r = build(n.r, fns);
+      const l = b(n.l);
+      const r = b(n.r);
       switch (n.op) {
         case '+':
           return (ctx) => num(l(ctx)) + num(r(ctx));
@@ -124,17 +144,17 @@ function build(n: Node, fns: Readonly<Record<string, DslFn>>): Compiled {
       break;
     }
     case 'between': {
-      const e = build(n.e, fns);
-      const lo = build(n.lo, fns);
-      const hi = build(n.hi, fns);
+      const e = b(n.e);
+      const lo = b(n.lo);
+      const hi = b(n.hi);
       return (ctx) => {
         const v = e(ctx);
         return compare('>=', v, lo(ctx)) && compare('<=', v, hi(ctx));
       };
     }
     case 'in': {
-      const e = build(n.e, fns);
-      const list = build(n.list, fns);
+      const e = b(n.e);
+      const list = b(n.list);
       return (ctx) => {
         const l = list(ctx);
         if (!Array.isArray(l)) throw new DslRuntimeError('`in` attend une liste [ … ]');
@@ -160,12 +180,9 @@ export interface CompiledExpr {
  * Compile une expression une seule fois (au chargement du pack) en fonctions JS.
  * Aucun `eval`, aucun `new Function`.
  */
-export function compileExpr(
-  source: string,
-  extraFns: Readonly<Record<string, DslFn>> = {},
-): CompiledExpr {
+export function compileExpr(source: string, options: CompileOptions = {}): CompiledExpr {
   const ast = parse(source);
-  const fn = build(ast, { ...BUILTINS, ...extraFns });
+  const fn = build(ast, { ...BUILTINS, ...options.fns }, new Set(options.contextFns ?? []));
   const paths: ReadonlySet<string> = collectPaths(ast);
   return {
     source,

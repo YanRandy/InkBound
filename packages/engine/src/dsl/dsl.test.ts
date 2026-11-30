@@ -135,8 +135,15 @@ describe('DSL — between / in / fonctions', () => {
   });
 
   it('fonctions supplémentaires fournies par le moteur', () => {
-    const e = compileExpr("has('liquor_worm')", { has: (k) => k === 'liquor_worm' });
+    const e = compileExpr("has('liquor_worm')", { fns: { has: (k) => k === 'liquor_worm' } });
     expect(e.test(ctx)).toBe(true);
+  });
+
+  it('fonctions fournies par le contexte à l’évaluation', () => {
+    const e = compileExpr("has('liquor_worm')", { contextFns: ['has'] });
+    expect(e.test({ resolve: () => undefined, fns: { has: () => true } })).toBe(true);
+    expect(e.test({ resolve: () => undefined, fns: { has: () => false } })).toBe(false);
+    expect(() => e.test({ resolve: () => undefined })).toThrow(DslRuntimeError);
   });
 
   it('fonction inconnue → erreur dès la compilation', () => {
