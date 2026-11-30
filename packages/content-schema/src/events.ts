@@ -35,6 +35,8 @@ export const GameEvent = z.object({
   /** Événement unique dans une partie. */
   once: z.boolean().default(false),
   text: I18nKey,
+  /** Personnage qui parle (son portrait s'affiche à côté du texte). */
+  speaker: ContentKey.optional(),
   choices: z.array(Choice).min(1),
   source: SourceRef.optional(),
 });

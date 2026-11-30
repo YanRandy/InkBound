@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { Appearance } from './appearance.js';
 import { ContentKey, I18nKey, PullClass, SourceRef, UniversalStar } from './common.js';
 
 export const CharacterCategory = z.enum([
@@ -86,6 +87,8 @@ export const Character = z.object({
   entity: z.string().optional(),
   category: CharacterCategory,
   isCollective: z.boolean().default(false),
+  /** Apparence (décrite par l'IA, relue par l'admin) : sert au portrait 3D. */
+  appearance: Appearance.optional(),
   variants: z.array(CharacterVariant).min(1),
 });
 export type Character = z.infer<typeof Character>;

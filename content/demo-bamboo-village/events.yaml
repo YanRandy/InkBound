@@ -34,6 +34,7 @@ events:
         }
 
   - key: demo.ev.granny_tea
+    speaker: granny_su
     modes: [life]
     cooldown: 3
     when: turn between 4 and 14
@@ -94,6 +95,7 @@ events:
           - { type: stat_add, stat: luck, amount: 3 }
 
   - key: demo.ev.meet_rival
+    speaker: xiao_long
     modes: [life]
     once: true
     when: turn between 6 and 15
@@ -156,6 +158,7 @@ events:
         }
 
   - key: demo.ev.master_test
+    speaker: master_hu
     modes: [life]
     once: true
     weight: 200
@@ -174,6 +177,7 @@ events:
         }
 
   - key: demo.ev.master_trial
+    speaker: master_hu
     modes: [life]
     when: 'false'
     text: demo.ev.master_trial.text
@@ -191,6 +195,7 @@ events:
         }
 
   - key: demo.ev.training
+    speaker: master_hu
     modes: [life]
     weight: 150
     when: flag.disciple
@@ -252,6 +257,7 @@ events:
       - { id: leave, text: demo.ev.market.leave }
 
   - key: demo.ev.bandit_raid
+    speaker: hill_bandits
     modes: [life]
     cooldown: 8
     weight: 120
@@ -287,6 +293,7 @@ events:
         }
 
   - key: demo.ev.black_kite_offer
+    speaker: black_kite
     modes: [life]
     once: true
     weight: 200
@@ -306,6 +313,7 @@ events:
         }
 
   - key: demo.ev.panda_grove
+    speaker: giant_panda
     modes: [life]
     cooldown: 6
     when: turn >= 7
@@ -323,6 +331,7 @@ events:
         }
 
   - key: demo.ev.mist_fox
+    speaker: mist_fox
     modes: [life]
     once: true
     weight: 300
@@ -354,6 +363,7 @@ events:
         }
 
   - key: demo.ev.illness
+    speaker: lin
     modes: [life]
     cooldown: 5
     weight: 80

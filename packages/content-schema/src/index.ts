@@ -7,3 +7,4 @@ export * from './events.js';
 export * from './gacha.js';
 export * from './pack.js';
 export * from './theme.js';
+export * from './appearance.js';

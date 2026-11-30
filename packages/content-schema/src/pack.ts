@@ -81,7 +81,10 @@ export const ContentPack = z
     }
 
     // Références des événements
+    const characterKeys = new Set(p.characters.map((c) => c.key));
     for (const ev of p.events) {
+      if (ev.speaker && !characterKeys.has(ev.speaker))
+        issue(`${ev.key} : personnage qui parle inconnu « ${ev.speaker} »`);
       for (const ch of ev.choices) {
         for (const ef of ch.effects) {
           if (ef.type === 'goto' && !eventKeys.has(ef.event))

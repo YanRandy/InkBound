@@ -2,6 +2,23 @@
 characters:
   - key: mei
     category: mc
+    appearance:
+      {
+        sex: female,
+        age: 16,
+        build: slim,
+        origin: { asian: 1 },
+        skinTone: fair,
+        hairColor: black,
+        hairLength: long,
+        hairStyle: twin_buns,
+        fringe: full,
+        eyeColor: green,
+        expression: smile,
+        outfit: { kind: hanfu, color: jade, trim: gold, sash: red },
+        accessories: [hairpin],
+        accentColor: pink,
+      }
     variants:
       - key: mei.village
         name: demo.char.mei.village
@@ -31,6 +48,23 @@ characters:
 
   - key: master_hu
     category: main
+    appearance:
+      {
+        sex: male,
+        age: 72,
+        build: slim,
+        origin: { asian: 1 },
+        skinTone: light,
+        hairColor: white,
+        hairLength: medium,
+        hairStyle: topknot,
+        fringe: none,
+        eyeColor: grey,
+        brows: thick,
+        facialHair: long_beard,
+        expression: stern,
+        outfit: { kind: robe, color: grey, trim: navy, sash: brown },
+      }
     variants:
       - key: master_hu.hermit
         name: demo.char.master_hu
@@ -45,6 +79,25 @@ characters:
 
   - key: bao
     category: main
+    appearance:
+      {
+        sex: male,
+        age: 38,
+        build: muscular,
+        height: tall,
+        origin: { asian: 1 },
+        skinTone: tan,
+        hairColor: black,
+        hairLength: short,
+        hairStyle: topknot,
+        fringe: none,
+        eyeColor: brown,
+        brows: thick,
+        facialHair: beard,
+        expression: smile,
+        outfit: { kind: rags, color: brown, trim: beige },
+        accessories: [scar],
+      }
     variants:
       - key: bao.smith
         name: demo.char.bao
@@ -61,6 +114,23 @@ characters:
 
   - key: lin
     category: main
+    appearance:
+      {
+        sex: female,
+        age: 27,
+        build: slim,
+        origin: { asian: 1 },
+        skinTone: porcelain,
+        hairColor: dark_brown,
+        hairLength: very_long,
+        hairStyle: ponytail,
+        fringe: parted,
+        eyeColor: hazel,
+        expression: smile,
+        outfit: { kind: hanfu, color: white, trim: teal, sash: teal },
+        accessories: [earrings],
+        accentColor: teal,
+      }
     variants:
       - key: lin.healer
         name: demo.char.lin
@@ -76,6 +146,22 @@ characters:
 
   - key: zhu
     category: secondary
+    appearance:
+      {
+        sex: male,
+        age: 45,
+        build: heavy,
+        origin: { asian: 1 },
+        skinTone: light,
+        hairColor: dark_brown,
+        hairLength: short,
+        hairStyle: bun,
+        fringe: none,
+        eyeColor: brown,
+        facialHair: mustache,
+        expression: smirk,
+        outfit: { kind: noble, color: gold, trim: crimson, sash: crimson },
+      }
     variants:
       - key: zhu.merchant
         name: demo.char.zhu
@@ -91,6 +177,23 @@ characters:
 
   - key: xiao_long
     category: secondary
+    appearance:
+      {
+        sex: male,
+        age: 13,
+        build: athletic,
+        height: short,
+        origin: { asian: 1 },
+        skinTone: light,
+        hairColor: black,
+        hairLength: short,
+        hairStyle: spiky,
+        fringe: full,
+        eyeColor: amber,
+        brows: thick,
+        expression: smirk,
+        outfit: { kind: hanfu, color: blue, trim: white, sash: navy },
+      }
     variants:
       - key: xiao_long.rival
         name: demo.char.xiao_long
@@ -107,6 +210,24 @@ characters:
 
   - key: granny_su
     category: npc
+    appearance:
+      {
+        sex: female,
+        age: 70,
+        build: heavy,
+        height: short,
+        origin: { asian: 1 },
+        skinTone: medium,
+        hairColor: grey,
+        hairLength: short,
+        hairStyle: bun,
+        fringe: parted,
+        eyeColor: brown,
+        brows: thin,
+        expression: smile,
+        outfit: { kind: hanfu, color: purple, trim: beige, sash: jade },
+        accessories: [earrings],
+      }
     variants:
       - key: granny_su.tea_house
         name: demo.char.granny_su
@@ -120,6 +241,22 @@ characters:
 
   - key: ferryman_wen
     category: npc
+    appearance:
+      {
+        sex: male,
+        age: 55,
+        build: average,
+        origin: { asian: 1 },
+        skinTone: tan,
+        hairColor: grey,
+        hairLength: medium,
+        hairStyle: ponytail,
+        fringe: none,
+        eyeColor: black,
+        facialHair: goatee,
+        expression: neutral,
+        outfit: { kind: rags, color: teal, trim: brown },
+      }
     variants:
       - key: ferryman_wen.river
         name: demo.char.ferryman_wen
@@ -133,6 +270,25 @@ characters:
 
   - key: black_kite
     category: antagonist
+    appearance:
+      {
+        sex: male,
+        age: 34,
+        build: athletic,
+        height: tall,
+        origin: { asian: 1 },
+        skinTone: olive,
+        hairColor: black,
+        hairLength: long,
+        hairStyle: ponytail,
+        fringe: side,
+        eyeColor: red,
+        brows: thick,
+        expression: stern,
+        outfit: { kind: armor, color: black, trim: crimson },
+        accessories: [eyepatch, scar],
+        accentColor: crimson,
+      }
     variants:
       - key: black_kite.chief
         name: demo.char.black_kite
@@ -147,6 +303,22 @@ characters:
 
   - key: hill_bandits
     category: fodder_unit
+    appearance:
+      {
+        sex: male,
+        age: 30,
+        build: average,
+        origin: { asian: 1 },
+        skinTone: tan,
+        hairColor: dark_brown,
+        hairLength: medium,
+        hairStyle: loose,
+        fringe: side,
+        eyeColor: brown,
+        facialHair: beard,
+        expression: smirk,
+        outfit: { kind: rags, color: brown, trim: grey },
+      }
     isCollective: true
     variants:
       - key: hill_bandits.band
@@ -161,6 +333,18 @@ characters:
 
   - key: giant_panda
     category: beast
+    appearance:
+      {
+        kind: creature,
+        sex: other,
+        age: 8,
+        origin: { asian: 1 },
+        skinTone: fair,
+        hairColor: white,
+        hairLength: short,
+        eyeColor: black,
+        outfit: { kind: rags, color: black, trim: white },
+      }
     variants:
       - key: giant_panda.grove
         name: demo.char.giant_panda
@@ -175,6 +359,18 @@ characters:
 
   - key: mist_fox
     category: beast
+    appearance:
+      {
+        kind: creature,
+        sex: female,
+        age: 24,
+        origin: { asian: 1 },
+        skinTone: porcelain,
+        hairColor: white,
+        hairLength: long,
+        eyeColor: gold,
+        outfit: { kind: robe, color: white, trim: silver },
+      }
     variants:
       - key: mist_fox.spirit
         name: demo.char.mist_fox
