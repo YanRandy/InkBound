@@ -2,6 +2,7 @@
 # Sert à tester le moteur sans dépendre d'une extraction.
 meta:
   slug: demo_bamboo
+  title: demo.pack.title
   version: 0.1.0
   book: null
   defaultLocale: fr
@@ -28,6 +29,17 @@ currencies:
   - { key: bamboo_slip, role: pull_ticket_standard, label: demo.cur.bamboo_slip }
   - { key: shard, role: exchange, label: demo.cur.shard }
   - { key: herb, role: training, label: demo.cur.herb }
+
+flags:
+  - { key: rebel, label: demo.flag.rebel }
+  - { key: rivalry, label: demo.flag.rivalry }
+  - { key: awakened, label: demo.flag.awakened }
+  - { key: mundane, label: demo.flag.mundane }
+  - { key: no_master, label: demo.flag.no_master, visible: false }
+  - { key: disciple, label: demo.flag.disciple }
+  - { key: hero, label: demo.flag.hero }
+  - { key: outlaw, label: demo.flag.outlaw }
+  - { key: fox_blessing, label: demo.flag.fox_blessing }
 
 tables:
   - key: family

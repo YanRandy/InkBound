@@ -30,3 +30,14 @@ export const CurrencyDef = z.object({
   icon: z.string().optional(),
 });
 export type CurrencyDef = z.infer<typeof CurrencyDef>;
+
+/**
+ * Drapeau déclaré par le livre. Seuls les drapeaux déclarés `visible` apparaissent
+ * au joueur (bilan, codex) ; les autres restent techniques.
+ */
+export const FlagDef = z.object({
+  key: ContentKey,
+  label: I18nKey,
+  visible: z.boolean().default(true),
+});
+export type FlagDef = z.infer<typeof FlagDef>;

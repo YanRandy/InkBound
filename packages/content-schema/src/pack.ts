@@ -1,13 +1,15 @@
 import { z } from 'zod';
-import { ContentKey } from './common.js';
+import { ContentKey, I18nKey } from './common.js';
 import { PowerSystem } from './power.js';
-import { CurrencyDef, StatDef } from './registry.js';
+import { CurrencyDef, FlagDef, StatDef } from './registry.js';
 import { Character } from './characters.js';
 import { Artifact } from './artifacts.js';
 import { GameEvent, RollTable } from './events.js';
 
 export const PackMeta = z.object({
   slug: ContentKey,
+  /** Titre affiché du pack (clé de traduction). */
+  title: I18nKey,
   /** Version SemVer du contenu. */
   version: z.string().regex(/^\d+\.\d+\.\d+$/),
   /** Livre source (null pour un pack de démo). */
@@ -22,6 +24,7 @@ export const ContentPack = z
     power: PowerSystem,
     stats: z.array(StatDef).min(1),
     currencies: z.array(CurrencyDef).min(1),
+    flags: z.array(FlagDef).default([]),
     characters: z.array(Character).min(1),
     artifacts: z.array(Artifact).default([]),
     events: z.array(GameEvent).default([]),
@@ -34,6 +37,7 @@ export const ContentPack = z
     const eventKeys = new Set(p.events.map((e) => e.key));
     const tableKeys = new Set(p.tables.map((t) => t.key));
     const currencyKeys = new Set(p.currencies.map((c) => c.key));
+    const flagKeys = new Set(p.flags.map((f) => f.key));
 
     // Exactement un MC
     const mcs = p.characters.filter((c) => c.category === 'mc');
@@ -81,6 +85,9 @@ export const ContentPack = z
             issue(`${ev.key} : goto vers « ${ef.event} » inconnu`);
           if (ef.type === 'stat_add' && !statKeys.has(ef.stat))
             issue(`${ev.key} : stat inconnue « ${ef.stat} »`);
+          if (ef.type === 'set_flag' && flagKeys.size > 0 && !flagKeys.has(ef.flag)) {
+            issue(`${ev.key} : drapeau non déclaré « ${ef.flag} »`);
+          }
           if (ef.type === 'roll_table' && !tableKeys.has(ef.table))
             issue(`${ev.key} : table inconnue « ${ef.table} »`);
           if (ef.type === 'currency_add' && !currencyKeys.has(ef.currency)) {

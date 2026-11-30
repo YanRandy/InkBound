@@ -13,7 +13,7 @@ import { createGameState, stateHash, type GameState } from './state.js';
 
 function rawPack() {
   return {
-    meta: { slug: 'test_pack', version: '0.1.0', book: null },
+    meta: { slug: 'test_pack', title: 't.pack', version: '0.1.0', book: null },
     power: { tiers: [{ key: 'novice', label: 't.novice', ord: 0, star: 1, powerIndex: 1 }] },
     stats: [
       { key: 'body', label: 's.body' },

@@ -1,4 +1,6 @@
 # Textes FR du pack de démo. Clé = valeur. {placeholders} réservés pour plus tard.
+demo.pack.title: Le Village de Bambou
+
 demo.tier.villager: Villageois
 demo.tier.apprentice: Apprenti
 demo.tier.adept: Adepte
@@ -17,6 +19,16 @@ demo.cur.lantern: Lanterne de vœu
 demo.cur.bamboo_slip: Lamelle de bambou
 demo.cur.shard: Éclat d'échange
 demo.cur.herb: Herbe médicinale
+
+demo.flag.rebel: Esprit rebelle
+demo.flag.rivalry: Rival juré
+demo.flag.awakened: Souffle éveillé
+demo.flag.mundane: Vie simple
+demo.flag.no_master: Sans maître
+demo.flag.disciple: Disciple de Maître Hu
+demo.flag.hero: Héros du village
+demo.flag.outlaw: Hors-la-loi
+demo.flag.fox_blessing: Bénédiction du renard
 
 demo.char.mei.village: Mei — Fille du village
 demo.char.mei.festival: Mei — Nuit des lanternes

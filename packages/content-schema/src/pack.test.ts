@@ -11,7 +11,7 @@ import {
 /** Mini pack valide (Village de Bambou, sans lien avec un livre). */
 function validPack() {
   return {
-    meta: { slug: 'demo_bamboo', version: '0.1.0', book: null },
+    meta: { slug: 'demo_bamboo', title: 'demo.pack.title', version: '0.1.0', book: null },
     power: {
       tiers: [
         { key: 'novice', label: 'demo.tier.novice', ord: 0, star: 1, powerIndex: 1 },
@@ -95,6 +95,14 @@ describe('ContentPack', () => {
     const raw = validPack();
     raw.events[0]!.choices[0]!.effects = [{ type: 'stat_add', stat: 'charisma', amount: 1 }];
     expect(ContentPack.safeParse(raw).success).toBe(false);
+  });
+
+  it('si des drapeaux sont déclarés, set_flag doit en utiliser un', () => {
+    const raw = validPack();
+    raw.events[0]!.choices[1]!.effects = [{ type: 'set_flag', flag: 'secret' }] as never;
+    expect(parsePack(raw).flags).toEqual([]); // aucun déclaré : libre
+    const declared = { ...raw, flags: [{ key: 'brave', label: 'demo.flag.brave' }] };
+    expect(() => parsePack(declared)).toThrow(/drapeau non déclaré/);
   });
 
   it('détecte un goto vers un événement inexistant', () => {

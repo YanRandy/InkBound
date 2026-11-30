@@ -1,4 +1,6 @@
 # EN texts for the demo pack.
+demo.pack.title: Bamboo Village
+
 demo.tier.villager: Villager
 demo.tier.apprentice: Apprentice
 demo.tier.adept: Adept
@@ -17,6 +19,16 @@ demo.cur.lantern: Wish lantern
 demo.cur.bamboo_slip: Bamboo slip
 demo.cur.shard: Exchange shard
 demo.cur.herb: Medicinal herb
+
+demo.flag.rebel: Rebellious spirit
+demo.flag.rivalry: Sworn rival
+demo.flag.awakened: Awakened breath
+demo.flag.mundane: Simple life
+demo.flag.no_master: No master
+demo.flag.disciple: Disciple of Master Hu
+demo.flag.hero: Village hero
+demo.flag.outlaw: Outlaw
+demo.flag.fox_blessing: Blessing of the fox
 
 demo.char.mei.village: Mei — Village girl
 demo.char.mei.festival: Mei — Night of Lanterns

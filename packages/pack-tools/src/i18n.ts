@@ -2,10 +2,11 @@ import type { ContentPack } from '@inkbound/content-schema';
 
 /** Toutes les clés de texte utilisées par un pack (libellés, noms, textes d'événements et de choix). */
 export function collectI18nKeys(pack: ContentPack): Set<string> {
-  const keys = new Set<string>();
+  const keys = new Set<string>([pack.meta.title]);
   pack.power.tiers.forEach((t) => keys.add(t.label));
   pack.stats.forEach((s) => keys.add(s.label));
   pack.currencies.forEach((c) => keys.add(c.label));
+  pack.flags.forEach((f) => keys.add(f.label));
   for (const c of pack.characters) {
     for (const v of c.variants) {
       keys.add(v.name);
