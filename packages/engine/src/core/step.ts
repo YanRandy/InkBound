@@ -84,3 +84,21 @@ export function step(state: GameState, action: Action, cp: CompiledPack): GameSt
     }
   }
 }
+
+/**
+ * Avance jusqu'au prochain événement à afficher : tire un événement, ou passe le tour
+ * si rien n'est possible, jusqu'à `maxSkips` tours vides. Ne fait rien si un événement
+ * attend déjà une réponse ou si la partie est finie.
+ */
+export function nextEvent(state: GameState, cp: CompiledPack, maxSkips = 100): GameState {
+  let s = state;
+  for (let i = 0; i <= maxSkips; i++) {
+    if (s.ended || s.currentEvent) return s;
+    const drawn = step(s, { type: 'draw' }, cp);
+    if (drawn.currentEvent) return drawn;
+    s = step(drawn, { type: 'advance' }, cp);
+  }
+  throw new StepError(
+    `aucun événement possible pendant ${maxSkips} tours (tour ${s.turn}) : contenu bloqué ?`,
+  );
+}

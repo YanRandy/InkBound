@@ -2,6 +2,7 @@ import {
   availableChoices,
   compilePack,
   createGameState,
+  nextEvent,
   step,
   type GameModeId,
   type GameState,
@@ -45,13 +46,9 @@ export async function play(loaded: LoadedPack, io: PlayIO, o: PlayOptions): Prom
   io.print(`=== ${meta.slug} v${meta.version} · mode ${o.mode} · graine « ${s.seed} » ===`);
   io.print('(tape le numéro du choix, ou « q » pour quitter)');
 
+  s = nextEvent(s, cp);
   while (!s.ended) {
-    if (!s.currentEvent) {
-      const d = step(s, { type: 'draw' }, cp);
-      s = d.currentEvent ? d : step(d, { type: 'advance' }, cp);
-      continue;
-    }
-    const ev = cp.events.get(s.currentEvent)!;
+    const ev = cp.events.get(s.currentEvent ?? '')!;
     const choices = availableChoices(s, cp);
     io.print('');
     io.print(`— Tour ${s.turn} — ${statsLine(s, (k) => statLabel.get(k) ?? k, statKeys)}`);
@@ -69,7 +66,7 @@ export async function play(loaded: LoadedPack, io: PlayIO, o: PlayOptions): Prom
       if (Number.isInteger(n) && n >= 1 && n <= choices.length) picked = n - 1;
       else io.print(`Choix invalide : entre 1 et ${choices.length}.`);
     }
-    s = step(s, { type: 'choose', choice: choices[picked]!.def.id }, cp);
+    s = nextEvent(step(s, { type: 'choose', choice: choices[picked]!.def.id }, cp), cp);
   }
 
   io.print('');

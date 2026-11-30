@@ -1,7 +1,14 @@
 import { parsePack } from '@inkbound/content-schema';
 import { describe, expect, it } from 'vitest';
 import { PackCompileError, compilePack } from './pack.js';
-import { StepError, availableChoices, availableEvents, step, type Action } from './step.js';
+import {
+  StepError,
+  availableChoices,
+  availableEvents,
+  nextEvent,
+  step,
+  type Action,
+} from './step.js';
 import { createGameState, stateHash, type GameState } from './state.js';
 
 function rawPack() {
@@ -132,17 +139,12 @@ const newLife = (seed: string | number = 'life-1') =>
   createGameState({ pack: { slug: 'test_pack', version: '0.1.0' }, mode: 'life', seed });
 
 /** Bot qui joue jusqu'à la fin en prenant toujours le premier choix disponible. */
-function autoplay(seed: string | number, maxTurns = 50): GameState {
-  let s = newLife(seed);
-  for (let guard = 0; guard < 500 && !s.ended && s.turn < maxTurns; guard++) {
-    if (!s.currentEvent) {
-      const next = step(s, { type: 'draw' }, cp);
-      s = next.currentEvent ? next : step(next, { type: 'advance' }, cp);
-      continue;
-    }
+function autoplay(seed: string | number): GameState {
+  let s = nextEvent(newLife(seed), cp);
+  for (let guard = 0; guard < 500 && !s.ended; guard++) {
     const first = availableChoices(s, cp)[0];
     if (!first) throw new Error('aucun choix');
-    s = step(s, { type: 'choose', choice: first.def.id }, cp);
+    s = nextEvent(step(s, { type: 'choose', choice: first.def.id }, cp), cp);
   }
   return s;
 }
@@ -241,6 +243,27 @@ describe('step — déroulé', () => {
     const h = stateHash(s);
     step(s, { type: 'choose', choice: 'cry' }, cp);
     expect(stateHash(s)).toBe(h);
+  });
+});
+
+describe('nextEvent', () => {
+  it('saute les tours vides jusqu’au prochain événement', () => {
+    const s: GameState = { ...newLife(), turn: 2 }; // pas né : rien avant la mort au tour 8
+    const n = nextEvent(s, cp);
+    expect(n.currentEvent).toBe('ev.death');
+    expect(n.turn).toBe(8);
+  });
+
+  it('ne touche pas un état qui attend une réponse ou qui est fini', () => {
+    const waiting = step(newLife(), { type: 'draw' }, cp);
+    expect(nextEvent(waiting, cp)).toBe(waiting);
+    const ended: GameState = { ...newLife(), ended: { reason: 'x', turn: 0 } };
+    expect(nextEvent(ended, cp)).toBe(ended);
+  });
+
+  it('signale un contenu bloqué', () => {
+    const s: GameState = { ...newLife(), turn: 2 };
+    expect(() => nextEvent(s, cp, 3)).toThrow(/contenu bloqué/);
   });
 });
 

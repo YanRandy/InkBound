@@ -2,6 +2,7 @@ import {
   availableChoices,
   compilePack,
   createGameState,
+  nextEvent,
   step,
   type CompiledPack,
   type GameModeId,
@@ -32,23 +33,21 @@ export interface RunOptions {
 /** Joue une partie complète avec un bot. */
 export function runGame(cp: CompiledPack, picker: Picker, o: RunOptions): GameState {
   const meta = cp.pack.meta;
-  let s = createGameState({
-    pack: { slug: meta.slug, version: meta.version },
-    mode: o.mode,
-    seed: o.seed,
-  });
   const maxTurns = o.maxTurns ?? 500;
+  let s = nextEvent(
+    createGameState({
+      pack: { slug: meta.slug, version: meta.version },
+      mode: o.mode,
+      seed: o.seed,
+    }),
+    cp,
+  );
   for (let guard = 0; guard < maxTurns * 10 && !s.ended && s.turn < maxTurns; guard++) {
-    if (!s.currentEvent) {
-      const d = step(s, { type: 'draw' }, cp);
-      s = d.currentEvent ? d : step(d, { type: 'advance' }, cp);
-      continue;
-    }
     const ids = availableChoices(s, cp).map((c) => c.def.id);
     if (ids.length === 0)
       throw new Error(`impasse : aucun choix pour ${s.currentEvent} au tour ${s.turn}`);
     const id = ids[picker(ids, s)] ?? ids[0]!;
-    s = step(s, { type: 'choose', choice: id }, cp);
+    s = nextEvent(step(s, { type: 'choose', choice: id }, cp), cp);
   }
   return s;
 }

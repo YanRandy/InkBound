@@ -21,7 +21,7 @@ export type { EffectEnv, EffectResult } from './core/effects.js';
 
 export { PackCompileError, compilePack } from './core/pack.js';
 export type { CompiledChoice, CompiledEvent, CompiledPack } from './core/pack.js';
-export { StepError, availableChoices, availableEvents, step } from './core/step.js';
+export { StepError, availableChoices, availableEvents, nextEvent, step } from './core/step.js';
 export type { Action } from './core/step.js';
 
 export {
