@@ -1,25 +1,26 @@
 /*
- * Variables de repli (thème xianxia « Encre & Or »). Au démarrage, applyTheme()
- * pose les vraies valeurs du préréglage choisi par le pack (voir presets.ts) :
- *   xianxia | fantasy | scifi | romance | modern | gothic
+ * Valeurs de repli (style rouleau, palette xianxia). Au démarrage, applyTheme()
+ * pose les vraies valeurs (voir presets.ts) et l'attribut data-style sur <html> :
+ *   chronique | academie | rouleau
  */
 :root {
-  --ink-paper: #0e0c09;
-  --ink-paper-2: #1a1610;
-  --ink-surface-2: #14110c;
-  --ink-ink: #f1e9d8;
-  --ink-muted: #a89f8a;
-  --ink-gold: #e2be6a;
-  --ink-gold-bright: #f0d184;
-  --ink-seal: #b3261e;
-  --ink-jade: #4fc3a1;
-  --ink-border: #e2be6a40;
-  --ink-glow: #e2be6a55;
-  --ink-radius: 16px;
-  --ink-font-title: 'Cormorant Garamond', 'Noto Serif SC', 'Noto Serif', Georgia, serif;
-  --ink-font-story: var(--ink-font-title);
-  --ink-font-body:
-    'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ink-paper: #f4ecdb;
+  --ink-paper-2: #fffaf0;
+  --ink-surface-2: #f6ead2;
+  --ink-ink: #1d1b22;
+  --ink-muted: #5e5a66;
+  --ink-gold: #1f7a60;
+  --ink-gold-bright: #2f9e7e;
+  --ink-seal: #c8392b;
+  --ink-jade: #1f7a60;
+  --ink-border: #d9c7a3;
+  --ink-glow: #2f9e7e44;
+  --ink-radius: 8px;
+  --ink-font-title: Cinzel, 'Cormorant Garamond', Georgia, serif;
+  --ink-font-story: 'Cormorant Garamond', Georgia, serif;
+  --ink-font-body: 'Inter Variable', Inter, system-ui, sans-serif;
+  --ink-font-mono: Cinzel, Georgia, serif;
+  --ink-font-brush: 'Ma Shan Zheng', 'Noto Serif SC', serif;
 
   --ion-background-color: var(--ink-paper);
   --ion-text-color: var(--ink-ink);
@@ -29,15 +30,9 @@
   --ion-toolbar-border-color: var(--ink-border);
 }
 
-/* Fond d'ambiance : halo de l'accent en haut, vignette en bas. */
-ion-content {
-  --background:
-    radial-gradient(
-      90% 50% at 50% -10%,
-      color-mix(in srgb, var(--ink-gold) 14%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(120% 60% at 50% 120%, rgb(0 0 0 / 0.35), transparent 70%), var(--ink-paper);
+/* Les pages avec un décor (StyleBackdrop) ont un contenu transparent. */
+ion-content.styled-content {
+  --background: transparent;
 }
 
 ion-toolbar {
@@ -50,65 +45,75 @@ ion-toolbar {
   letter-spacing: 0.02em;
 }
 
-/* Titre doré dégradé (accueil, bilan). */
-.ink-title--shine {
-  background: linear-gradient(
-    180deg,
-    var(--ink-gold-bright),
-    var(--ink-gold) 60%,
-    color-mix(in srgb, var(--ink-gold) 60%, var(--ink-paper))
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  text-shadow: 0 0 24px var(--ink-glow);
+/* ───── Boutons Ionic, un rendu par style ───── */
+ion-button {
+  --border-radius: calc(var(--ink-radius) - 2px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  min-height: 48px;
 }
 
-/* Boutons Ionic pleins : dégradé de l'accent + halo. */
-ion-button.button-solid {
+/* Chronique : bouton clair et net, contour fin. */
+:root[data-style='chronique'] ion-button.button-solid {
+  --background: var(--ink-ink);
+  --background-hover: #fff;
+  --color: var(--ink-paper);
+  --box-shadow: none;
+  font-family: var(--ink-font-body);
+}
+:root[data-style='chronique'] ion-button.button-outline {
+  --border-color: var(--ink-border);
+  --color: var(--ink-ink);
+}
+
+/* Académie : bouton bombé, dégradé, bord blanc, ombre portée dessous. */
+:root[data-style='academie'] ion-button {
+  --border-radius: 999px;
+  font-family: var(--ink-font-title);
+  font-weight: 800;
+  text-shadow: 0 1px 0 rgb(0 0 0 / 0.2);
+}
+:root[data-style='academie'] ion-button.button-solid {
   --background: linear-gradient(180deg, var(--ink-gold-bright), var(--ink-gold));
   --background-hover: linear-gradient(180deg, var(--ink-gold-bright), var(--ink-gold-bright));
-  --color: var(--ion-color-primary-contrast, #0e0c09);
-  --border-radius: calc(var(--ink-radius) - 4px);
-  --box-shadow: 0 6px 22px -8px var(--ink-glow);
-  font-weight: 600;
-  letter-spacing: 0.03em;
+  --color: #fff;
+  --box-shadow:
+    0 0 0 3px #fff, 0 5px 0 color-mix(in srgb, var(--ink-gold) 70%, black),
+    0 10px 18px rgb(0 0 0 / 0.18);
 }
-ion-button.button-outline {
-  --border-color: var(--ink-gold);
-  --color: var(--ink-gold);
-  --border-radius: calc(var(--ink-radius) - 4px);
-}
-
-/* Thèmes clairs : pas de vignette sombre, juste un léger voile d'accent. */
-:root:not(.ion-palette-dark) ion-content {
-  --background:
-    radial-gradient(
-      90% 50% at 50% -10%,
-      color-mix(in srgb, var(--ink-gold) 12%, transparent),
-      transparent 70%
-    ),
-    var(--ink-paper);
+:root[data-style='academie'] ion-button.button-outline {
+  --background: #fff;
+  --border-color: #fff;
+  --color: var(--ink-seal);
+  --box-shadow: 0 4px 0 color-mix(in srgb, var(--ink-seal) 45%, white);
+  text-shadow: none;
 }
 
-/* Le thème scifi garde une touche de grille ; le gothique, du grain. */
-:root[data-theme='scifi'] ion-content {
-  --background:
-    linear-gradient(color-mix(in srgb, var(--ink-gold) 6%, transparent) 1px, transparent 1px) 0 0 /
-      100% 28px,
-    radial-gradient(
-      90% 50% at 50% -10%,
-      color-mix(in srgb, var(--ink-gold) 16%, transparent),
-      transparent 70%
-    ),
-    var(--ink-paper);
+/* Rouleau : tablette de jade cerclée d'or. */
+:root[data-style='rouleau'] ion-button {
+  font-family: var(--ink-font-title);
+  letter-spacing: 0.08em;
 }
-:root[data-theme='gothic'] ion-content {
-  --background:
-    radial-gradient(
-      90% 50% at 50% -10%,
-      color-mix(in srgb, var(--ink-seal) 22%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(120% 70% at 50% 120%, rgb(0 0 0 / 0.6), transparent 70%), var(--ink-paper);
+:root[data-style='rouleau'] ion-button.button-solid {
+  --background: linear-gradient(180deg, var(--ink-gold-bright), var(--ink-gold));
+  --color: #fff8e6;
+  --box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35), 0 0 0 1px #c9952e, 0 6px 14px rgb(30 90 70 / 0.3);
+}
+:root[data-style='rouleau'] ion-button.button-outline {
+  --background: rgb(255 250 240 / 0.7);
+  --border-color: var(--ink-seal);
+  --color: var(--ink-seal);
+}
+
+/* Segments (choix de langue) : lisibles sur chaque fond. */
+ion-segment {
+  --background: color-mix(in srgb, var(--ink-paper-2) 85%, transparent);
+  border-radius: 999px;
+}
+ion-segment-button {
+  --color: var(--ink-muted);
+  --color-checked: var(--ink-gold);
+  --indicator-color: var(--ink-gold);
+  font-weight: 700;
 }

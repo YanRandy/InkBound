@@ -1,44 +1,154 @@
 <template>
-  <ion-page>
-    <ion-header>
-      <ion-toolbar>
-        <ion-buttons slot="start"><ion-back-button default-href="/" /></ion-buttons>
-        <ion-title>{{ ageLabel }}</ion-title>
-      </ion-toolbar>
-    </ion-header>
-    <ion-content class="ion-padding">
-      <main v-if="life.view?.event" class="play">
-        <section class="play__stats" :aria-label="t('play.stats')">
-          <StatBar
-            v-for="s in stats"
-            :key="s.key"
-            :label="pt(s.label)"
-            :value="life.state?.stats[s.key] ?? 0"
-            :max="statMax"
-            :locale="locale"
+  <ion-page :class="['play', `play--${style}`]">
+    <StyleBackdrop :style="style" />
+    <ion-content class="styled-content" :fullscreen="true">
+      <main v-if="life.view?.event" class="pl">
+        <!-- En-tête : propre à chaque style -->
+        <header class="pl__head">
+          <button type="button" class="pl__back" :aria-label="t('play.back')" @click="goHome">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M15 5l-7 7 7 7"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+
+          <template v-if="style === 'rouleau'">
+            <span class="pl__seal" aria-hidden="true">墨</span>
+            <h1 class="pl__hanzi">
+              <span aria-hidden="true">第{{ hanziAge }}年</span>
+              <small>{{ ageText }} · {{ t('play.freeLife') }}</small>
+            </h1>
+          </template>
+
+          <template v-else-if="style === 'academie'">
+            <div class="pl__turn">
+              <span class="pl__turn-h">{{ t('play.freeLife') }}</span>
+              <h1 class="pl__turn-v">
+                {{ t('play.ageWord') }} <b>{{ age }}</b>
+              </h1>
+            </div>
+            <div class="pl__goal">
+              <span class="pl__goal-t">{{ packName }}</span>
+              <span class="pl__qi" :aria-label="`${t('play.lifespan')} ${lifePct} %`">
+                <i :style="{ width: lifePct + '%' }"></i>
+              </span>
+            </div>
+          </template>
+
+          <template v-else>
+            <p class="pl__logo"><b>Ink</b>Bound</p>
+            <h1 class="pl__age">
+              <small>{{ t('play.ageWord') }}</small>{{ age }}
+            </h1>
+            <div class="pl__prog">
+              <span class="pl__prog-meta">{{ packName }} · {{ t('play.freeLife') }}</span>
+              <span class="pl__bar"><i :style="{ width: lifePct + '%' }"></i></span>
+            </div>
+          </template>
+        </header>
+
+        <!-- Héros : scène + fiche (Chronique), personnage (Académie), portrait-sceau (Rouleau) -->
+        <section class="pl__hero">
+          <template v-if="style === 'chronique'">
+            <figure class="pl__scene">
+              <img :src="sceneUrl" alt="" />
+              <figcaption>{{ packName }}</figcaption>
+            </figure>
+            <div class="pl__id">
+              <div class="pl__id-hd">
+                <span>{{ t('play.record').toUpperCase() }}</span><span>N° {{ fileNo }}</span>
+              </div>
+              <div class="pl__id-bd">
+                <img :src="avatarUrl" alt="" />
+                <strong>{{ t('play.you') }}</strong>
+                <span class="kv"
+                  >{{ t('play.talent') }}<b>{{ talent }}</b></span
+                >
+                <span class="kv"
+                  >{{ t('play.file') }}<b>{{ life.state?.seed }}</b></span
+                >
+              </div>
+              <div class="pl__mrz" aria-hidden="true">{{ mrz }}</div>
+            </div>
+          </template>
+          <ChibiPortrait
+            v-else-if="style === 'academie'"
+            class="pl__chibi"
+            :label="t('play.you')"
           />
+          <div v-else class="pl__who">
+            <span class="pl__portrait" aria-hidden="true">命</span>
+            <p>
+              <b>{{ t('play.you') }}</b>
+              <span>{{ packName }}</span>
+              <span class="pl__pill">{{ t('play.talent') }} {{ talent }}</span>
+            </p>
+          </div>
         </section>
 
-        <EventCard
-          :event-key="`${life.state?.turn}-${life.view.event.key}`"
-          :text="pt(life.view.event.text)"
-        >
-          <ChoiceButton
-            v-for="(c, i) in life.view.choices"
-            :key="c.id"
-            :index="i + 1"
-            :label="pt(c.text)"
-            :disabled="life.busy"
-            @select="pick(c.id)"
-          />
-        </EventCard>
-        <p v-if="life.busy" class="play__busy" role="status">{{ t('play.thinking') }}</p>
+        <!-- Stats : barres multicolores (Chronique) ou rangs (Académie, Rouleau) -->
+        <section class="pl__stats" :aria-label="t('play.stats')">
+          <template v-if="style === 'chronique'">
+            <StatBar
+              v-for="(s, i) in stats"
+              :key="s.key"
+              :style="{ '--stat-color': `var(--ink-stat-${(i % 6) + 1})` }"
+              :label="pt(s.label)"
+              :value="life.state?.stats[s.key] ?? 0"
+              :max="statMax"
+              :locale="locale"
+            />
+          </template>
+          <template v-else>
+            <p v-if="style === 'academie'" class="pl__stats-ttl">
+              <span>{{ t('play.you') }} · {{ t('play.talent') }} {{ talent }}</span>
+              <span
+                >{{ t('play.grade') }} <b>{{ grade }}</b></span
+              >
+            </p>
+            <StatTiles
+              :stats="tiles"
+              :variant="style === 'academie' ? 'tile' : 'seal'"
+              :label="t('play.stats')"
+              :rank-word="t('play.rank')"
+            />
+          </template>
+        </section>
 
-        <!-- Version ordinateur : le parcours de la vie s'affiche à droite. -->
-        <aside class="play__journey" :aria-label="t('play.journey')">
+        <div class="pl__event">
+          <span v-if="style === 'academie'" class="pl__tag"
+            >{{ t('play.meet') }} · {{ ageText }}</span
+          >
+          <p v-else class="pl__kicker">
+            {{ t('play.decision').toUpperCase() }} · {{ ageText.toUpperCase() }}<i></i>
+          </p>
+          <EventCard
+            :event-key="`${life.state?.turn}-${life.view.event.key}`"
+            :text="pt(life.view.event.text)"
+          >
+            <ChoiceButton
+              v-for="(c, i) in life.view.choices"
+              :key="c.id"
+              :index="i + 1"
+              :label="pt(c.text)"
+              :disabled="life.busy"
+              @select="pick(c.id)"
+            />
+          </EventCard>
+          <p v-if="life.busy" class="pl__busy" role="status">{{ t('play.thinking') }}</p>
+        </div>
+
+        <!-- Grand écran : le parcours de la vie -->
+        <aside class="pl__journey" :aria-label="t('play.journey')">
           <h2>{{ t('play.journey') }}</h2>
           <LifeTimeline v-if="journey.length" :entries="journey" />
-          <p v-else class="play__empty">{{ t('play.journeyEmpty') }}</p>
+          <p v-else class="pl__empty">{{ t('play.journeyEmpty') }}</p>
         </aside>
       </main>
     </ion-content>
@@ -46,29 +156,70 @@
 </template>
 
 <script setup lang="ts">
-import {
-  IonBackButton,
-  IonButtons,
-  IonContent,
-  IonHeader,
-  IonPage,
-  IonTitle,
-  IonToolbar,
-} from '@ionic/vue';
-import { ChoiceButton, EventCard, LifeTimeline, StatBar } from '@inkbound/ui-kit';
+import { IonContent, IonPage } from '@ionic/vue';
+import { ChoiceButton, EventCard, LifeTimeline, StatBar, formatCompact } from '@inkbound/ui-kit';
 import { computed, onBeforeUnmount, onMounted, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import demo from 'virtual:inkbound/pack/demo-bamboo-village';
+import ChibiPortrait from '../components/ChibiPortrait.vue';
+import StatTiles from '../components/StatTiles.vue';
+import StyleBackdrop from '../components/StyleBackdrop.vue';
+import avatarUrl from '../assets/art/avatar-pixel.png';
+import sceneUrl from '../assets/art/scene-chronique.png';
 import { usePackText } from '../i18n';
 import { tapFeedback } from '../lib/platform';
+import { RANKS, statRank, toHanzi } from '../lib/rank';
 import { useLifeStore } from '../stores/life';
+import { currentTheme } from '../theme/presets';
 
 const { t, locale } = useI18n();
 const pt = usePackText();
 const router = useRouter();
 const life = useLifeStore();
 const stats = demo.pack.stats;
+
+const style = computed(() => currentTheme.value.style);
+const packName = computed(() => pt(demo.pack.meta.title));
+const age = computed(() => life.state?.turn ?? 0);
+const ageText = computed(() => `${age.value} ${t('play.years')}`);
+const hanziAge = computed(() => toHanzi(age.value));
+/** Avancement de la vie (espérance de vie indicative de 80 ans). */
+const lifePct = computed(() => Math.min(100, Math.round((age.value / 80) * 100)));
+const talent = computed(() => String(life.state?.vars.talent ?? '?'));
+const fileNo = computed(
+  () => `${(life.state?.seed ?? '').toUpperCase()}-${String(age.value).padStart(3, '0')}`,
+);
+const mrz = computed(() =>
+  `I<${(life.state?.seed ?? '').toUpperCase()}<<${t('play.you').toUpperCase()}<<<<<<<<<<${String(age.value).padStart(3, '0')}<${talent.value}<<<<`.slice(
+    0,
+    44,
+  ),
+);
+
+/** La barre s'adapte : la plus haute stat occupe ~80 % de la largeur (min 20). */
+const statMax = computed(() =>
+  Math.max(20, ...Object.values(life.state?.stats ?? {}).map((v) => v * 1.25)),
+);
+/** Échelle des rangs : 40 points = S (pack de démo). */
+const RANK_CAP = 40;
+const tiles = computed(() =>
+  stats.map((s) => {
+    const v = life.state?.stats[s.key] ?? 0;
+    return {
+      key: s.key,
+      label: pt(s.label),
+      rank: statRank(v, RANK_CAP),
+      formatted: formatCompact(v, locale.value),
+    };
+  }),
+);
+/** Note globale : moyenne des rangs. */
+const grade = computed(() => {
+  const ranks = tiles.value.map((x) => RANKS.indexOf(x.rank as (typeof RANKS)[number]));
+  const avg = ranks.reduce((a, b) => a + b, 0) / Math.max(1, ranks.length);
+  return RANKS[Math.round(avg)];
+});
 
 /** Les derniers choix, du plus récent au plus ancien. */
 const journey = computed(() =>
@@ -77,17 +228,16 @@ const journey = computed(() =>
     .reverse()
     .map((l) => ({ turnLabel: t('play.age', l.turn), text: pt(l.choiceText) })),
 );
-const ageLabel = computed(() => t('play.age', life.state?.turn ?? 0));
-/** La barre s'adapte : la plus haute stat occupe ~80 % de la largeur (min 20). */
-const statMax = computed(() =>
-  Math.max(20, ...Object.values(life.state?.stats ?? {}).map((v) => v * 1.25)),
-);
 
 watch(
   () => life.ended,
   (e) => e && router.replace('/life/summary'),
   { immediate: true },
 );
+
+function goHome(): void {
+  void router.replace('/');
+}
 
 /** Choix (clic, toucher ou clavier) : petite vibration sur mobile. */
 function pick(id: string): void {
@@ -108,77 +258,4 @@ onMounted(() => {
 onBeforeUnmount(() => window.removeEventListener('keydown', onKey));
 </script>
 
-<style scoped>
-.play {
-  max-width: 34rem;
-  margin: 0 auto;
-  display: grid;
-  gap: 1.25rem;
-}
-.play__stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
-  gap: 0.75rem 1rem;
-}
-.play__busy {
-  text-align: center;
-  color: var(--ink-muted);
-  font-style: italic;
-}
-/* Mobile : le parcours est dans le bilan, on garde l'écran pour la carte. */
-.play__journey {
-  display: none;
-}
-.play__journey h2 {
-  margin: 0 0 0.75rem;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  color: var(--ink-gold);
-}
-.play__empty {
-  color: var(--ink-muted);
-  font-style: italic;
-  margin: 0;
-}
-
-/* Tablette paysage et ordinateur : stats | carte | parcours. */
-@media (min-width: 960px) {
-  .play {
-    max-width: 72rem;
-    margin-top: 2vh;
-    grid-template-columns: 15rem minmax(0, 38rem) 15rem;
-    grid-template-areas: 'stats card journey' 'stats busy journey';
-    justify-content: center;
-    align-items: start;
-    gap: 1.5rem 2rem;
-  }
-  .play__stats {
-    grid-area: stats;
-    grid-template-columns: 1fr;
-    position: sticky;
-    top: 1rem;
-    padding: 1rem;
-    border: 1px solid var(--ink-border);
-    border-radius: var(--ink-radius);
-    background: color-mix(in srgb, var(--ink-paper-2) 60%, transparent);
-  }
-  .play :deep(.ink-card) {
-    grid-area: card;
-  }
-  .play :deep(.ink-card__text) {
-    font-size: 1.45rem;
-  }
-  .play__busy {
-    grid-area: busy;
-  }
-  .play__journey {
-    grid-area: journey;
-    display: block;
-    position: sticky;
-    top: 1rem;
-    max-height: calc(100vh - 8rem);
-    overflow: auto;
-  }
-}
-</style>
+<style scoped src="./play.css"></style>

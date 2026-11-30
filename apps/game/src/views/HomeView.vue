@@ -1,8 +1,19 @@
 <template>
-  <ion-page>
-    <ion-content class="ion-padding">
+  <ion-page :class="['home-page', `home-page--${style}`]">
+    <StyleBackdrop :style="style" />
+    <ion-content class="styled-content" :fullscreen="true">
       <main class="home">
-        <h1 class="ink-title ink-title--shine home__title">{{ t('app.title') }}</h1>
+        <div class="home__hero">
+          <img v-if="style === 'chronique'" class="home__scene" :src="sceneUrl" alt="" />
+          <ChibiPortrait
+            v-else-if="style === 'academie'"
+            class="home__chibi"
+            :label="t('play.you')"
+          />
+          <span v-else class="home__seal" aria-hidden="true">墨</span>
+        </div>
+
+        <h1 class="home__title"><b>Ink</b>Bound</h1>
         <p class="home__tagline">{{ t('app.tagline') }}</p>
         <p class="home__pack">{{ t('home.pack', { name: packName }) }}</p>
 
@@ -40,15 +51,20 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import demo from 'virtual:inkbound/pack/demo-bamboo-village';
+import ChibiPortrait from '../components/ChibiPortrait.vue';
+import StyleBackdrop from '../components/StyleBackdrop.vue';
+import sceneUrl from '../assets/art/scene-chronique.png';
 import { setLocale, usePackText } from '../i18n';
 import { LOCALES, type Locale } from '../i18n/ui';
 import { useLifeStore } from '../stores/life';
+import { currentTheme } from '../theme/presets';
 
 const { t, locale } = useI18n();
 const pt = usePackText();
 const router = useRouter();
 const life = useLifeStore();
 
+const style = computed(() => currentTheme.value.style);
 const packName = computed(() => pt(demo.pack.meta.title));
 const canContinue = computed(() => life.view !== null && !life.ended);
 
@@ -60,59 +76,138 @@ function onLang(e: CustomEvent<{ value?: string | number }>): void {
 
 <style scoped>
 .home {
-  max-width: 28rem;
-  margin: 12vh auto 0;
+  position: relative;
+  max-width: 26rem;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 24px) 20px calc(env(safe-area-inset-bottom) + 24px);
   text-align: center;
+  display: grid;
+  gap: 6px;
 }
 .home__title {
-  font-size: clamp(2.6rem, 11vw, 3.6rem);
-  font-weight: 600;
   margin: 0;
-}
-/* Sceau sous le titre. */
-.home__title::after {
-  content: '';
-  display: block;
-  width: 3.5rem;
-  height: 1px;
-  margin: 0.9rem auto 0;
-  background: linear-gradient(90deg, transparent, var(--ink-gold), transparent);
+  font-family: var(--ink-font-title);
+  font-size: clamp(2.8rem, 13vw, 4rem);
+  line-height: 1;
 }
 .home__tagline {
+  margin: 4px 0 6px;
   color: var(--ink-muted);
-  margin: 0.25rem 0 0.5rem;
+  font-size: 15px;
 }
 .home__pack {
-  display: inline-block;
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
+  justify-self: center;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
   color: var(--ink-gold);
   border: 1px solid var(--ink-border);
-  border-radius: 999px;
-  padding: 0.25rem 0.8rem;
+  background: color-mix(in srgb, var(--ink-paper-2) 70%, transparent);
 }
 .home__actions {
   display: grid;
-  gap: 0.5rem;
-  margin: 2rem 0;
+  gap: 12px;
+  margin: 24px 0 18px;
 }
 .home__lang {
   max-width: 10rem;
   margin: 0 auto;
 }
+
+/* Chronique : scène pixel-art en grand, titre slab. */
+.home-page--chronique .home__scene {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  image-rendering: pixelated;
+  border-radius: var(--ink-radius);
+  border: 1px solid var(--ink-border);
+  margin-bottom: 18px;
+}
+.home-page--chronique .home__title b {
+  color: var(--ink-seal);
+}
+.home-page--chronique .home__pack {
+  font-family: var(--ink-font-mono);
+  font-weight: 400;
+}
+
+/* Académie : personnage + titre « autocollant ». */
+.home-page--academie .home__chibi {
+  width: min(230px, 60vw);
+  margin: 10px auto -6px;
+}
+.home-page--academie .home__title {
+  color: #fff;
+  font-weight: 800;
+  -webkit-text-stroke: 8px var(--ink-gold);
+  paint-order: stroke fill;
+  text-shadow: 0 6px 0 color-mix(in srgb, var(--ink-gold) 60%, black);
+}
+.home-page--academie .home__title b {
+  -webkit-text-stroke-color: var(--ink-seal);
+}
+.home-page--academie .home__tagline {
+  font-weight: 800;
+  color: #4a3d32;
+}
+.home-page--academie .home__pack {
+  background: #fff;
+  border: 0;
+  box-shadow: 0 3px 0 #e6d6c0;
+}
+
+/* Rouleau : grand sceau calligraphié sur le lavis. */
+.home-page--rouleau .home__hero {
+  margin-top: 30vh;
+}
+.home-page--rouleau .home__seal {
+  display: inline-grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 12px;
+  background: var(--ink-seal);
+  color: #fbe9d8;
+  font-family: var(--ink-font-brush);
+  font-size: 66px;
+  transform: rotate(-4deg);
+  box-shadow:
+    inset 0 0 0 3px rgb(255 255 255 / 0.25),
+    0 8px 20px rgb(120 20 10 / 0.35);
+  margin-bottom: 14px;
+}
+.home-page--rouleau .home__title {
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  font-size: clamp(2.4rem, 11vw, 3.4rem);
+}
+.home-page--rouleau .home__title b {
+  color: var(--ink-seal);
+  font-weight: 700;
+}
+.home-page--rouleau .home__tagline {
+  font-family: var(--ink-font-story);
+  font-size: 19px;
+  font-style: italic;
+  color: #3a332c;
+}
+
 @media (min-width: 960px) {
   .home {
-    max-width: 34rem;
-    margin-top: 18vh;
-  }
-  .home__title {
-    font-size: 5rem;
-  }
-  .home__tagline {
-    font-size: 1.15rem;
+    max-width: 32rem;
+    padding-top: 6vh;
   }
   .home__actions {
     grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  }
+  .home-page--chronique .home__scene {
+    height: 260px;
+  }
+  .home-page--rouleau .home__hero {
+    margin-top: 34vh;
   }
 }
 </style>
