@@ -15,13 +15,15 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test"
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
+    "sim": "tsx packages/sim-cli/src/main.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10",
     "eslint": "^10",
     "eslint-config-prettier": "^10",
     "prettier": "^3",
+    "tsx": "^4",
     "typescript": "~6.0",
     "typescript-eslint": "^8",
     "vitest": "^5"

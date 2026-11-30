@@ -52,7 +52,7 @@
 - [x] (P1) Effets : `set_flag`, `stat_add`, `give`, `currency_add`, `relation_add`, `divergence`, `roll_table`, `goto`, `end` + lien DSL ↔ état (`stateContext`, `has()`, `seen()`)
 - [x] (P1) Sélecteur d'événements : index par mode, conditions DSL, poids, cooldown, `once`. *(Index par lieu/âge : optimisation reportée, inutile tant que les packs sont petits)*
 - [x] (P1) **Pack démo « Le Village de Bambou »** en YAML : 12 personnages (toutes catégories), 20 événements, 2 tables (famille, talent) + `packages/pack-tools` (chargement YAML, vérification i18n)
-- [ ] (P1) `sim-cli` : `play --pack demo --seed 42` (interactif) et `auto --runs 1000`
+- [x] (P1) `sim-cli` : `pnpm sim play --seed 42` (interactif, textes FR) et `pnpm sim auto --runs 1000` (rapport : fins, stats, drapeaux, fréquence des événements, contenu jamais vu, `--json`)
 - [x] (P1) Test de déterminisme (même seed → même hash d'état final, 200 graines → histoires variées)
 - [~] (P2) i18n des textes du pack : `fr.yaml` complet et vérifié par test ; `en.yaml` à faire
 - [ ] (P2) Migrations de sauvegarde (`engine_version`)
@@ -201,7 +201,7 @@
 - [ ] (P1) Héritage : 2 parents, éclats, affinité basée sur les relations canon
 - [ ] (P1) Succès (toutes les sources) + titres
 - [ ] (P1) Missions quotidiennes et hebdo → monnaie premium (vérifier l'objectif de 120 tirages / 21 jours)
-- [ ] (P1) `sim-cli balance` : 10 000 carrières, distribution des notes, économie sur 90 jours simulés
+- [ ] (P1) `sim-cli balance` (étendre `auto`) : 10 000 carrières, distribution des notes, économie sur 90 jours simulés
 - [ ] (P1) Ouverture aux `beta_tester` (flag), formulaire de feedback
 - [ ] (P2) Amis + carte empruntée réelle (Q14)
 - [ ] (P2) Défis / Tournois PNJ (classes hebdo)

@@ -1,0 +1,21 @@
+{
+  "name": "@inkbound/sim-cli",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Jouer et simuler des parties dans le terminal (debug, équilibrage).",
+  "type": "module",
+  "bin": {
+    "inkbound-sim": "./src/main.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@inkbound/engine": "workspace:^",
+    "@inkbound/pack-tools": "workspace:^"
+  },
+  "devDependencies": {
+    "@types/node": "^22"
+  }
+}
