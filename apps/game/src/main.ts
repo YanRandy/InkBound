@@ -18,10 +18,12 @@ import App from './App.vue';
 import { useEngine } from './engine/client';
 import { i18n } from './i18n';
 import { router } from './router';
-import { provideLifeEngine } from './stores/life';
+import { provideLifeEngine, useLifeStore } from './stores/life';
 
 provideLifeEngine(useEngine);
 
-const app = createApp(App).use(IonicVue, { mode: 'md' }).use(createPinia()).use(i18n).use(router);
+const pinia = createPinia();
+const app = createApp(App).use(IonicVue, { mode: 'md' }).use(pinia).use(i18n).use(router);
 
-router.isReady().then(() => app.mount('#app'));
+// Reprend la vie sauvegardée (IndexedDB) avant d'afficher quoi que ce soit.
+Promise.all([useLifeStore(pinia).hydrate(), router.isReady()]).finally(() => app.mount('#app'));

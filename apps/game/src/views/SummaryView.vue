@@ -33,9 +33,7 @@
         </section>
 
         <div class="summary__actions">
-          <ion-button expand="block" @click="router.replace('/life/new')">{{
-            t('summary.again')
-          }}</ion-button>
+          <ion-button expand="block" @click="again">{{ t('summary.again') }}</ion-button>
           <ion-button expand="block" fill="outline" @click="goHome">{{
             t('summary.home')
           }}</ion-button>
@@ -86,9 +84,13 @@ const timeline = computed(() =>
   life.lines.map((l) => ({ turnLabel: t('summary.age', l.turn), text: pt(l.choiceText) })),
 );
 
-function goHome(): void {
-  life.reset();
-  router.replace('/');
+async function again(): Promise<void> {
+  await life.reset();
+  await router.replace('/life/new');
+}
+async function goHome(): Promise<void> {
+  await life.reset();
+  await router.replace('/');
 }
 onMounted(() => {
   if (!life.ended) router.replace('/');
