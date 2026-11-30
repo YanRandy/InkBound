@@ -1,0 +1,45 @@
+# Pack de démo « Le Village de Bambou » — monde original, sans lien avec un livre.
+# Sert à tester le moteur sans dépendre d'une extraction.
+meta:
+  slug: demo_bamboo
+  version: 0.1.0
+  book: null
+  defaultLocale: fr
+
+power:
+  tiers:
+    - { key: villager, label: demo.tier.villager, ord: 0, star: 1, powerIndex: 1 }
+    - { key: apprentice, label: demo.tier.apprentice, ord: 1, star: 2, powerIndex: 2.5 }
+    - { key: adept, label: demo.tier.adept, ord: 2, star: 3, powerIndex: 6 }
+    - { key: master, label: demo.tier.master, ord: 3, star: 4, powerIndex: 15 }
+    - { key: grandmaster, label: demo.tier.grandmaster, ord: 4, star: 5, powerIndex: 40 }
+
+stats:
+  - { key: body, label: demo.stat.body }
+  - { key: mind, label: demo.stat.mind }
+  - { key: spirit, label: demo.stat.spirit }
+  - { key: luck, label: demo.stat.luck }
+  - { key: craft, label: demo.stat.craft }
+
+currencies:
+  - { key: coin, role: soft, label: demo.cur.coin }
+  - { key: jade, role: premium, label: demo.cur.jade }
+  - { key: lantern, role: pull_ticket_limited, label: demo.cur.lantern }
+  - { key: bamboo_slip, role: pull_ticket_standard, label: demo.cur.bamboo_slip }
+  - { key: shard, role: exchange, label: demo.cur.shard }
+  - { key: herb, role: training, label: demo.cur.herb }
+
+tables:
+  - key: family
+    entries:
+      - { value: farmer, weight: 45 }
+      - { value: smith, weight: 20 }
+      - { value: healer, weight: 15 }
+      - { value: merchant, weight: 15 }
+      - { value: elder, weight: 5 }
+  - key: talent
+    entries:
+      - { value: A, weight: 5 }
+      - { value: B, weight: 20 }
+      - { value: C, weight: 45 }
+      - { value: D, weight: 30 }

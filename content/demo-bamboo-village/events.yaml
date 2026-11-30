@@ -1,0 +1,381 @@
+# 20 événements du mode Vie libre. 1 tour = 1 année (turn = âge).
+events:
+  - key: demo.ev.birth
+    modes: [life]
+    once: true
+    weight: 10000
+    when: turn == 0
+    text: demo.ev.birth.text
+    choices:
+      - id: cry
+        text: demo.ev.birth.cry
+        effects:
+          - { type: roll_table, table: family, into: family }
+          - { type: roll_table, table: talent, into: talent }
+          - { type: stat_add, stat: spirit, amount: 1 }
+      - id: sleep
+        text: demo.ev.birth.sleep
+        effects:
+          - { type: roll_table, table: family, into: family }
+          - { type: roll_table, table: talent, into: talent }
+          - { type: stat_add, stat: body, amount: 1 }
+
+  - key: demo.ev.river
+    modes: [life]
+    cooldown: 2
+    when: turn between 3 and 10
+    text: demo.ev.river.text
+    choices:
+      - { id: swim, text: demo.ev.river.swim, effects: [{ type: stat_add, stat: body, amount: 2 }] }
+      - {
+          id: watch,
+          text: demo.ev.river.watch,
+          effects: [{ type: stat_add, stat: mind, amount: 2 }],
+        }
+
+  - key: demo.ev.granny_tea
+    modes: [life]
+    cooldown: 3
+    when: turn between 4 and 14
+    text: demo.ev.granny_tea.text
+    choices:
+      - id: listen
+        text: demo.ev.granny_tea.listen
+        effects:
+          - { type: stat_add, stat: mind, amount: 2 }
+          - { type: relation_add, target: granny_su, amount: 5 }
+      - id: help
+        text: demo.ev.granny_tea.help
+        effects:
+          - { type: stat_add, stat: craft, amount: 1 }
+          - { type: currency_add, currency: coin, amount: 2 }
+
+  - key: demo.ev.family_trade
+    modes: [life]
+    once: true
+    weight: 300
+    when: turn between 8 and 16
+    text: demo.ev.family_trade.text
+    choices:
+      - {
+          id: farm,
+          text: demo.ev.family_trade.farm,
+          when: "family == 'farmer'",
+          effects: [{ type: stat_add, stat: body, amount: 5 }],
+        }
+      - {
+          id: forge,
+          text: demo.ev.family_trade.forge,
+          when: "family == 'smith'",
+          effects: [{ type: stat_add, stat: craft, amount: 5 }],
+        }
+      - {
+          id: heal,
+          text: demo.ev.family_trade.heal,
+          when: "family == 'healer'",
+          effects: [{ type: stat_add, stat: spirit, amount: 5 }],
+        }
+      - {
+          id: trade,
+          text: demo.ev.family_trade.trade,
+          when: "family == 'merchant'",
+          effects: [{ type: currency_add, currency: coin, amount: 10 }],
+        }
+      - {
+          id: study,
+          text: demo.ev.family_trade.study,
+          when: "family == 'elder'",
+          effects: [{ type: stat_add, stat: mind, amount: 5 }],
+        }
+      - id: rebel
+        text: demo.ev.family_trade.rebel
+        effects:
+          - { type: set_flag, flag: rebel }
+          - { type: stat_add, stat: luck, amount: 3 }
+
+  - key: demo.ev.meet_rival
+    modes: [life]
+    once: true
+    when: turn between 6 and 15
+    text: demo.ev.meet_rival.text
+    choices:
+      - {
+          id: befriend,
+          text: demo.ev.meet_rival.befriend,
+          effects: [{ type: relation_add, target: xiao_long, amount: 10 }],
+        }
+      - id: compete
+        text: demo.ev.meet_rival.compete
+        effects:
+          - { type: stat_add, stat: body, amount: 3 }
+          - { type: relation_add, target: xiao_long, amount: -5 }
+          - { type: set_flag, flag: rivalry }
+
+  - key: demo.ev.awakening
+    modes: [life]
+    once: true
+    weight: 500
+    when: turn >= 12 && !flag.awakened
+    text: demo.ev.awakening.text
+    choices:
+      - id: open
+        text: demo.ev.awakening.open
+        effects:
+          - { type: set_flag, flag: awakened }
+          - { type: goto, event: demo.ev.awakening_result }
+      - { id: refuse, text: demo.ev.awakening.refuse, effects: [{ type: set_flag, flag: mundane }] }
+
+  - key: demo.ev.awakening_result
+    modes: [life]
+    when: 'false'
+    text: demo.ev.awakening_result.text
+    choices:
+      - {
+          id: grade_a,
+          text: demo.ev.awakening_result.a,
+          when: "talent == 'A'",
+          effects: [{ type: stat_add, stat: spirit, amount: 20 }],
+        }
+      - {
+          id: grade_b,
+          text: demo.ev.awakening_result.b,
+          when: "talent == 'B'",
+          effects: [{ type: stat_add, stat: spirit, amount: 12 }],
+        }
+      - {
+          id: grade_c,
+          text: demo.ev.awakening_result.c,
+          when: "talent == 'C'",
+          effects: [{ type: stat_add, stat: spirit, amount: 6 }],
+        }
+      - {
+          id: grade_d,
+          text: demo.ev.awakening_result.d,
+          when: "talent == 'D'",
+          effects: [{ type: stat_add, stat: spirit, amount: 2 }],
+        }
+
+  - key: demo.ev.master_test
+    modes: [life]
+    once: true
+    weight: 200
+    when: flag.awakened && turn between 13 and 25
+    text: demo.ev.master_test.text
+    choices:
+      - {
+          id: accept,
+          text: demo.ev.master_test.accept,
+          effects: [{ type: goto, event: demo.ev.master_trial }],
+        }
+      - {
+          id: decline,
+          text: demo.ev.master_test.decline,
+          effects: [{ type: set_flag, flag: no_master }],
+        }
+
+  - key: demo.ev.master_trial
+    modes: [life]
+    when: 'false'
+    text: demo.ev.master_trial.text
+    choices:
+      - id: pass
+        text: demo.ev.master_trial.pass
+        when: stat.spirit >= 10
+        effects:
+          - { type: set_flag, flag: disciple }
+          - { type: relation_add, target: master_hu, amount: 20 }
+      - {
+          id: fail,
+          text: demo.ev.master_trial.fail,
+          effects: [{ type: stat_add, stat: body, amount: 1 }],
+        }
+
+  - key: demo.ev.training
+    modes: [life]
+    weight: 150
+    when: flag.disciple
+    text: demo.ev.training.text
+    choices:
+      - {
+          id: body,
+          text: demo.ev.training.body,
+          effects: [{ type: stat_add, stat: body, amount: 3 }],
+        }
+      - {
+          id: mind,
+          text: demo.ev.training.mind,
+          effects: [{ type: stat_add, stat: mind, amount: 3 }],
+        }
+      - {
+          id: spirit,
+          text: demo.ev.training.spirit,
+          effects: [{ type: stat_add, stat: spirit, amount: 3 }],
+        }
+
+  - key: demo.ev.lantern_festival
+    modes: [life]
+    cooldown: 4
+    weight: 250
+    when: turn >= 5 && turn % 5 == 0
+    text: demo.ev.lantern_festival.text
+    choices:
+      - {
+          id: dance,
+          text: demo.ev.lantern_festival.dance,
+          effects: [{ type: stat_add, stat: luck, amount: 2 }],
+        }
+      - id: buy
+        text: demo.ev.lantern_festival.buy
+        when: cur.coin >= 2
+        effects:
+          - { type: currency_add, currency: coin, amount: -2 }
+          - { type: give, item: paper_lantern, amount: 1 }
+
+  - key: demo.ev.market
+    modes: [life]
+    cooldown: 3
+    when: turn >= 10
+    text: demo.ev.market.text
+    choices:
+      - {
+          id: sell,
+          text: demo.ev.market.sell,
+          when: stat.craft >= 5,
+          effects: [{ type: currency_add, currency: coin, amount: 5 }],
+        }
+      - id: herbs
+        text: demo.ev.market.herbs
+        when: cur.coin >= 3
+        effects:
+          - { type: currency_add, currency: coin, amount: -3 }
+          - { type: currency_add, currency: herb, amount: 1 }
+      - { id: leave, text: demo.ev.market.leave }
+
+  - key: demo.ev.bandit_raid
+    modes: [life]
+    cooldown: 8
+    weight: 120
+    when: turn between 16 and 40
+    text: demo.ev.bandit_raid.text
+    choices:
+      - id: fight
+        text: demo.ev.bandit_raid.fight
+        when: stat.body >= 15
+        effects:
+          - { type: set_flag, flag: hero }
+          - { type: currency_add, currency: coin, amount: 10 }
+      - {
+          id: rush,
+          text: demo.ev.bandit_raid.rush,
+          effects: [{ type: goto, event: demo.ev.injury }],
+        }
+      - {
+          id: hide,
+          text: demo.ev.bandit_raid.hide,
+          effects: [{ type: stat_add, stat: luck, amount: 1 }],
+        }
+
+  - key: demo.ev.injury
+    modes: [life]
+    when: 'false'
+    text: demo.ev.injury.text
+    choices:
+      - {
+          id: rest,
+          text: demo.ev.injury.rest,
+          effects: [{ type: stat_add, stat: body, amount: -3 }],
+        }
+
+  - key: demo.ev.black_kite_offer
+    modes: [life]
+    once: true
+    weight: 200
+    when: flag.hero && turn >= 20
+    text: demo.ev.black_kite_offer.text
+    choices:
+      - id: join
+        text: demo.ev.black_kite_offer.join
+        effects:
+          - { type: set_flag, flag: outlaw }
+          - { type: currency_add, currency: coin, amount: 50 }
+          - { type: relation_add, target: black_kite, amount: 20 }
+      - {
+          id: refuse,
+          text: demo.ev.black_kite_offer.refuse,
+          effects: [{ type: relation_add, target: black_kite, amount: -20 }],
+        }
+
+  - key: demo.ev.panda_grove
+    modes: [life]
+    cooldown: 6
+    when: turn >= 7
+    text: demo.ev.panda_grove.text
+    choices:
+      - {
+          id: feed,
+          text: demo.ev.panda_grove.feed,
+          effects: [{ type: stat_add, stat: spirit, amount: 2 }],
+        }
+      - {
+          id: play,
+          text: demo.ev.panda_grove.play,
+          effects: [{ type: stat_add, stat: luck, amount: 2 }],
+        }
+
+  - key: demo.ev.mist_fox
+    modes: [life]
+    once: true
+    weight: 300
+    when: flag.awakened && stat.spirit >= 15
+    text: demo.ev.mist_fox.text
+    choices:
+      - id: follow
+        text: demo.ev.mist_fox.follow
+        effects:
+          - { type: set_flag, flag: fox_blessing }
+          - { type: stat_add, stat: luck, amount: 10 }
+      - { id: ignore, text: demo.ev.mist_fox.ignore }
+
+  - key: demo.ev.quiet_year
+    modes: [life]
+    weight: 20
+    when: turn >= 1 # sinon elle peut passer avant la naissance (0,2 % des vies)
+    text: demo.ev.quiet_year.text
+    choices:
+      - {
+          id: rest,
+          text: demo.ev.quiet_year.rest,
+          effects: [{ type: stat_add, stat: body, amount: 1 }],
+        }
+      - {
+          id: study,
+          text: demo.ev.quiet_year.study,
+          effects: [{ type: stat_add, stat: mind, amount: 1 }],
+        }
+
+  - key: demo.ev.illness
+    modes: [life]
+    cooldown: 5
+    weight: 80
+    when: turn >= 45
+    text: demo.ev.illness.text
+    choices:
+      - id: healer
+        text: demo.ev.illness.healer
+        when: cur.coin >= 5
+        effects:
+          - { type: currency_add, currency: coin, amount: -5 }
+          - { type: stat_add, stat: body, amount: 2 }
+      - {
+          id: endure,
+          text: demo.ev.illness.endure,
+          effects: [{ type: stat_add, stat: body, amount: -5 }],
+        }
+
+  - key: demo.ev.old_age
+    modes: [life]
+    weight: 300
+    when: turn >= 60
+    text: demo.ev.old_age.text
+    choices:
+      - { id: accept, text: demo.ev.old_age.accept, effects: [{ type: end, reason: old_age }] }

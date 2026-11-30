@@ -1,0 +1,120 @@
+# Textes FR du pack de démo. Clé = valeur. {placeholders} réservés pour plus tard.
+demo.tier.villager: Villageois
+demo.tier.apprentice: Apprenti
+demo.tier.adept: Adepte
+demo.tier.master: Maître
+demo.tier.grandmaster: Grand maître
+
+demo.stat.body: Corps
+demo.stat.mind: Esprit
+demo.stat.spirit: Souffle
+demo.stat.luck: Chance
+demo.stat.craft: Artisanat
+
+demo.cur.coin: Sapèques
+demo.cur.jade: Jade
+demo.cur.lantern: Lanterne de vœu
+demo.cur.bamboo_slip: Lamelle de bambou
+demo.cur.shard: Éclat d'échange
+demo.cur.herb: Herbe médicinale
+
+demo.char.mei.village: Mei — Fille du village
+demo.char.mei.festival: Mei — Nuit des lanternes
+demo.char.master_hu: Maître Hu, l'ermite
+demo.char.bao: Bao, le forgeron
+demo.char.lin: Lin, la guérisseuse
+demo.char.zhu: Zhu, le marchand
+demo.char.xiao_long: Xiao Long, le rival
+demo.char.granny_su: Grand-mère Su
+demo.char.ferryman_wen: Wen, le passeur
+demo.char.black_kite: Milan Noir, chef de bande
+demo.char.hill_bandits: Bandits de la colline
+demo.char.giant_panda: Le panda du bosquet
+demo.char.mist_fox: Le renard des brumes
+
+demo.ev.birth.text: Tu viens au monde au Village de Bambou, sous la pluie de printemps.
+demo.ev.birth.cry: Pousser un grand cri
+demo.ev.birth.sleep: Dormir aussitôt
+
+demo.ev.river.text: Les enfants du village jouent au bord de la rivière.
+demo.ev.river.swim: Plonger avec eux
+demo.ev.river.watch: Observer les poissons depuis la rive
+
+demo.ev.granny_tea.text: Grand-mère Su t'invite dans sa maison de thé.
+demo.ev.granny_tea.listen: Écouter ses vieilles histoires
+demo.ev.granny_tea.help: L'aider à servir les clients
+
+demo.ev.family_trade.text: Ta famille veut t'apprendre son métier.
+demo.ev.family_trade.farm: Travailler les rizières
+demo.ev.family_trade.forge: Apprendre la forge
+demo.ev.family_trade.heal: Préparer les remèdes
+demo.ev.family_trade.trade: Tenir l'échoppe
+demo.ev.family_trade.study: Copier les rouleaux des anciens
+demo.ev.family_trade.rebel: Refuser et partir explorer la forêt
+
+demo.ev.meet_rival.text: Un garçon nommé Xiao Long te défie du regard.
+demo.ev.meet_rival.befriend: Lui tendre la main
+demo.ev.meet_rival.compete: Le défier à la course
+
+demo.ev.awakening.text: Une chaleur étrange monte en toi. Ton souffle cherche à s'éveiller.
+demo.ev.awakening.open: Laisser le souffle s'ouvrir
+demo.ev.awakening.refuse: Le refouler et rester un villageois
+
+demo.ev.awakening_result.text: Le souffle s'éveille. Sa force dépend de ton talent.
+demo.ev.awakening_result.a: Un torrent ! (talent A)
+demo.ev.awakening_result.b: Une rivière vive (talent B)
+demo.ev.awakening_result.c: Un ruisseau régulier (talent C)
+demo.ev.awakening_result.d: Un mince filet (talent D)
+
+demo.ev.master_test.text: Maître Hu, l'ermite de la montagne, propose de te mettre à l'épreuve.
+demo.ev.master_test.accept: Accepter l'épreuve
+demo.ev.master_test.decline: Décliner poliment
+
+demo.ev.master_trial.text: Le maître te demande de faire léviter une feuille par ton souffle.
+demo.ev.master_trial.pass: Concentrer ton souffle
+demo.ev.master_trial.fail: Essayer de toutes tes forces
+
+demo.ev.training.text: Une nouvelle journée d'entraînement avec Maître Hu.
+demo.ev.training.body: Porter des seaux d'eau sur la montagne
+demo.ev.training.mind: Méditer sur les rouleaux
+demo.ev.training.spirit: Guider ton souffle
+
+demo.ev.lantern_festival.text: C'est la fête des lanternes au village.
+demo.ev.lantern_festival.dance: Danser sur la place
+demo.ev.lantern_festival.buy: Acheter une lanterne en papier (2 sapèques)
+
+demo.ev.market.text: Zhu le marchand a installé son étal.
+demo.ev.market.sell: Vendre tes objets artisanaux
+demo.ev.market.herbs: Acheter des herbes médicinales (3 sapèques)
+demo.ev.market.leave: Passer ton chemin
+
+demo.ev.bandit_raid.text: Les bandits de la colline attaquent le village !
+demo.ev.bandit_raid.fight: Les repousser
+demo.ev.bandit_raid.rush: Te jeter dans la mêlée
+demo.ev.bandit_raid.hide: Te cacher dans le grenier
+
+demo.ev.injury.text: Tu es blessé pendant l'affrontement.
+demo.ev.injury.rest: Te reposer pour guérir
+
+demo.ev.black_kite_offer.text: Milan Noir, le chef des bandits, admire ton courage et te propose de le rejoindre.
+demo.ev.black_kite_offer.join: Rejoindre sa bande
+demo.ev.black_kite_offer.refuse: Le chasser du village
+
+demo.ev.panda_grove.text: Le panda du bosquet mâchonne des pousses de bambou.
+demo.ev.panda_grove.feed: Lui apporter de jeunes pousses
+demo.ev.panda_grove.play: Jouer avec lui
+
+demo.ev.mist_fox.text: Un renard aux yeux d'argent apparaît dans la brume et te fixe.
+demo.ev.mist_fox.follow: Le suivre dans la brume
+demo.ev.mist_fox.ignore: Rentrer au village
+
+demo.ev.quiet_year.text: Une année paisible passe au village.
+demo.ev.quiet_year.rest: Prendre soin de ta santé
+demo.ev.quiet_year.study: Lire quelques rouleaux
+
+demo.ev.illness.text: La fièvre te cloue au lit.
+demo.ev.illness.healer: Faire venir Lin la guérisseuse (5 sapèques)
+demo.ev.illness.endure: Endurer seul
+
+demo.ev.old_age.text: Tes forces t'abandonnent. Le village se rassemble autour de toi.
+demo.ev.old_age.accept: Fermer les yeux en paix

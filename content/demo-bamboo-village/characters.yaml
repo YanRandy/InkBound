@@ -1,0 +1,189 @@
+# 12 personnages : 1 MC, principaux, secondaires, PNJ, antagoniste, unité collective, bêtes.
+characters:
+  - key: mei
+    category: mc
+    variants:
+      - key: mei.village
+        name: demo.char.mei.village
+        pullClass: high
+        baseStar: 1
+        maxStar: 5
+        statsUsed: [body, mind, spirit, luck]
+        growth: { spirit: 0.2, luck: 0.1 }
+        forms:
+          - { index: 1, star: 1, powerTier: villager }
+          - { index: 2, star: 2, powerTier: apprentice }
+          - { index: 3, star: 3, powerTier: adept }
+          - { index: 4, star: 4, powerTier: master }
+          - { index: 5, star: 5, powerTier: grandmaster }
+      - key: mei.lantern_festival
+        name: demo.char.mei.festival
+        pullClass: high
+        baseStar: 2
+        maxStar: 5
+        statsUsed: [mind, spirit, luck]
+        growth: { luck: 0.3 }
+        forms:
+          - { index: 1, star: 2, powerTier: apprentice }
+          - { index: 2, star: 3, powerTier: adept }
+          - { index: 3, star: 4, powerTier: master }
+          - { index: 4, star: 5, powerTier: grandmaster }
+
+  - key: master_hu
+    category: main
+    variants:
+      - key: master_hu.hermit
+        name: demo.char.master_hu
+        pullClass: high
+        baseStar: 4
+        maxStar: 5
+        statsUsed: [mind, spirit, craft]
+        growth: { mind: 0.2 }
+        forms:
+          - { index: 1, star: 4, powerTier: master }
+          - { index: 2, star: 5, powerTier: grandmaster }
+
+  - key: bao
+    category: main
+    variants:
+      - key: bao.smith
+        name: demo.char.bao
+        pullClass: high
+        baseStar: 1
+        maxStar: 4
+        statsUsed: [body, craft, luck]
+        growth: { craft: 0.25 }
+        forms:
+          - { index: 1, star: 1, powerTier: villager }
+          - { index: 2, star: 2, powerTier: apprentice }
+          - { index: 3, star: 3, powerTier: adept }
+          - { index: 4, star: 4, powerTier: master }
+
+  - key: lin
+    category: main
+    variants:
+      - key: lin.healer
+        name: demo.char.lin
+        pullClass: high
+        baseStar: 2
+        maxStar: 4
+        statsUsed: [mind, spirit, craft]
+        growth: { spirit: 0.15, craft: 0.1 }
+        forms:
+          - { index: 1, star: 2, powerTier: apprentice }
+          - { index: 2, star: 3, powerTier: adept }
+          - { index: 3, star: 4, powerTier: master }
+
+  - key: zhu
+    category: secondary
+    variants:
+      - key: zhu.merchant
+        name: demo.char.zhu
+        pullClass: mid
+        baseStar: 1
+        maxStar: 3
+        statsUsed: [mind, luck, craft]
+        growth: { luck: 0.2 }
+        forms:
+          - { index: 1, star: 1, powerTier: villager }
+          - { index: 2, star: 2, powerTier: apprentice }
+          - { index: 3, star: 3, powerTier: adept }
+
+  - key: xiao_long
+    category: secondary
+    variants:
+      - key: xiao_long.rival
+        name: demo.char.xiao_long
+        pullClass: mid
+        baseStar: 1
+        maxStar: 4
+        statsUsed: [body, mind, luck]
+        growth: { body: 0.2 }
+        forms:
+          - { index: 1, star: 1, powerTier: villager }
+          - { index: 2, star: 2, powerTier: apprentice }
+          - { index: 3, star: 3, powerTier: adept }
+          - { index: 4, star: 4, powerTier: master }
+
+  - key: granny_su
+    category: npc
+    variants:
+      - key: granny_su.tea_house
+        name: demo.char.granny_su
+        pullClass: common
+        baseStar: 1
+        maxStar: 2
+        statsUsed: [mind, spirit, luck]
+        forms:
+          - { index: 1, star: 1, powerTier: villager }
+          - { index: 2, star: 2, powerTier: apprentice }
+
+  - key: ferryman_wen
+    category: npc
+    variants:
+      - key: ferryman_wen.river
+        name: demo.char.ferryman_wen
+        pullClass: common
+        baseStar: 1
+        maxStar: 2
+        statsUsed: [body, luck, craft]
+        forms:
+          - { index: 1, star: 1, powerTier: villager }
+          - { index: 2, star: 2, powerTier: apprentice }
+
+  - key: black_kite
+    category: antagonist
+    variants:
+      - key: black_kite.chief
+        name: demo.char.black_kite
+        pullClass: high
+        baseStar: 3
+        maxStar: 4
+        statsUsed: [body, mind, luck]
+        growth: { body: 0.15, mind: 0.1 }
+        forms:
+          - { index: 1, star: 3, powerTier: adept }
+          - { index: 2, star: 4, powerTier: master }
+
+  - key: hill_bandits
+    category: fodder_unit
+    isCollective: true
+    variants:
+      - key: hill_bandits.band
+        name: demo.char.hill_bandits
+        pullClass: common
+        baseStar: 1
+        maxStar: 2
+        statsUsed: [body, luck, craft]
+        forms:
+          - { index: 1, star: 1, powerTier: villager }
+          - { index: 2, star: 2, powerTier: apprentice }
+
+  - key: giant_panda
+    category: beast
+    variants:
+      - key: giant_panda.grove
+        name: demo.char.giant_panda
+        pullClass: mid
+        baseStar: 2
+        maxStar: 3
+        statsUsed: [body, spirit, luck]
+        growth: { body: 0.3 }
+        forms:
+          - { index: 1, star: 2, powerTier: apprentice }
+          - { index: 2, star: 3, powerTier: adept }
+
+  - key: mist_fox
+    category: beast
+    variants:
+      - key: mist_fox.spirit
+        name: demo.char.mist_fox
+        pullClass: mid
+        baseStar: 2
+        maxStar: 4
+        statsUsed: [mind, spirit, luck]
+        growth: { spirit: 0.25 }
+        forms:
+          - { index: 1, star: 2, powerTier: apprentice }
+          - { index: 2, star: 3, powerTier: adept }
+          - { index: 3, star: 4, powerTier: master }
