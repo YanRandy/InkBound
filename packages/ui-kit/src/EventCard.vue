@@ -23,38 +23,67 @@ defineProps<{
 
 <style scoped>
 .ink-card {
-  background: var(--ink-paper-2, #ebe3d2);
-  border: 1px solid color-mix(in srgb, var(--ink-ink, #1b1a17) 15%, transparent);
+  position: relative;
+  background:
+    radial-gradient(
+      120% 80% at 50% 0%,
+      color-mix(in srgb, var(--ink-gold, #b8892b) 10%, transparent),
+      transparent 60%
+    ),
+    linear-gradient(
+      180deg,
+      var(--ink-paper-2, #ebe3d2),
+      var(--ink-surface-2, var(--ink-paper-2, #ebe3d2))
+    );
+  border: 1px solid var(--ink-border, color-mix(in srgb, var(--ink-ink, #1b1a17) 15%, transparent));
   border-radius: var(--ink-radius, 14px);
-  padding: 1.25rem 1.25rem 1rem;
-  box-shadow: 0 6px 20px rgb(0 0 0 / 0.08);
+  padding: 1.4rem 1.25rem 1.1rem;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ink-gold, #b8892b) 8%, transparent) inset,
+    0 18px 40px -18px rgb(0 0 0 / 0.55),
+    0 0 32px -12px var(--ink-glow, transparent);
+}
+/* Liseré lumineux en haut de la carte. */
+.ink-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 18% auto;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--ink-gold-bright, var(--ink-gold, #b8892b)),
+    transparent
+  );
 }
 .ink-card__title {
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--ink-muted, #6b6457);
-  margin-bottom: 0.5rem;
+  letter-spacing: 0.18em;
+  color: var(--ink-gold, #b8892b);
+  margin-bottom: 0.6rem;
 }
 .ink-card__text {
-  font-family: var(--ink-font-title, Georgia, serif);
-  font-size: 1.15rem;
-  line-height: 1.5;
-  margin: 0 0 1rem;
+  font-family: var(--ink-font-story, var(--ink-font-title, Georgia, serif));
+  font-size: 1.22rem;
+  line-height: 1.55;
+  margin: 0 0 1.1rem;
 }
 .ink-card__choices {
   display: grid;
-  gap: 0.5rem;
+  gap: 0.55rem;
 }
 .ink-card-enter-active,
 .ink-card-leave-active {
   transition:
-    opacity 0.25s ease,
-    transform 0.25s ease;
+    opacity 0.3s ease,
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.3s ease;
 }
 .ink-card-enter-from {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(14px) scale(0.98);
+  filter: blur(4px);
 }
 .ink-card-leave-to {
   opacity: 0;

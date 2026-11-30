@@ -22,25 +22,34 @@ const emit = defineEmits<{ select: [] }>();
   align-items: center;
   gap: 0.75rem;
   width: 100%;
+  min-height: 48px;
   text-align: left;
   font: inherit;
   color: inherit;
-  background: var(--ink-paper, #f4efe4);
-  border: 1px solid color-mix(in srgb, var(--ink-ink, #1b1a17) 20%, transparent);
+  background: color-mix(in srgb, var(--ink-paper, #f4efe4) 70%, transparent);
+  border: 1px solid var(--ink-border, color-mix(in srgb, var(--ink-ink, #1b1a17) 20%, transparent));
   border-radius: calc(var(--ink-radius, 14px) - 4px);
   padding: 0.75rem 0.9rem;
   cursor: pointer;
   transition:
-    border-color 0.15s,
+    border-color 0.2s,
+    box-shadow 0.2s,
+    background 0.2s,
     transform 0.1s;
 }
 .ink-choice:hover:not(:disabled),
 .ink-choice:focus-visible {
-  border-color: var(--ink-seal, #b3261e);
+  border-color: var(--ink-gold, #b8892b);
+  background: color-mix(in srgb, var(--ink-gold, #b8892b) 9%, var(--ink-paper, #f4efe4));
+  box-shadow: 0 0 18px -6px var(--ink-glow, transparent);
   outline: none;
 }
+.ink-choice:focus-visible {
+  outline: 2px solid var(--ink-gold-bright, var(--ink-gold, #b8892b));
+  outline-offset: 2px;
+}
 .ink-choice:active:not(:disabled) {
-  transform: scale(0.99);
+  transform: scale(0.985);
 }
 .ink-choice:disabled {
   opacity: 0.5;
@@ -50,12 +59,19 @@ const emit = defineEmits<{ select: [] }>();
   flex: none;
   display: grid;
   place-items: center;
-  width: 1.6rem;
-  height: 1.6rem;
+  width: 1.7rem;
+  height: 1.7rem;
   border-radius: 50%;
+  font-family: var(--ink-font-body, system-ui, sans-serif);
   font-size: 0.8rem;
   font-weight: 700;
-  color: #fff;
-  background: var(--ink-seal, #b3261e);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-gold, #b8892b);
+  border: 1px solid var(--ink-gold, #b8892b);
+  background: radial-gradient(
+    circle at 35% 30%,
+    color-mix(in srgb, var(--ink-gold, #b8892b) 30%, transparent),
+    transparent 70%
+  );
 }
 </style>

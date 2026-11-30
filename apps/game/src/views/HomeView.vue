@@ -2,7 +2,7 @@
   <ion-page>
     <ion-content class="ion-padding">
       <main class="home">
-        <h1 class="ink-title home__title">{{ t('app.title') }}</h1>
+        <h1 class="ink-title ink-title--shine home__title">{{ t('app.title') }}</h1>
         <p class="home__tagline">{{ t('app.tagline') }}</p>
         <p class="home__pack">{{ t('home.pack', { name: packName }) }}</p>
 
@@ -65,16 +65,31 @@ function onLang(e: CustomEvent<{ value?: string | number }>): void {
   text-align: center;
 }
 .home__title {
-  font-size: 2.6rem;
+  font-size: clamp(2.6rem, 11vw, 3.6rem);
+  font-weight: 600;
   margin: 0;
+}
+/* Sceau sous le titre. */
+.home__title::after {
+  content: '';
+  display: block;
+  width: 3.5rem;
+  height: 1px;
+  margin: 0.9rem auto 0;
+  background: linear-gradient(90deg, transparent, var(--ink-gold), transparent);
 }
 .home__tagline {
   color: var(--ink-muted);
   margin: 0.25rem 0 0.5rem;
 }
 .home__pack {
-  font-size: 0.85rem;
-  color: var(--ink-muted);
+  display: inline-block;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-gold);
+  border: 1px solid var(--ink-border);
+  border-radius: 999px;
+  padding: 0.25rem 0.8rem;
 }
 .home__actions {
   display: grid;

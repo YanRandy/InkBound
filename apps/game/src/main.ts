@@ -10,15 +10,28 @@ import '@ionic/vue/css/typography.css';
 import '@ionic/vue/css/padding.css';
 import '@ionic/vue/css/flex-utils.css';
 import '@ionic/vue/css/display.css';
-import '@ionic/vue/css/palettes/dark.system.css';
+import '@ionic/vue/css/palettes/dark.class.css';
+
+/* Polices embarquées (fonctionnent hors ligne). */
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource-variable/inter';
+import '@fontsource/orbitron/600.css';
 
 import './theme/variables.css';
+import demo from 'virtual:inkbound/pack/demo-bamboo-village';
+import { ThemePreset } from '@inkbound/content-schema';
+import { applyTheme } from './theme/presets';
 
 import App from './App.vue';
 import { useEngine } from './engine/client';
 import { i18n } from './i18n';
 import { router } from './router';
 import { provideLifeEngine, useLifeStore } from './stores/life';
+
+// Thème du pack (choisi selon le genre du livre). `?theme=scifi` force un préréglage pour l'aperçu.
+const forced = ThemePreset.safeParse(new URLSearchParams(location.search).get('theme'));
+applyTheme(forced.success ? { preset: forced.data } : demo.pack.meta.theme);
 
 provideLifeEngine(useEngine);
 

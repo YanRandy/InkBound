@@ -7,7 +7,7 @@
     </ion-header>
     <ion-content class="ion-padding">
       <main v-if="life.state && life.ended" class="summary">
-        <p class="summary__end ink-title">{{ endLabel }}</p>
+        <p class="summary__end ink-title ink-title--shine">{{ endLabel }}</p>
 
         <section class="summary__stats">
           <StatBar

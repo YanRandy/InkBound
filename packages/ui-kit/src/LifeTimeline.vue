@@ -21,26 +21,28 @@ defineProps<{ entries: readonly TimelineEntry[] }>();
 .ink-timeline {
   list-style: none;
   margin: 0;
-  padding: 0 0 0 0.75rem;
-  border-left: 2px solid color-mix(in srgb, var(--ink-seal, #b3261e) 50%, transparent);
+  padding: 0 0 0 0.85rem;
+  border-left: 1px solid transparent;
+  border-image: linear-gradient(180deg, var(--ink-gold, #b8892b), transparent) 1;
 }
 .ink-timeline__item {
   position: relative;
   display: grid;
   grid-template-columns: 4.5rem 1fr;
   gap: 0.5rem;
-  padding: 0.35rem 0;
+  padding: 0.4rem 0;
   font-size: 0.9rem;
 }
 .ink-timeline__item::before {
   content: '';
   position: absolute;
-  left: calc(-0.75rem - 5px);
-  top: 0.75rem;
+  left: calc(-0.85rem - 4.5px);
+  top: 0.8rem;
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--ink-seal, #b3261e);
+  background: var(--ink-gold, #b8892b);
+  box-shadow: 0 0 8px var(--ink-glow, transparent);
 }
 .ink-timeline__turn {
   color: var(--ink-muted, #6b6457);

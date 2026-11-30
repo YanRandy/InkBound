@@ -1,41 +1,114 @@
 /*
- * Thème de base « encre et papier ». Chaque content pack pourra surcharger
- * ces variables (--ink-*) pour avoir sa propre identité visuelle.
+ * Variables de repli (thème xianxia « Encre & Or »). Au démarrage, applyTheme()
+ * pose les vraies valeurs du préréglage choisi par le pack (voir presets.ts) :
+ *   xianxia | fantasy | scifi | romance | modern | gothic
  */
 :root {
-  --ink-paper: #f4efe4;
-  --ink-paper-2: #ebe3d2;
-  --ink-ink: #1b1a17;
-  --ink-muted: #6b6457;
+  --ink-paper: #0e0c09;
+  --ink-paper-2: #1a1610;
+  --ink-surface-2: #14110c;
+  --ink-ink: #f1e9d8;
+  --ink-muted: #a89f8a;
+  --ink-gold: #e2be6a;
+  --ink-gold-bright: #f0d184;
   --ink-seal: #b3261e;
-  --ink-gold: #b8892b;
-  --ink-jade: #2f7d6b;
-  --ink-radius: 14px;
-  --ink-font-title: 'Noto Serif', Georgia, 'Times New Roman', serif;
-  --ink-font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ink-jade: #4fc3a1;
+  --ink-border: #e2be6a40;
+  --ink-glow: #e2be6a55;
+  --ink-radius: 16px;
+  --ink-font-title: 'Cormorant Garamond', 'Noto Serif SC', 'Noto Serif', Georgia, serif;
+  --ink-font-story: var(--ink-font-title);
+  --ink-font-body:
+    'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   --ion-background-color: var(--ink-paper);
   --ion-text-color: var(--ink-ink);
-  --ion-color-primary: var(--ink-seal);
-  --ion-color-primary-rgb: 179, 38, 30;
-  --ion-color-primary-contrast: #ffffff;
-  --ion-color-primary-shade: #9e211a;
-  --ion-color-primary-tint: #bb3c35;
+  --ion-color-primary: var(--ink-gold);
   --ion-font-family: var(--ink-font-body);
+  --ion-toolbar-background: transparent;
+  --ion-toolbar-border-color: var(--ink-border);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ink-paper: #17150f;
-    --ink-paper-2: #221f17;
-    --ink-ink: #ece5d6;
-    --ink-muted: #a59c8a;
-    --ion-background-color: var(--ink-paper);
-    --ion-text-color: var(--ink-ink);
-  }
+/* Fond d'ambiance : halo de l'accent en haut, vignette en bas. */
+ion-content {
+  --background:
+    radial-gradient(
+      90% 50% at 50% -10%,
+      color-mix(in srgb, var(--ink-gold) 14%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(120% 60% at 50% 120%, rgb(0 0 0 / 0.35), transparent 70%), var(--ink-paper);
+}
+
+ion-toolbar {
+  --background: color-mix(in srgb, var(--ink-paper) 80%, transparent);
+  backdrop-filter: blur(10px);
 }
 
 .ink-title {
   font-family: var(--ink-font-title);
   letter-spacing: 0.02em;
+}
+
+/* Titre doré dégradé (accueil, bilan). */
+.ink-title--shine {
+  background: linear-gradient(
+    180deg,
+    var(--ink-gold-bright),
+    var(--ink-gold) 60%,
+    color-mix(in srgb, var(--ink-gold) 60%, var(--ink-paper))
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 24px var(--ink-glow);
+}
+
+/* Boutons Ionic pleins : dégradé de l'accent + halo. */
+ion-button.button-solid {
+  --background: linear-gradient(180deg, var(--ink-gold-bright), var(--ink-gold));
+  --background-hover: linear-gradient(180deg, var(--ink-gold-bright), var(--ink-gold-bright));
+  --color: var(--ion-color-primary-contrast, #0e0c09);
+  --border-radius: calc(var(--ink-radius) - 4px);
+  --box-shadow: 0 6px 22px -8px var(--ink-glow);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+ion-button.button-outline {
+  --border-color: var(--ink-gold);
+  --color: var(--ink-gold);
+  --border-radius: calc(var(--ink-radius) - 4px);
+}
+
+/* Thèmes clairs : pas de vignette sombre, juste un léger voile d'accent. */
+:root:not(.ion-palette-dark) ion-content {
+  --background:
+    radial-gradient(
+      90% 50% at 50% -10%,
+      color-mix(in srgb, var(--ink-gold) 12%, transparent),
+      transparent 70%
+    ),
+    var(--ink-paper);
+}
+
+/* Le thème scifi garde une touche de grille ; le gothique, du grain. */
+:root[data-theme='scifi'] ion-content {
+  --background:
+    linear-gradient(color-mix(in srgb, var(--ink-gold) 6%, transparent) 1px, transparent 1px) 0 0 /
+      100% 28px,
+    radial-gradient(
+      90% 50% at 50% -10%,
+      color-mix(in srgb, var(--ink-gold) 16%, transparent),
+      transparent 70%
+    ),
+    var(--ink-paper);
+}
+:root[data-theme='gothic'] ion-content {
+  --background:
+    radial-gradient(
+      90% 50% at 50% -10%,
+      color-mix(in srgb, var(--ink-seal) 22%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(120% 70% at 50% 120%, rgb(0 0 0 / 0.6), transparent 70%), var(--ink-paper);
 }
