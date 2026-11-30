@@ -5,6 +5,7 @@ import { CurrencyDef, FlagDef, StatDef } from './registry.js';
 import { Character } from './characters.js';
 import { Artifact } from './artifacts.js';
 import { GameEvent, RollTable } from './events.js';
+import { DEFAULT_THEME, PackTheme } from './theme.js';
 
 export const PackMeta = z.object({
   slug: ContentKey,
@@ -15,6 +16,8 @@ export const PackMeta = z.object({
   /** Livre source (null pour un pack de démo). */
   book: z.string().nullable(),
   defaultLocale: z.string().default('fr'),
+  /** Thème visuel choisi selon le genre du livre (préréglage + surcharges). */
+  theme: PackTheme.default(DEFAULT_THEME),
 });
 
 /** Le content pack complet, tel que lu par le moteur. */

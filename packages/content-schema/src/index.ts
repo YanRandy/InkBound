@@ -6,3 +6,4 @@ export * from './artifacts.js';
 export * from './events.js';
 export * from './gacha.js';
 export * from './pack.js';
+export * from './theme.js';

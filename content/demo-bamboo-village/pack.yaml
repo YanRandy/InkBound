@@ -6,6 +6,9 @@ meta:
   version: 0.1.0
   book: null
   defaultLocale: fr
+  # Thème selon le genre du livre : xianxia | fantasy | scifi | romance | modern | gothic
+  theme:
+    preset: xianxia
 
 power:
   tiers:
