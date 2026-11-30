@@ -9,3 +9,6 @@
 *.webp binary
 *.ico binary
 *.woff2 binary
+# Scripts Windows : fins de ligne CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
