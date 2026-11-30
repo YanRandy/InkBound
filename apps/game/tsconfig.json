@@ -7,5 +7,11 @@
     "jsx": "preserve",
     "exactOptionalPropertyTypes": false
   },
-  "include": ["src/**/*.ts", "src/**/*.vue", "vite.config.ts", "capacitor.config.ts"]
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.vue",
+    "vite.config.ts",
+    "vite-plugin-packs.ts",
+    "capacitor.config.ts"
+  ]
 }

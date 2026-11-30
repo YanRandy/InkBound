@@ -5,11 +5,11 @@
   "description": "Application joueur (Ionic + Vue 3) : web d'abord, Android/iOS via Capacitor.",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vue-tsc --noEmit && vite build",
-    "preview": "vite preview",
+    "dev": "vite --configLoader runner",
+    "build": "vue-tsc --noEmit && vite build --configLoader runner",
+    "preview": "vite preview --configLoader runner",
     "typecheck": "vue-tsc --noEmit",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --configLoader runner --passWithNoTests"
   },
   "dependencies": {
     "@capacitor/core": "^9",
