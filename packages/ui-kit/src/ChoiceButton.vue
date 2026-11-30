@@ -1,7 +1,11 @@
 <template>
   <button type="button" class="ink-choice" :disabled="disabled" @click="emit('select')">
     <span class="ink-choice__index" aria-hidden="true">{{ index }}</span>
-    <span class="ink-choice__label">{{ label }}</span>
+    <span class="ink-choice__body">
+      <span class="ink-choice__label">{{ label }}</span>
+      <!-- Aperçu des effets du choix (facultatif) -->
+      <span v-if="$slots.default" class="ink-choice__fx"><slot /></span>
+    </span>
   </button>
 </template>
 
@@ -17,6 +21,16 @@ const emit = defineEmits<{ select: [] }>();
 </script>
 
 <style scoped>
+.ink-choice__body {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.ink-choice__fx {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
 .ink-choice {
   display: flex;
   align-items: center;

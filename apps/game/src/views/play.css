@@ -647,3 +647,137 @@
     font-size: 17px;
   }
 }
+
+/* ───────────── Portraits 3D, orateur, effets ───────────── */
+.pl__bust {
+  display: block;
+  width: min(300px, 78vw);
+  margin: -4px auto -64px;
+  position: relative;
+  z-index: 0;
+  filter: drop-shadow(0 8px 14px rgb(0 0 0 / 0.18));
+  animation: bust-in 0.35s ease-out;
+}
+@keyframes bust-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.play--rouleau .pl__portrait {
+  overflow: hidden;
+}
+.play--rouleau .pl__portrait img {
+  width: 150%;
+  height: auto;
+  margin-top: 18px;
+  object-fit: cover;
+}
+.pl__speaker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+}
+.pl__speaker img,
+.pl__speaker-seal {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 12%;
+  background: var(--ink-surface-2);
+  border: 2px solid var(--ink-gold);
+}
+.pl__speaker-seal {
+  display: grid;
+  place-items: center;
+  color: var(--ink-gold);
+  font-family: var(--ink-font-title);
+  font-weight: 700;
+}
+.pl__speaker b {
+  font-family: var(--ink-font-title);
+  font-size: 15px;
+}
+
+/* Pastilles d'effet (sous chaque choix) */
+.pl :deep(.fx) {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink-ink);
+  background: color-mix(in srgb, var(--ink-ink) 9%, transparent);
+}
+.pl :deep(.fx--stat) {
+  color: #fff;
+  background: var(--c);
+  text-shadow: 0 1px 0 rgb(0 0 0 / 0.25);
+}
+.pl :deep(.fx--flag) {
+  color: var(--ink-gold);
+  background: color-mix(in srgb, var(--ink-gold) 14%, transparent);
+}
+.play--rouleau :deep(.fx) {
+  color: #fff8e6;
+  background: rgb(0 0 0 / 0.2);
+}
+.play--rouleau :deep(.fx--stat) {
+  background: rgb(255 255 255 / 0.22);
+  box-shadow: inset 0 0 0 1px var(--c);
+}
+
+/* Bouton « Effets » en bas des choix */
+.pl__fxbtn {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--ink-gold);
+  background: transparent;
+  border: 1px dashed color-mix(in srgb, var(--ink-gold) 60%, transparent);
+}
+.pl__fxbtn[aria-pressed='true'] {
+  border-style: solid;
+  background: color-mix(in srgb, var(--ink-gold) 12%, transparent);
+}
+.pl__fxbtn:focus-visible {
+  outline: 2px solid var(--ink-gold);
+  outline-offset: 2px;
+}
+.play--academie .pl__fxbtn {
+  color: #fff;
+  border: 2px solid #fff;
+  background: linear-gradient(180deg, var(--ink-gold-bright), var(--ink-gold));
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--ink-gold) 70%, black);
+  text-shadow: 0 1px 0 rgb(0 0 0 / 0.25);
+}
+.play--academie .pl__fxbtn[aria-pressed='true'] {
+  background: #fff;
+  color: var(--ink-gold);
+  text-shadow: none;
+}
+.play--rouleau .pl__fxbtn {
+  font-family: var(--ink-font-title);
+  letter-spacing: 0.06em;
+  color: var(--ink-seal);
+  border-color: var(--ink-seal);
+}
+@media (min-width: 960px) {
+  .pl__bust {
+    width: 100%;
+    margin: 0 auto;
+  }
+}

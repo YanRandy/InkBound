@@ -77,13 +77,21 @@
               <div class="pl__mrz" aria-hidden="true">{{ mrz }}</div>
             </div>
           </template>
-          <ChibiPortrait
-            v-else-if="style === 'academie'"
-            class="pl__chibi"
-            :label="t('play.you')"
-          />
+          <template v-else-if="style === 'academie'">
+            <img
+              v-if="heroPortrait"
+              :key="heroPortrait"
+              class="pl__bust"
+              :src="heroPortrait"
+              :alt="speaker ? speaker.name : t('play.you')"
+            />
+            <ChibiPortrait v-else class="pl__chibi" :label="t('play.you')" />
+          </template>
           <div v-else class="pl__who">
-            <span class="pl__portrait" aria-hidden="true">命</span>
+            <span class="pl__portrait" aria-hidden="true">
+              <img v-if="youPortrait" :src="youPortrait" alt="" />
+              <template v-else>命</template>
+            </span>
             <p>
               <b>{{ t('play.you') }}</b>
               <span>{{ packName }}</span>
@@ -122,12 +130,21 @@
         </section>
 
         <div class="pl__event">
-          <span v-if="style === 'academie'" class="pl__tag"
-            >{{ t('play.meet') }} · {{ ageText }}</span
-          >
-          <p v-else class="pl__kicker">
-            {{ t('play.decision').toUpperCase() }} · {{ ageText.toUpperCase() }}<i></i>
-          </p>
+          <span v-if="style === 'academie'" class="pl__tag">{{
+            speaker ? speaker.name : `${t('play.meet')} · ${ageText}`
+          }}</span>
+          <template v-else>
+            <p v-if="speaker" class="pl__speaker">
+              <img v-if="speaker.portrait" :src="speaker.portrait" alt="" />
+              <span v-else class="pl__speaker-seal" aria-hidden="true">{{
+                speaker.name.charAt(0)
+              }}</span>
+              <b>{{ speaker.name }}</b>
+            </p>
+            <p class="pl__kicker">
+              {{ t('play.decision').toUpperCase() }} · {{ ageText.toUpperCase() }}<i></i>
+            </p>
+          </template>
           <EventCard
             :event-key="`${life.state?.turn}-${life.view.event.key}`"
             :text="pt(life.view.event.text)"
@@ -139,7 +156,39 @@
               :label="pt(c.text)"
               :disabled="life.busy"
               @select="pick(c.id)"
-            />
+            >
+              <template v-if="showEffects">
+                <span
+                  v-for="(fx, k) in effectsOf(c.id)"
+                  :key="k"
+                  class="fx"
+                  :class="`fx--${fx.kind}`"
+                  :style="
+                    fx.statIndex !== undefined
+                      ? { '--c': `var(--ink-stat-${(fx.statIndex % 6) + 1})` }
+                      : undefined
+                  "
+                  >{{ fxText(fx) }}</span
+                >
+              </template>
+            </ChoiceButton>
+            <button
+              type="button"
+              class="pl__fxbtn"
+              :aria-pressed="showEffects"
+              @click="toggleEffects"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M4 18V6M10 18V10M16 18v-5M22 18H2"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                />
+              </svg>
+              {{ showEffects ? t('play.hideEffects') : t('play.effects') }}
+            </button>
           </EventCard>
           <p v-if="life.busy" class="pl__busy" role="status">{{ t('play.thinking') }}</p>
         </div>
@@ -158,7 +207,7 @@
 <script setup lang="ts">
 import { IonContent, IonPage } from '@ionic/vue';
 import { ChoiceButton, EventCard, LifeTimeline, StatBar, formatCompact } from '@inkbound/ui-kit';
-import { computed, onBeforeUnmount, onMounted, watch } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import demo from 'virtual:inkbound/pack/demo-bamboo-village';
@@ -169,6 +218,8 @@ import avatarUrl from '../assets/art/avatar-pixel.png';
 import sceneUrl from '../assets/art/scene-chronique.png';
 import { usePackText } from '../i18n';
 import { tapFeedback } from '../lib/platform';
+import { describeEffects, type EffectChip } from '../lib/effects';
+import { protagonistPortrait } from '../lib/portraits';
 import { RANKS, statRank, toHanzi } from '../lib/rank';
 import { useLifeStore } from '../stores/life';
 import { currentTheme } from '../theme/presets';
@@ -184,6 +235,67 @@ const packName = computed(() => pt(demo.pack.meta.title));
 const age = computed(() => life.state?.turn ?? 0);
 const ageText = computed(() => `${age.value} ${t('play.years')}`);
 const hanziAge = computed(() => toHanzi(age.value));
+/** Définition de l'événement en cours (orateur, effets des choix) : lue dans le pack. */
+const eventsByKey = new Map(demo.pack.events.map((e) => [e.key, e]));
+const evDef = computed(() => (life.view?.event ? eventsByKey.get(life.view.event.key) : undefined));
+const speaker = computed(() => {
+  const key = evDef.value?.speaker;
+  const ch = key ? demo.pack.characters.find((c) => c.key === key) : undefined;
+  if (!ch) return null;
+  return { key: ch.key, name: pt(ch.variants[0]!.name), portrait: demo.portraits[ch.key] };
+});
+/** Portrait 3D du protagoniste : même variante pour une graine, il vieillit avec l'âge. */
+const youPortrait = computed(() => protagonistPortrait(life.state?.seed ?? '', age.value));
+const heroPortrait = computed(() => speaker.value?.portrait ?? youPortrait.value);
+
+/** Bouton « Effets » : montre ce que chaque choix change (mémorisé sur l'appareil). */
+const FX_KEY = 'inkbound.showEffects';
+function readFxPref(): boolean {
+  try {
+    return localStorage.getItem(FX_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+const showEffects = ref(readFxPref());
+function toggleEffects(): void {
+  showEffects.value = !showEffects.value;
+  try {
+    localStorage.setItem(FX_KEY, showEffects.value ? '1' : '0');
+  } catch {
+    /* stockage indisponible : la préférence reste pour la session */
+  }
+}
+function effectsOf(choiceId: string): EffectChip[] {
+  const c = evDef.value?.choices.find((x) => x.id === choiceId);
+  const chips = c ? describeEffects(c.effects, demo.pack) : [];
+  return chips.length ? chips : [{ kind: 'end', labelKey: null, raw: 'none' }];
+}
+function signed(n = 0): string {
+  return n > 0 ? `+${n}` : `${n}`;
+}
+function fxText(fx: EffectChip): string {
+  if (fx.raw === 'none') return t('fx.none');
+  const label = fx.labelKey ? pt(fx.labelKey) : '';
+  switch (fx.kind) {
+    case 'stat':
+    case 'currency':
+      return `${signed(fx.amount)} ${label || fx.raw}`;
+    case 'flag':
+      return `★ ${label}`;
+    case 'relation':
+      return `${t('fx.relation')} ${signed(fx.amount)} · ${label || fx.raw}`;
+    case 'divergence':
+      return `${t('fx.divergence')} ${signed(fx.amount)}`;
+    case 'item':
+      return `${t('fx.item')} ×${fx.amount ?? 1}`;
+    case 'roll':
+      return t('fx.roll');
+    default:
+      return t('fx.end');
+  }
+}
+
 /** Avancement de la vie (espérance de vie indicative de 80 ans). */
 const lifePct = computed(() => Math.min(100, Math.round((age.value / 80) * 100)));
 const talent = computed(() => String(life.state?.vars.talent ?? '?'));

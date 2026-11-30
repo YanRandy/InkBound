@@ -1,4 +1,4 @@
-import { readdirSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import type { Plugin } from 'vite';
 import { loadPackDir } from '@inkbound/pack-tools';
@@ -31,7 +31,19 @@ export function inkboundPacks(contentDir: string): Plugin {
         }
       };
       watch(dir);
-      return `export default ${JSON.stringify({ pack: loaded.pack, i18n: loaded.i18n })};`;
+      // Portraits générés (tools/portraits) : art/characters/<clé>.webp, importés comme fichiers.
+      const imports: string[] = [];
+      const portraits: string[] = [];
+      loaded.pack.characters.forEach((c, i) => {
+        const file = join(dir, 'art', 'characters', `${c.key}.webp`);
+        if (existsSync(file)) {
+          this.addWatchFile(file);
+          imports.push(`import p${i} from ${JSON.stringify(file)};`);
+          portraits.push(`${JSON.stringify(c.key)}: p${i}`);
+        }
+      });
+      return `${imports.join('\n')}
+export default { ...${JSON.stringify({ pack: loaded.pack, i18n: loaded.i18n })}, portraits: { ${portraits.join(', ')} } };`;
     },
   };
 }

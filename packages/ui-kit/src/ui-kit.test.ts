@@ -36,6 +36,19 @@ describe('composants', () => {
     expect(w.find('button').text()).toBe('Ok');
   });
 
+  it('ChoiceButton affiche l’aperçu des effets quand on lui en donne', () => {
+    const w = mount(ChoiceButton, {
+      props: { index: 2, label: 'Méditer' },
+      slots: { default: '<span class="fx">+2 Esprit</span>' },
+    });
+    expect(w.find('.ink-choice__fx .fx').text()).toBe('+2 Esprit');
+    expect(
+      mount(ChoiceButton, { props: { index: 1, label: 'Plonger' } })
+        .find('.ink-choice__fx')
+        .exists(),
+    ).toBe(false);
+  });
+
   it('ChoiceButton émet « select » au clic, sauf s’il est désactivé', async () => {
     const w = mount(ChoiceButton, { props: { index: 1, label: 'Plonger' } });
     await w.trigger('click');
