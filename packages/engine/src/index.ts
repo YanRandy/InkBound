@@ -13,3 +13,7 @@ export {
 export type { EventLogEntry, GameModeId, GameState, NewGameParams } from './core/state.js';
 
 export * from './dsl/index.js';
+
+export { STATE_FUNCTION_NAMES, stateContext, stateFunctions } from './core/context.js';
+export { EffectError, applyEffects } from './core/effects.js';
+export type { EffectEnv, EffectResult } from './core/effects.js';

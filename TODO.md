@@ -49,7 +49,7 @@
 - [x] (P1) PRNG avec seed (`sfc32`) + sérialisation de son état
 - [~] (P1) `GameState` + `step(state, action, ctx)` (temps et aléa injectés). *État, sérialisation et hash faits ; `step` arrive avec le sélecteur d'événements*
 - [x] (P1) DSL de conditions : tokenizer → parseur (descente récursive) → compilation en fonctions. 76 tests
-- [ ] (P1) Effets : `set_flag`, `stat_add`, `give`, `goto`, `roll_table`, `divergence`, `relation_add`
+- [x] (P1) Effets : `set_flag`, `stat_add`, `give`, `currency_add`, `relation_add`, `divergence`, `roll_table`, `goto`, `end` + lien DSL ↔ état (`stateContext`, `has()`, `seen()`)
 - [ ] (P1) Sélecteur d'événements (pré-index par mode, lieu et âge, puis DSL, poids, cooldown)
 - [ ] (P1) **Pack démo « Le Village de Bambou »** en YAML : 12 personnages, 20 événements, 1 table de démographie
 - [ ] (P1) `sim-cli` : `play --pack demo --seed 42` (interactif) et `auto --runs 1000`
