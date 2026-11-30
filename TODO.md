@@ -70,7 +70,7 @@
 - [x] (P1) Thème de base (variables CSS `--ink-*`) + composants `ui-kit` : EventCard, ChoiceButton, StatBar, LifeTimeline
 - [x] (P2) Animations des cartes d'événement (transition, respecte « réduire les animations »), nombres compacts (`formatCompact` : 12,3 k / 4,2 M)
 - [x] (P2) i18n FR/EN : vue-i18n pour l'interface, textes du livre via le pack, choix de langue mémorisé
-- [ ] (P3) PWA (installable, hors ligne)
+- [x] (P3) PWA : installable (manifeste + icônes), jouable entièrement hors ligne (service worker, moteur compris) — vérifié en navigateur
 - [ ] Revue + rétro S2
 
 ---
