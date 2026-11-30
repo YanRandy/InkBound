@@ -4,6 +4,18 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versions : 
 
 ## [Non publié]
 
+## [0.2.0] — Sprint 2 (app + Vie libre) — branche `Sprint-2`
+### Ajouté
+- `apps/game` : Ionic 9 + Vue 3.5 + Pinia 4 + Vite 8 + Capacitor 9 ; écrans Accueil, Nouvelle vie, Tour, Bilan.
+- Moteur dans un Web Worker (Comlink) via la façade `EngineCore` ; packs YAML importés par un plugin Vite (validés au build).
+- `@inkbound/ui-kit` : EventCard, ChoiceButton, StatBar, LifeTimeline, `formatCompact`.
+- Sauvegarde automatique IndexedDB + reprise ; i18n FR/EN ; PWA installable et hors ligne.
+- Schéma : `meta.title`, drapeaux déclarés (`flags`) ; moteur : `nextEvent()`.
+### Corrigé
+- Fins de ligne forcées en LF (`.gitattributes`).
+- `Sprint-1` : contenu manquant du commit des migrations (`c6df285`).
+
+
 ## [0.1.0] — Sprint 1 (cœur du moteur) — branche `Sprint-1`
 ### Ajouté
 - Moteur : `GameState` sérialisable + hash, `step()` (draw / choose / advance), sélecteur d'événements (mode, conditions, poids, cooldown, once).

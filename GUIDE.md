@@ -30,7 +30,8 @@ Les livres (EPUB/PDF) restent dans un dossier `sources/` **hors du dépôt**.
 ## 4. Commandes courantes (cible)
 | Commande | Effet |
 |---|---|
-| `pnpm dev:game` | App joueur (Ionic serve) |
+| `pnpm --filter @inkbound/game dev` | App joueur (Vite, http://localhost:5173) |
+| `pnpm --filter @inkbound/game build` | Build de production (PWA) dans `apps/game/dist` |
 | `pnpm dev:admin` | Panel admin |
 | `pnpm test` | Tous les tests |
 | `pnpm sim play --pack demo --seed 42` | Jouer dans le terminal |

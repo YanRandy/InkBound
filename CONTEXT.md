@@ -38,7 +38,9 @@
 - **Méthode de travail de Claude** : le disque monté est trop lent pour `pnpm install`. Claude construit et teste dans son espace cloud, puis copie seulement les sources et le `pnpm-lock.yaml` dans le dépôt, et commite. Narovana lance `pnpm install` sur Windows.
 - **Questions tranchées** : Q1–Q4 (brief v0.3). **Reste à trancher** : Q16 (bonus de bienvenue unique ou par type), Q12 (licence), Q15 (nom du projet, « Inkbound » est provisoire).
 - **Sprint 1 terminé** (branche `Sprint-1`, 170 tests) : moteur jouable (DSL, effets, step, migrations), pack démo FR/EN, `pnpm sim play|auto`. Détail : `docs/sprints/S1.md`.
-- **Prochaine étape** : **Sprint 2**, app Ionic-Vue + Vie libre dans le navigateur (moteur en Web Worker, sauvegarde IndexedDB).
+- **Sprint 2 terminé** (branche `Sprint-2`, 219 tests) : app Ionic-Vue jouable (Vie libre), moteur en Web Worker, sauvegarde IndexedDB, FR/EN, PWA hors ligne. Détail : `docs/sprints/S2.md`.
+- **Copies vers le PC** : toujours via un dossier neuf + vérification SHA-256 sur le PC avant commit (un cache a déjà corrompu deux commits). Les images reçoivent un certificat C2PA (empreinte différente, normal).
+- **Prochaine étape** : **Sprint 3**, Supabase (migrations `core.*`, rôles via custom claims + RLS, sauvegardes cloud, seed des 4 comptes).
 
 ## Préférences de travail
 - Réponses et docs en **français**, termes techniques en anglais si besoin.
