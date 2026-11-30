@@ -7,6 +7,7 @@ export {
   canonicalJson,
   createGameState,
   deserializeState,
+  loadSave,
   serializeState,
   stateHash,
 } from './core/state.js';
@@ -22,3 +23,12 @@ export { PackCompileError, compilePack } from './core/pack.js';
 export type { CompiledChoice, CompiledEvent, CompiledPack } from './core/pack.js';
 export { StepError, availableChoices, availableEvents, step } from './core/step.js';
 export type { Action } from './core/step.js';
+
+export {
+  MIGRATIONS,
+  SAVE_FORMAT,
+  SaveMigrationError,
+  migrateSave,
+  saveFormatOf,
+} from './core/migrations.js';
+export type { Migration, RawSave } from './core/migrations.js';

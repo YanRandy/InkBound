@@ -5,6 +5,7 @@ import {
   canonicalJson,
   createGameState,
   deserializeState,
+  loadSave,
   serializeState,
   stateHash,
 } from './state.js';
@@ -51,9 +52,29 @@ describe('GameState', () => {
     expect(stateHash(back)).toBe(stateHash(s));
   });
 
-  it('refuse une sauvegarde de version majeure incompatible', () => {
-    const json = serializeState({ ...base(), engineVersion: '99.0.0' });
-    expect(() => deserializeState(json)).toThrow(SaveVersionError);
-    expect(() => deserializeState('{}')).toThrow(SaveVersionError);
+  it('les nouvelles sauvegardes sont au format actuel, sans migration', () => {
+    const { state, migrated } = loadSave(serializeState(base()));
+    expect(state.saveFormat).toBe(1);
+    expect(migrated).toEqual([]);
+  });
+
+  it('une sauvegarde v0.0 (sans saveFormat) est migrée automatiquement', () => {
+    const old: Record<string, unknown> = { ...base(), engineVersion: '0.0.0' };
+    delete old.saveFormat;
+    const { state, migrated } = loadSave(JSON.stringify(old));
+    expect(state.saveFormat).toBe(1);
+    expect(migrated).toHaveLength(1);
+    expect(state.stats).toEqual({ body: 10 });
+  });
+
+  it('refuse une sauvegarde plus récente que le moteur', () => {
+    const json = serializeState({ ...base(), saveFormat: 99 });
+    expect(() => deserializeState(json)).toThrow(/plus récente/);
+  });
+
+  it('refuse une sauvegarde illisible ou incomplète', () => {
+    expect(() => deserializeState('pas du json')).toThrow(SaveVersionError);
+    expect(() => deserializeState('[]')).toThrow(SaveVersionError);
+    expect(() => deserializeState('{"saveFormat":1}')).toThrow(/incomplète/);
   });
 });

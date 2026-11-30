@@ -1,3 +1,4 @@
+import { SAVE_FORMAT, SaveMigrationError, migrateSave, type RawSave } from './migrations.js';
 import type { RngState } from './rng.js';
 import { Rng } from './rng.js';
 
@@ -16,6 +17,8 @@ export interface EventLogEntry {
  * c'est exactement ce qui est sauvegardé (local ou cloud).
  */
 export interface GameState {
+  /** Format de sauvegarde (voir migrations.ts). */
+  readonly saveFormat: number;
   readonly engineVersion: string;
   readonly pack: { readonly slug: string; readonly version: string };
   readonly mode: GameModeId;
@@ -50,6 +53,7 @@ export interface NewGameParams {
 export function createGameState(p: NewGameParams): GameState {
   const seed = String(p.seed);
   return {
+    saveFormat: SAVE_FORMAT,
     engineVersion: ENGINE_VERSION,
     pack: { ...p.pack },
     mode: p.mode,
@@ -99,17 +103,50 @@ export function serializeState(state: GameState): string {
   return canonicalJson(state);
 }
 
-export class SaveVersionError extends Error {}
+export class SaveVersionError extends Error {
+  override name = 'SaveVersionError';
+}
 
-/** Recharge une sauvegarde. Les migrations entre versions arriveront avec la story « migrations de sauvegarde ». */
-export function deserializeState(json: string): GameState {
-  const raw = JSON.parse(json) as Partial<GameState>;
-  if (typeof raw.engineVersion !== 'string')
-    throw new SaveVersionError('sauvegarde sans engineVersion');
-  if (raw.engineVersion.split('.')[0] !== ENGINE_VERSION.split('.')[0]) {
-    throw new SaveVersionError(
-      `sauvegarde v${raw.engineVersion} incompatible avec le moteur v${ENGINE_VERSION}`,
-    );
+const REQUIRED_KEYS = [
+  'engineVersion',
+  'pack',
+  'mode',
+  'seed',
+  'rng',
+  'turn',
+  'stats',
+  'flags',
+  'log',
+] as const;
+
+/**
+ * Recharge une sauvegarde : migration éventuelle vers le format actuel, puis contrôle de forme.
+ * `migrated` liste les migrations appliquées (vide si la sauvegarde était à jour).
+ */
+export function loadSave(json: string): { state: GameState; migrated: string[] } {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(json);
+  } catch {
+    throw new SaveVersionError('sauvegarde illisible (JSON invalide)');
   }
-  return raw as GameState;
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw))
+    throw new SaveVersionError('sauvegarde invalide');
+  let res: { save: RawSave; applied: string[] };
+  try {
+    res = migrateSave(raw as RawSave);
+  } catch (e) {
+    if (e instanceof SaveMigrationError) throw new SaveVersionError(e.message);
+    throw e;
+  }
+  for (const k of REQUIRED_KEYS) {
+    if (!(k in res.save))
+      throw new SaveVersionError(`sauvegarde incomplète : champ « ${k} » absent`);
+  }
+  return { state: res.save as unknown as GameState, migrated: res.applied };
+}
+
+/** Raccourci : recharge une sauvegarde et renvoie seulement l'état. */
+export function deserializeState(json: string): GameState {
+  return loadSave(json).state;
 }
