@@ -11,3 +11,5 @@ export {
   stateHash,
 } from './core/state.js';
 export type { EventLogEntry, GameModeId, GameState, NewGameParams } from './core/state.js';
+
+export * from './dsl/index.js';
