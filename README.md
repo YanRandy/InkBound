@@ -3,7 +3,7 @@
 **Un moteur de simulation RPG idle, à choix et à gacha, qui transforme n'importe quel livre (EPUB/PDF) en jeu jouable.**
 Premier livre : *Reverend Insanity*.
 
-> Statut : 🟢 **Sprint 2 terminé — v0.2.0**, plus la branche `design-themes` : **thèmes par genre de livre**, **version web** (ordinateur + PWA hors ligne) et **version mobile** (Android/iOS). 224 tests.
+> Statut : 🟢 **Sprint 2 terminé — v0.2.0**, plus la branche `design-themes` : **thèmes par genre de livre**, **version web** (ordinateur + PWA hors ligne) et **version mobile** (Android/iOS), 3 styles d’interface choisis par l’IA selon le livre. 257 tests.
 
 ```bash
 corepack enable && pnpm install && pnpm check   # Node 24 requis
@@ -19,15 +19,25 @@ pnpm mobile:sync && pnpm android   # version mobile → Android Studio
 | **Web** | `pnpm web` → `apps/game/dist` (à héberger tel quel) | PWA installable et jouable hors ligne. Sur ordinateur (≥ 960 px) : stats, carte et parcours de la vie sur 3 colonnes |
 | **Mobile** | `pnpm mobile:sync` puis `pnpm android` (Android Studio) ou `pnpm ios` (Xcode, Mac) | Application native Capacitor : icône et splash InkBound, barre d'état aux couleurs du thème, bouton retour Android, vibration aux choix |
 
-## Un thème par livre
-Chaque content pack choisit son ambiance selon son genre, dans `pack.yaml` :
+## Un style par livre, choisi par l'IA
+Trois styles d'interface complets (mise en page, décors, polices), colorés par 6 palettes :
+
+| Style | Esprit | Pour les genres |
+|---|---|---|
+| `chronique` | *1 in 8 Billion* : sombre, scène pixel-art, fiche du destin | science-fiction, moderne, thriller, horreur, dark fantasy |
+| `academie` | *Uma Musume* : lumineux, personnage, dialogue, rangs G → S | fantasy, isekai, école, romance, harem, slice of life |
+| `rouleau` | peinture à l'encre : lavis, calligraphie, sceaux | xianxia, wuxia, historique asiatique |
+
+À l'import d'un livre, l'IA choisit les genres puis le style et la palette selon des règles écrites dans le code ([`docs/prompts/theme-selection.md`](docs/prompts/theme-selection.md)) ; l'admin relit. Résultat dans `pack.yaml` :
 ```yaml
 meta:
   theme:
-    preset: xianxia      # xianxia | fantasy | scifi | romance | modern | gothic
-    colors: { accent: '#E2BE6A' }   # optionnel : 9 couleurs surchargeables
+    style: rouleau        # chronique | academie | rouleau
+    preset: xianxia       # xianxia | fantasy | scifi | romance | modern | gothic
+    genres: [xianxia, dark_fantasy]
+    source: ai            # ai | admin | default
 ```
-Aperçu de n'importe quel thème : `http://localhost:5173/?theme=gothic`.
+Aperçu : `http://localhost:5173/?style=academie&theme=romance`.
 
 ## Le concept
 | Inspiration | Ce qu'on en prend |

@@ -47,6 +47,11 @@ Règles et heuristiques (sans LLM) en complément : regex de rangs, de monnaies 
 - Pour chaque variante : ★ de base et ★ max, formes, stats utilisées, croissance.
 - **Indice de puissance universel** : un coefficient par palier, pour comparer des livres entre eux.
 
+### 6 bis. Thème visuel (IA + admin)
+- Un appel Sonnet 5.5 (≈ 0,01 $) avec les **métadonnées** extraites (jamais le texte) et les instructions de [`prompts/theme-selection.md`](prompts/theme-selection.md).
+- Réponse validée par `ThemeSuggestion` (zod) ; réponse invalide → un nouvel essai, puis thème par défaut.
+- `reviewThemeSuggestion()` signale à l'admin les écarts avec `THEME_RULES` et une confiance < 0,6. L'admin accepte ou corrige ; `meta.theme.source` vaut `ai` ou `admin`.
+
 ## 7. Compilation
 - On génère le **YAML** du pack (lisible, diffable dans Git **sans texte du livre**), puis un **JSON compilé** pour le moteur.
 - Validation zod + **tests de cohérence** : chaque événement est atteignable, aucune référence n'est cassée, les plafonds sont cohérents, chaque bannière a un mis en avant.

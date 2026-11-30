@@ -71,7 +71,7 @@ Un seul code (`apps/game`) donne les deux versions.
 4. Lancer **Extract** (vérifier l'estimation de coût) → **Merge**.
 5. **Revue** : valider les personnages, lieux et objets majeurs. Marquer les jouables. Proposer des variantes.
 6. **Calibrage** : paliers de puissance → ★ (pas obligé d'atteindre ★10), stats, monnaies (soft, premium…).
-   **Thème** : choisir `meta.theme.preset` selon le genre (`xianxia`, `fantasy`, `scifi`, `romance`, `modern`, `gothic`), surcharger quelques couleurs si besoin, vérifier avec `?theme=`.
+   **Thème** : l'IA propose `meta.theme` (genres → style + palette, règles `THEME_RULES` dans `packages/content-schema/src/theme.ts`, instructions dans `docs/prompts/theme-selection.md`). Relire les points signalés (écart avec les règles, confiance < 0,6), corriger si besoin, vérifier avec `?style=…&theme=…`.
 7. Créer les scénarios de carrière, les arcs d'histoire, la démographie de la Vie libre.
 8. **Compiler & publier** la version du pack → planifier les premières bannières.
 

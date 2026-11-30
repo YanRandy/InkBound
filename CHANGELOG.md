@@ -4,8 +4,12 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versions : 
 
 ## [Non publié]
 ### Ajouté — branche `design-themes`
+- **3 styles d'interface** choisis selon le genre du livre : `chronique` (esprit 1in8billion), `academie` (esprit Uma Musume), `rouleau` (peinture à l'encre). Chacun a ses décors (version téléphone et version large), ses polices et ses composants : scène pixel-art et fiche du destin, personnage et boîte de dialogue, rouleau et sceaux. Rangs G → S des stats, âge en sinogrammes (rouleau).
+- Schéma : `meta.theme.style`, `genres`, `source` ; `BookGenre` (23 genres), `THEME_RULES` (genre → style + palette), `themeForGenres()`, `ThemeSuggestion` (réponse de l'IA validée par zod), `reviewThemeSuggestion()`, `themeSelectionPrompt()`.
+- `docs/prompts/theme-selection.md` : instructions de l'IA pour classer un livre (générées depuis le code).
+- Polices : Zilla Slab, IBM Plex Mono, M PLUS Rounded 1c, Ma Shan Zheng, Cinzel (OFL-1.1). Orbitron retirée.
 - **Thèmes par genre de livre** : `meta.theme` dans le content pack (`xianxia`, `fantasy`, `scifi`, `romance`, `modern`, `gothic`), couleurs hexadécimales et arrondi surchargeables, validation stricte. Le pack de démo est en `xianxia`.
-- `applyTheme()` / `themeToCssVars()` (`apps/game/src/theme/presets.ts`), aperçu par `?theme=<préréglage>`.
+- `applyTheme()` / `themeToCssVars()` (`apps/game/src/theme/presets.ts`), aperçu par `?style=<style>&theme=<palette>`.
 - Refonte visuelle « Encre & Or » de l'interface et des composants `ui-kit`.
 - Polices embarquées (Cormorant Garamond, Inter, Orbitron — OFL-1.1).
 - **Version web** : mise en page ordinateur (jeu sur 3 colonnes avec le parcours de la vie, bilan sur 2 colonnes, accueil agrandi).

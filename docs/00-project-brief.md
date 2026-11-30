@@ -1,6 +1,6 @@
 # 00 — Brief du projet « Inkbound » (titre de travail)
 
-> **Version du brief : v0.4** (30/11/2026). v0.4 : deux versions de l'app dès maintenant (web PWA + mobile Android/iOS via Capacitor), thème visuel choisi selon le genre du livre (6 préréglages), Node 24. v0.3 : Supabase confirmé, règles du gacha précisées (bonus de bienvenue, 50/50 vs 75/25, tickets limité/standard), IA d'extraction = API Claude avec budget et quota. v0.2 : refonte complète. v0.1 : brief initial en anglais.
+> **Version du brief : v0.5** (30/11/2026). v0.5 : 3 styles d'interface (chronique, académie, rouleau) × 6 palettes, choisis par l'IA selon les genres du livre et relus par l'admin. v0.4 : deux versions de l'app dès maintenant (web PWA + mobile Android/iOS via Capacitor), thème visuel choisi selon le genre du livre (6 préréglages), Node 24. v0.3 : Supabase confirmé, règles du gacha précisées (bonus de bienvenue, 50/50 vs 75/25, tickets limité/standard), IA d'extraction = API Claude avec budget et quota. v0.2 : refonte complète. v0.1 : brief initial en anglais.
 > Document de référence. Toute décision qui change le projet doit être reportée ici **et** dans `CHANGELOG.md`.
 > Documents liés : [01 Recherche](01-research.md) · [02 Game design](02-game-design.md) · [03 Base de données](03-database.md) · [04 Moteur](04-engine-architecture.md) · [05 Ingestion des livres](05-ingestion-pipeline.md) · [06 Idées & questions](06-ideas-and-questions.md) · [TODO](../TODO.md)
 
@@ -106,7 +106,7 @@ Un **jeu web/mobile de simulation RPG idle, à choix et à gacha** (Ionic-Vue). 
 |---|---|---|
 | Moteur | **TypeScript pur** (`packages/engine`), déterministe (RNG avec seed), exécuté dans un **Web Worker** | Testable, rejouable, réutilisable côté serveur (validation) et en CLI (équilibrage) |
 | App | **Ionic + Vue 3 + TypeScript + Pinia**. **Version web** (PWA installable, hors ligne, mise en page ordinateur sur 3 colonnes) et **version mobile** (Android/iOS via Capacitor 9) à partir du même code | Stack déjà maîtrisée, un seul code pour les deux |
-| Thèmes | **Un thème par genre de livre** (`meta.theme` du pack) : xianxia, fantasy, scifi, romance, modern, gothic, avec couleurs surchargeables. Polices embarquées (OFL) | Chaque livre a son identité sans code spécifique |
+| Thèmes | **3 styles** (`chronique` esprit 1in8billion, `academie` esprit Uma Musume, `rouleau` encre/xianxia) **× 6 palettes**, choisis par l'IA selon les genres du livre (`THEME_RULES`), relus par l'admin. Polices embarquées (OFL) | Chaque livre a son identité sans code spécifique |
 | Backend | **Supabase (PostgreSQL + Auth + RLS + Edge Functions)** ✅ choisi | Rôles via les custom claims JWT et les politiques RLS. Les tirages se font **côté serveur** |
 | Ingestion | Node/TS (`packages/ingest`) : parseur EPUB, `unpdf` / pdf.js pour le PDF, extraction par **l'API Claude** (Haiku 5.5 + Sonnet 5.5, mode Batch) et relecture humaine | ≈ 9,5 $ pour tout RI, plafond de 13 $ par job, **2 jobs IA par jour** |
 | Monorepo | **pnpm workspaces** (+ Turborepo optionnel) | Moteur, app, admin et ingestion partagent les types |

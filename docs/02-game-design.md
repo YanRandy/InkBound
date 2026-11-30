@@ -378,15 +378,16 @@ choices:
 8. **Profil** : succès, statistiques, paramètres, langue.
 9. **Admin / Dev** (selon le rôle) : voir `03-database.md` §9 et `TODO.md` Sprint 4.
 
-**Direction artistique** : une identité par livre, choisie dans le content pack (`meta.theme`). Six préréglages selon le genre :
+**Direction artistique** : une identité par livre, en deux couches choisies dans le content pack (`meta.theme`).
 
-| Préréglage | Ambiance | Exemples |
+*Le style* fixe la mise en page, les décors et les polices :
+
+| Style | Esprit | Écran de jeu |
 |---|---|---|
-| `xianxia` | Encre & Or : fond encre, or, sceau rouge, jade | Reverend Insanity, wuxia, cultivation |
-| `fantasy` | Parchemin & Émeraude, clair | fantasy occidentale, isekai médiéval |
-| `scifi` | Néon & Acier, grille lumineuse | science-fiction, cyberpunk |
-| `romance` | Rose & Nacre, clair, très arrondi | romance, harem, slice of life |
-| `modern` | Ardoise & Ambre | monde moderne, urbain, thriller |
-| `gothic` | Sang & Ébène, angles vifs | dark fantasy, horreur, Lord of the Mysteries |
+| `chronique` | *1 in 8 Billion* | Fond sombre, scène pixel-art du lieu, « fiche du destin » (portrait pixel, ligne type passeport), barres de stats multicolores, événement en police slab |
+| `academie` | *Uma Musume* | Ciel et montagnes illustrés, personnage au centre, boîte de dialogue avec étiquette, tuiles de stats colorées avec rang G → S, boutons bombés |
+| `rouleau` | peinture à l'encre | Papier de riz et lavis, âge en sinogrammes, portrait-sceau, carte en rouleau, choix en tablettes jade / vermillon, rangs en sceaux |
 
-Un pack peut surcharger 9 couleurs (hexadécimal seulement) et l'arrondi des cartes. Les polices restent liées au préréglage. Le contraste du texte est vérifié par test (WCAG AA) pour chaque préréglage.
+*La palette* colore le style : `xianxia`, `fantasy`, `scifi`, `romance`, `modern`, `gothic` (une teinte claire et une sombre chacune, contraste testé).
+
+*Le choix* : à l'import, l'IA classe le livre (1 à 4 genres parmi 23) ; le genre principal donne style + palette (`THEME_RULES`). L'admin relit (écarts et confiance < 0,6 signalés). Instructions : [`prompts/theme-selection.md`](prompts/theme-selection.md).

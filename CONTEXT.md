@@ -21,7 +21,11 @@
 9. Ingestion : EPUB (lingo-reader / epub2), PDF (unpdf), extraction par **l'API Claude** en 3 passes (Haiku 5.5 puis Sonnet 5.5, mode Batch) + relecture admin. RI mesuré : 2 339 chapitres, 4,93 M mots → ≈ 9,5 $ par extraction complète. **Plafond 13 $ par job, 2 jobs IA par jour.** **Pas de texte intégral stocké.**
 10. Méthode : **Scrum solo, sprints de 2 semaines, une version par sprint** (v0.0 → v1.0, voir `TODO.md`).
 11. **Deux versions de l'app, un seul code** (`apps/game`) : **web** (PWA hors ligne, mise en page ordinateur ≥ 960 px sur 3 colonnes) et **mobile** (projets `android/` et `ios/` Capacitor 9, versionnés). Tout le natif passe par `src/lib/platform.ts`. **Node 24** requis.
-12. **Thème par genre de livre** : `meta.theme.preset` dans le pack (`xianxia` « Encre & Or » pour RI, `fantasy` par défaut, `scifi`, `romance`, `modern`, `gothic` pour LotM), couleurs surchargeables. Les composants n'utilisent que les variables `--ink-*`.
+12. **Thème = style + palette, choisis selon les genres du livre** :
+    - 3 styles d'interface : `chronique` (esprit 1in8billion), `academie` (esprit Uma Musume), `rouleau` (encre, xianxia) ;
+    - 6 palettes : xianxia, fantasy, scifi, romance, modern, gothic ;
+    - choix par **l'IA à l'ingestion** selon `THEME_RULES` (le genre principal décide), réponse validée par zod (`ThemeSuggestion`), **relue par l'admin** ;
+    - RI → `rouleau` + `xianxia` ; LotM → `chronique` + `gothic`. Les composants n'utilisent que les variables `--ink-*`.
 
 ## Fichiers importants
 | Fichier | Rôle |
@@ -30,16 +34,18 @@
 | `docs/02-game-design.md` | Toutes les règles et formules |
 | `docs/03-database.md` | Schéma SQL brouillon |
 | `docs/06-ideas-and-questions.md` | **Questions ouvertes Q1–Q16**, à consulter avant chaque sprint |
-| `apps/game/src/theme/presets.ts` | Les 6 thèmes et `applyTheme()` |
+| `packages/content-schema/src/theme.ts` | Styles, palettes, genres, `THEME_RULES`, format de réponse de l'IA |
+| `docs/prompts/theme-selection.md` | Instructions données à l'IA pour classer un livre (générées depuis le code) |
+| `apps/game/src/theme/presets.ts` | Bases des 3 styles × 6 palettes, `applyTheme()` |
 | `apps/game/src/lib/platform.ts` | Pont web ↔ natif |
 | `../assets-libres/CREDITS.md` | Images libres téléchargées (hors dépôt), liens et licences |
 | `TODO.md` | Backlog et sprints |
 
 ## État actuel (mettre à jour)
-- **Date** : 30/11/2026 · **Version** : v0.2.0 + branche `design-themes` (non taguée) · **224 tests**, `pnpm check` vert.
+- **Date** : 30/11/2026 · **Version** : v0.2.0 + branche `design-themes` (non taguée) · **257 tests**, `pnpm check` vert.
 - **Sprint 0** ✅ (cadrage, monorepo). **Sprint 1** ✅ (branche `Sprint-1`, moteur jouable : DSL, effets, step, migrations, pack démo FR/EN, `pnpm sim`). **Sprint 2** ✅ (branche `Sprint-2`, app Ionic-Vue Vie libre, Web Worker, IndexedDB, PWA). Détails : `docs/sprints/S*.md`.
 - **Branche `design-themes`** (partie de `Sprint-2`) :
-  - thèmes par genre (`meta.theme`) + refonte « Encre & Or » + polices embarquées ;
+  - 3 styles d'interface complets (chronique, académie, rouleau) × 6 palettes, choisis par l'IA selon les genres ; décors SVG/pixel-art (version téléphone et version large), personnage, rangs G → S, polices embarquées ;
   - **version web** : mise en page ordinateur, PWA corrigée (`workbox-window`) ;
   - **version mobile** : projets Android/iOS, icônes et splash, barre d'état, bouton retour, vibration ;
   - passage à Node 24.
@@ -52,7 +58,7 @@
   - tester l'APK avec `pnpm mobile:sync && pnpm android`.
 - **Méthode de travail de Claude** : le disque monté est trop lent pour `pnpm install`. Claude construit et teste dans son espace cloud (Node 24 pour la CLI Capacitor), puis copie les sources et le `pnpm-lock.yaml` vers le PC via un dossier neuf, **vérifie chaque fichier par SHA-256 sur le PC**, puis commite (sans mention de l'IA, sans push).
 - **Questions** : Q1–Q4 et Q13 tranchées. **Reste** : Q12 (licence), Q15 (nom), Q16 (bonus de bienvenue unique ou par type).
-- **Prochaine étape** : **Sprint 3**, Supabase (migrations `core.*`, rôles via custom claims + RLS, sauvegardes cloud, seed des 4 comptes). Petites tâches possibles avant : écran « Crédits », sélecteur de thème.
+- **Prochaine étape** : **Sprint 3**, Supabase (migrations `core.*`, rôles via custom claims + RLS, sauvegardes cloud, seed des 4 comptes). Petites tâches possibles avant : écran « Crédits », sélecteur de style, art fourni par le pack (scène, portrait).
 
 ## Préférences de travail
 - Réponses et docs en **français**, termes techniques en anglais si besoin.
