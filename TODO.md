@@ -28,13 +28,14 @@
 **Objectif** : un dépôt propre, documenté, qui build et teste automatiquement.
 - [x] (P1) Brief v0.2, recherche, GDD, schéma BDD, architecture, pipeline d'ingestion (`docs/`)
 - [x] (P1) README, GUIDE, CONTEXT, CHANGELOG, `.gitignore` (EPUB exclus)
-- [ ] (P1) Créer le dépôt GitHub public `inkbound-sim` et pousser (voir GUIDE §2)
+- [x] (P1) Dépôt GitHub `YanRandy/InkBound` créé, branche `Sprint-0`
 - [ ] (P1) Choisir la licence (Q12) et ajouter `LICENSE`
-- [ ] (P1) Init du monorepo **pnpm workspaces** : `apps/game`, `apps/admin`, `packages/engine`, `packages/content-schema`, `packages/ingest`, `packages/sim-cli`, `packages/ui-kit`
-- [ ] (P1) TypeScript strict partagé (`tsconfig.base.json`), ESLint + Prettier, EditorConfig
-- [ ] (P1) Vitest configuré dans `packages/engine`
-- [ ] (P1) GitHub Actions : install → lint → typecheck → test → build
-- [ ] (P2) Template d'issue (bug, story), template de PR, labels (epic, sprint, priorité)
+- [x] (P1) Init du monorepo **pnpm workspaces** (`apps/*`, `packages/*`) + `packages/content-schema` (zod, 12 tests) + `packages/engine` (RNG SFC32, 13 tests)
+- [ ] (P2) Créer les paquets restants au fil des sprints : `apps/game` (S2), `apps/admin` (S4), `packages/ingest` (S8), `packages/sim-cli` (S1), `packages/ui-kit` (S2)
+- [x] (P1) TypeScript 6 strict partagé (`tsconfig.base.json`), ESLint 10 (+ règle de pureté du moteur), Prettier, EditorConfig
+- [x] (P1) Vitest 5 configuré (racine + paquets), commande `pnpm check`
+- [~] (P1) GitHub Actions : `ci.yml` écrit et testé (format, lint, typecheck, tests, garde-fou droits d'auteur), **à placer à la main dans `.github/workflows/`** (dossier protégé pour Claude)
+- [ ] (P2) Template d'issue (bug, story), template de PR, labels (epic, sprint, priorité). *Dans `.github/` : à faire par Narovana ou fournis en fichiers*
 - [ ] (P2) GitHub Projects (tableau Kanban) lié aux issues
 - [ ] (P3) Husky + lint-staged + commitlint (Conventional Commits)
 - [ ] Rétro S0 → `docs/sprints/S0.md`

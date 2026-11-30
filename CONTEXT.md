@@ -7,7 +7,7 @@
 - **Porteur** : Narovana (GitHub `YanRandy`), étudiant en informatique, travaille en français (à l'aise en anglais technique).
 - **Projet** : « Inkbound » (titre de travail). Jeu web/mobile **Ionic-Vue** de simulation RPG **idle + choix + gacha**, sur un **moteur générique applicable à tout livre EPUB/PDF**. Premier livre : *Reverend Insanity* (RI).
 - **Dossier local** : `D:\Claude-Work\simulation`. Les EPUB de RI sont dans `sources/` (5 fichiers : c1–500, 501–1000, 1001–1500, 1501–2000, 2001–fin). **Jamais dans Git.**
-- **Dépôt GitHub (prévu)** : `YanRandy/inkbound-sim` (public).
+- **Dépôt GitHub** : `YanRandy/InkBound` (public), cloné dans `D:\Claude-Work\simulation\InkBound`. Branche de travail : `Sprint-0`. **Seul Narovana pousse.** Commits sans aucune mention de l'IA, auteur = identité Git de Narovana.
 
 ## Décisions clés (résumé, détail dans `docs/`)
 1. Moteur TS pur, déterministe (RNG avec seed), en Web Worker ; **livre = content pack** (données).
@@ -33,10 +33,11 @@
 ## État actuel (mettre à jour)
 - **Date** : 30/11/2026
 - **Sprint** : S0 (cadrage), version v0.0.0
-- **Fait** : docs complètes (brief v0.2, recherche, GDD, BDD, architecture, ingestion, questions), README, GUIDE, TODO, CHANGELOG, `.gitignore`, dépôt Git local initialisé.
-- **Pas encore fait** : dépôt GitHub en ligne (GitHub n'était pas connecté à Claude ; commande prête dans GUIDE §2), monorepo et code.
+- **Fait** : docs complètes (brief v0.3) ; monorepo pnpm ; `content-schema` (12 tests) ; `engine` avec RNG SFC32 (13 tests) ; `pnpm check` vert.
+- **En attente côté Narovana** : placer `ci.yml` dans `.github/workflows/` (dossier protégé pour Claude), pousser `Sprint-0`.
+- **Méthode de travail de Claude** : le disque monté est trop lent pour `pnpm install`. Claude construit et teste dans son espace cloud, puis copie seulement les sources et le `pnpm-lock.yaml` dans le dépôt, et commite. Narovana lance `pnpm install` sur Windows.
 - **Questions tranchées** : Q1–Q4 (brief v0.3). **Reste à trancher** : Q16 (bonus de bienvenue unique ou par type), Q12 (licence), Q15 (nom du projet, « Inkbound » est provisoire).
-- **Prochaine étape** : publier le dépôt GitHub, puis scaffold du monorepo (fin du S0) → S1 cœur du moteur.
+- **Prochaine étape** : finir le S0 (licence Q12, templates GitHub), puis **S1 cœur du moteur** : DSL de conditions, effets, sélecteur d'événements, pack démo « Village de Bambou », `sim-cli`.
 
 ## Préférences de travail
 - Réponses et docs en **français**, termes techniques en anglais si besoin.

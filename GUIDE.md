@@ -12,25 +12,20 @@
 | Supabase CLI | récente | `npx supabase --version` (Docker Desktop requis pour le local) |
 | Android Studio | (Sprint 11) | pour l'APK |
 
-## 2. Publier le dépôt sur GitHub (une seule fois)
-Le dépôt local est déjà initialisé avec un premier commit. Depuis `D:\Claude-Work\simulation` :
-```powershell
-gh auth login                                   # si ce n'est pas déjà fait
-gh repo create inkbound-sim --public --source . --remote origin --push `
-  --description "Book-agnostic idle / choice / gacha RPG simulation engine — first pack: Reverend Insanity"
-```
-Puis vérifie que **`sources/` n'apparaît pas** sur GitHub (les EPUB ne doivent jamais être poussés).
-> Si tu préfères que Claude le fasse : connecte GitHub dans les connecteurs de Claude, puis demande « pousse le dépôt ».
+## 2. Dépôt GitHub
+- Dépôt : **https://github.com/YanRandy/InkBound**, cloné dans `D:\Claude-Work\simulation\InkBound`.
+- Les EPUB restent dans `D:\Claude-Work\simulation\sources\`, **en dehors** du dépôt.
+- **Seul le mainteneur pousse.** Claude commite en local, sans aucune mention de l'IA.
 
 ## 3. Installation (à partir du Sprint 0, une fois le monorepo créé)
 ```powershell
-git clone https://github.com/YanRandy/inkbound-sim.git
-cd inkbound-sim
+git clone https://github.com/YanRandy/InkBound.git
+cd InkBound
+corepack enable          # active pnpm (version fixée dans package.json)
 pnpm install
-pnpm -r build
-pnpm -r test
+pnpm check               # format + lint + typecheck + tests
 ```
-Copier les sources (hors Git) dans `sources/` : EPUB/PDF.
+Les livres (EPUB/PDF) restent dans un dossier `sources/` **hors du dépôt**.
 
 ## 4. Commandes courantes (cible)
 | Commande | Effet |

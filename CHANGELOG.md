@@ -3,6 +3,12 @@
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versions : [SemVer](https://semver.org/lang/fr/) — une version mineure par sprint.
 
 ## [Non publié]
+### Ajouté — Sprint 0 (code)
+- Monorepo pnpm 9 (workspaces `apps/*`, `packages/*`), TypeScript 6 strict, ESLint 10 avec règle de pureté du moteur, Prettier, EditorConfig, Node 22.
+- `@inkbound/content-schema` : schémas zod du content pack (puissance → ★, stats, monnaies, personnages/variantes/formes, artefacts, événements/effets, règles de bannière + préréglages v0.3) et validation croisée. 12 tests.
+- `@inkbound/engine` : RNG déterministe SFC32 à état sérialisable, `ENGINE_VERSION`. 13 tests.
+- Script `pnpm check`. Workflow CI fourni (à placer dans `.github/workflows/`).
+
 ### Modifié — brief v0.3 (30/11/2026)
 - Backend **Supabase** confirmé.
 - Gacha : bonus de bienvenue 1 fois par compte (bannières limitées seulement), persos 50/50, artefacts 75/25, garantie après une perte. Tickets **limité** et **standard** séparés (table `gacha.account_flags`, règles par bannière).
