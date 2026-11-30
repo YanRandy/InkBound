@@ -1,0 +1,103 @@
+import { z } from 'zod';
+import { ContentKey } from './common.js';
+import { PowerSystem } from './power.js';
+import { CurrencyDef, StatDef } from './registry.js';
+import { Character } from './characters.js';
+import { Artifact } from './artifacts.js';
+import { GameEvent, RollTable } from './events.js';
+
+export const PackMeta = z.object({
+  slug: ContentKey,
+  /** Version SemVer du contenu. */
+  version: z.string().regex(/^\d+\.\d+\.\d+$/),
+  /** Livre source (null pour un pack de démo). */
+  book: z.string().nullable(),
+  defaultLocale: z.string().default('fr'),
+});
+
+/** Le content pack complet, tel que lu par le moteur. */
+export const ContentPack = z
+  .object({
+    meta: PackMeta,
+    power: PowerSystem,
+    stats: z.array(StatDef).min(1),
+    currencies: z.array(CurrencyDef).min(1),
+    characters: z.array(Character).min(1),
+    artifacts: z.array(Artifact).default([]),
+    events: z.array(GameEvent).default([]),
+    tables: z.array(RollTable).default([]),
+  })
+  .superRefine((p, ctx) => {
+    const issue = (message: string) => ctx.addIssue({ code: 'custom', message });
+    const statKeys = new Set(p.stats.map((s) => s.key));
+    const tierKeys = new Set(p.power.tiers.map((t) => t.key));
+    const eventKeys = new Set(p.events.map((e) => e.key));
+    const tableKeys = new Set(p.tables.map((t) => t.key));
+    const currencyKeys = new Set(p.currencies.map((c) => c.key));
+
+    // Exactement un MC
+    const mcs = p.characters.filter((c) => c.category === 'mc');
+    if (mcs.length !== 1) issue(`il faut exactement 1 MC (trouvé : ${mcs.length})`);
+
+    // Rôles de monnaie obligatoires
+    for (const role of [
+      'soft',
+      'premium',
+      'pull_ticket_limited',
+      'pull_ticket_standard',
+      'exchange',
+    ] as const) {
+      if (!p.currencies.some((c) => c.role === role))
+        issue(`monnaie manquante pour le rôle « ${role} »`);
+    }
+
+    // Références des variantes
+    const variantKeys = new Set<string>();
+    for (const c of p.characters) {
+      for (const v of c.variants) {
+        if (variantKeys.has(v.key)) issue(`variante en double : ${v.key}`);
+        variantKeys.add(v.key);
+        for (const s of v.statsUsed)
+          if (!statKeys.has(s)) issue(`${v.key} : stat inconnue « ${s} »`);
+        for (const f of v.forms)
+          if (!tierKeys.has(f.powerTier)) issue(`${v.key} : palier inconnu « ${f.powerTier} »`);
+      }
+    }
+
+    // Références des artefacts
+    for (const a of p.artifacts) {
+      if (a.signatureVariant && !variantKeys.has(a.signatureVariant)) {
+        issue(`${a.key} : variante signature inconnue « ${a.signatureVariant} »`);
+      }
+      for (const e of a.effects)
+        if (e.stat && !statKeys.has(e.stat)) issue(`${a.key} : stat inconnue « ${e.stat} »`);
+    }
+
+    // Références des événements
+    for (const ev of p.events) {
+      for (const ch of ev.choices) {
+        for (const ef of ch.effects) {
+          if (ef.type === 'goto' && !eventKeys.has(ef.event))
+            issue(`${ev.key} : goto vers « ${ef.event} » inconnu`);
+          if (ef.type === 'stat_add' && !statKeys.has(ef.stat))
+            issue(`${ev.key} : stat inconnue « ${ef.stat} »`);
+          if (ef.type === 'roll_table' && !tableKeys.has(ef.table))
+            issue(`${ev.key} : table inconnue « ${ef.table} »`);
+          if (ef.type === 'currency_add' && !currencyKeys.has(ef.currency)) {
+            issue(`${ev.key} : monnaie inconnue « ${ef.currency} »`);
+          }
+        }
+      }
+    }
+  });
+export type ContentPack = z.infer<typeof ContentPack>;
+
+/** Valide un objet brut (issu du YAML compilé) et renvoie le pack typé, ou lève une erreur lisible. */
+export function parsePack(raw: unknown): ContentPack {
+  const r = ContentPack.safeParse(raw);
+  if (!r.success) {
+    const lines = r.error.issues.map((i) => `- ${i.path.join('.') || '(pack)'} : ${i.message}`);
+    throw new Error(`Content pack invalide :\n${lines.join('\n')}`);
+  }
+  return r.data;
+}
