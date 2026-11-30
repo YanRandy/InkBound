@@ -1,0 +1,16 @@
+{
+  "name": "@inkbound/engine",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Moteur de simulation pur et déterministe. Aucun vocabulaire de livre, aucune I/O.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  }
+}
