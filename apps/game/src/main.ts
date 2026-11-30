@@ -15,8 +15,13 @@ import '@ionic/vue/css/palettes/dark.system.css';
 import './theme/variables.css';
 
 import App from './App.vue';
+import { useEngine } from './engine/client';
+import { i18n } from './i18n';
 import { router } from './router';
+import { provideLifeEngine } from './stores/life';
 
-const app = createApp(App).use(IonicVue, { mode: 'md' }).use(createPinia()).use(router);
+provideLifeEngine(useEngine);
+
+const app = createApp(App).use(IonicVue, { mode: 'md' }).use(createPinia()).use(i18n).use(router);
 
 router.isReady().then(() => app.mount('#app'));

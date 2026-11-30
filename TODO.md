@@ -65,11 +65,11 @@
 **Objectif** : vivre une vie complète du pack démo dans le navigateur.
 - [x] (P1) Scaffold Ionic 9 + Vue 3.5 + TS + Pinia 4 + Vue Router 4 + Capacitor 9 (Vite 8), thème « encre et papier » clair/sombre
 - [x] (P1) Le moteur tourne dans un **Web Worker** (Comlink) : façade `EngineCore` testée, packs YAML importés via un plugin Vite (validés au build)
-- [ ] (P1) Écrans : Accueil, Nouvelle vie, Tour de vie (carte d'événement + choix), Bilan de vie
+- [x] (P1) Écrans : Accueil, Nouvelle vie (graine), Tour de vie (stats + carte + choix, raccourcis 1-9), Bilan (fin, stats, marques du destin, frise) — testés en vrai navigateur
 - [ ] (P1) Sauvegarde locale (IndexedDB) + reprise
 - [x] (P1) Thème de base (variables CSS `--ink-*`) + composants `ui-kit` : EventCard, ChoiceButton, StatBar, LifeTimeline
 - [x] (P2) Animations des cartes d'événement (transition, respecte « réduire les animations »), nombres compacts (`formatCompact` : 12,3 k / 4,2 M)
-- [ ] (P2) i18n FR/EN (vue-i18n)
+- [x] (P2) i18n FR/EN : vue-i18n pour l'interface, textes du livre via le pack, choix de langue mémorisé
 - [ ] (P3) PWA (installable, hors ligne)
 - [ ] Revue + rétro S2
 
