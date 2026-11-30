@@ -63,7 +63,7 @@
 ## EPIC C — Application joueur (`apps/game`)
 ### Sprint 2 — v0.2.0 · App Ionic-Vue + Vie libre (local)
 **Objectif** : vivre une vie complète du pack démo dans le navigateur.
-- [ ] (P1) Scaffold Ionic + Vue 3 + TS + Pinia + Vue Router + Capacitor
+- [x] (P1) Scaffold Ionic 9 + Vue 3.5 + TS + Pinia 4 + Vue Router 4 + Capacitor 9 (Vite 8), thème « encre et papier » clair/sombre
 - [ ] (P1) Le moteur tourne dans un **Web Worker** (Comlink)
 - [ ] (P1) Écrans : Accueil, Nouvelle vie, Tour de vie (carte d'événement + choix), Bilan de vie
 - [ ] (P1) Sauvegarde locale (IndexedDB) + reprise

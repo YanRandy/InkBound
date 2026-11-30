@@ -1,0 +1,38 @@
+{
+  "name": "@inkbound/game",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Application joueur (Ionic + Vue 3) : web d'abord, Android/iOS via Capacitor.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9",
+    "@inkbound/content-schema": "workspace:^",
+    "@inkbound/engine": "workspace:^",
+    "@ionic/vue": "^9",
+    "@ionic/vue-router": "^9",
+    "comlink": "^4",
+    "idb-keyval": "^6",
+    "ionicons": "^8",
+    "pinia": "^4",
+    "vue": "^3.5",
+    "vue-i18n": "^11",
+    "vue-router": "^4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9",
+    "@inkbound/pack-tools": "workspace:^",
+    "@types/node": "^22",
+    "@vitejs/plugin-vue": "^6",
+    "@vue/test-utils": "^2",
+    "happy-dom": "^21.0.4",
+    "vite": "^8",
+    "vue-tsc": "^3"
+  }
+}

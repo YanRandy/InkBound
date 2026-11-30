@@ -1,0 +1,41 @@
+/*
+ * Thème de base « encre et papier ». Chaque content pack pourra surcharger
+ * ces variables (--ink-*) pour avoir sa propre identité visuelle.
+ */
+:root {
+  --ink-paper: #f4efe4;
+  --ink-paper-2: #ebe3d2;
+  --ink-ink: #1b1a17;
+  --ink-muted: #6b6457;
+  --ink-seal: #b3261e;
+  --ink-gold: #b8892b;
+  --ink-jade: #2f7d6b;
+  --ink-radius: 14px;
+  --ink-font-title: 'Noto Serif', Georgia, 'Times New Roman', serif;
+  --ink-font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --ion-background-color: var(--ink-paper);
+  --ion-text-color: var(--ink-ink);
+  --ion-color-primary: var(--ink-seal);
+  --ion-color-primary-rgb: 179, 38, 30;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-shade: #9e211a;
+  --ion-color-primary-tint: #bb3c35;
+  --ion-font-family: var(--ink-font-body);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink-paper: #17150f;
+    --ink-paper-2: #221f17;
+    --ink-ink: #ece5d6;
+    --ink-muted: #a59c8a;
+    --ion-background-color: var(--ink-paper);
+    --ion-text-color: var(--ink-ink);
+  }
+}
+
+.ink-title {
+  font-family: var(--ink-font-title);
+  letter-spacing: 0.02em;
+}
