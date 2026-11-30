@@ -6,9 +6,13 @@ meta:
   version: 0.1.0
   book: null
   defaultLocale: fr
-  # Thème selon le genre du livre : xianxia | fantasy | scifi | romance | modern | gothic
+  # Thème : choisi par l'IA à l'import selon les genres (docs/prompts/theme-selection.md), relu par l'admin.
+  # style : chronique | academie | rouleau — palette : xianxia | fantasy | scifi | romance | modern | gothic
   theme:
+    style: rouleau
     preset: xianxia
+    genres: [xianxia, slice_of_life]
+    source: admin
 
 power:
   tiers:
