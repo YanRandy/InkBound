@@ -1,2 +1,11 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Toujours LF dans le dépôt ET dans la copie de travail (même sous Windows avec core.autocrlf),
+# sinon Prettier signale tous les fichiers en CRLF.
+* text=auto eol=lf
+
+# Binaires
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.woff2 binary
