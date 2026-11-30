@@ -28,6 +28,14 @@
           >
             {{ t('home.newLife') }}
           </ion-button>
+          <ion-button
+            expand="block"
+            fill="clear"
+            class="home__career"
+            @click="router.push('/career')"
+          >
+            {{ t('home.career') }}
+          </ion-button>
         </div>
 
         <ion-segment

@@ -32,3 +32,38 @@ export {
   saveFormatOf,
 } from './core/migrations.js';
 export type { Migration, RawSave } from './core/migrations.js';
+
+export {
+  CAREER_FORMAT,
+  CAREER_GRADES,
+  CareerError,
+  FRIENDSHIP_THRESHOLD,
+  MAX_ENERGY,
+  MAX_FACILITY_LEVEL,
+  MOTIVATION_MULT,
+  TRAININGS_PER_LEVEL,
+  availableActions,
+  careerAct,
+  careerDate,
+  careerGrade,
+  careerScore,
+  facilityLevel,
+  failRate,
+  newCareer,
+  nextObjective,
+  objectiveNow,
+  previewTraining,
+  toVeteran,
+  trialChance,
+} from './modes/career.js';
+export type {
+  CareerAction,
+  CareerGrade,
+  CareerLogEntry,
+  CareerState,
+  CareerStepResult,
+  Motivation,
+  NewCareerParams,
+  TrainingPreview,
+  Veteran,
+} from './modes/career.js';

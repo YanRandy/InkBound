@@ -4,6 +4,11 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versions : 
 
 ## [Non publié]
 ### Ajouté — branche `design-themes`
+- **Carrière (esprit Uma Musume)**, première version jouable du Sprint 6 :
+  - schéma `careerScenarios` (installations, objectifs bloquants, plafond de stats, réessais) et `supportCards` (rareté R/SR/SSR, spécialité, bonus d'entraînement et d'amitié), validés contre les stats et les personnages du pack ;
+  - moteur pur et déterministe `modes/career.ts` : tours et calendrier, énergie, motivation (5 niveaux), blessure, niveau des installations, taux d'échec, cartes réparties au hasard, amitié (lien ≥ 80 dans sa spécialité), épreuves avec chance de réussite, réessai, note non linéaire et rang G → SS, conversion en Vétéran ;
+  - scénario démo « Académie du mont Qing » (48 tours, 5 installations, 3 objectifs, 6 cartes) ;
+  - écran `/career` : choix de l'élève et aperçu du deck, date et objectif, barre d'énergie arc-en-ciel, gains prévus avant de valider, cartes présentes et leur lien, effet arc-en-ciel d'amitié, résultat du tour, écran de fin avec rang ; raccourcis clavier ; sauvegarde automatique (IndexedDB) ; bouton « Carrière » sur l'accueil.
 - **3 styles d'interface** choisis selon le genre du livre : `chronique` (esprit 1in8billion), `academie` (esprit Uma Musume), `rouleau` (peinture à l'encre). Chacun a ses décors (version téléphone et version large), ses polices et ses composants : scène pixel-art et fiche du destin, personnage et boîte de dialogue, rouleau et sceaux. Rangs G → S des stats, âge en sinogrammes (rouleau).
 - Schéma : `meta.theme.style`, `genres`, `source` ; `BookGenre` (23 genres), `THEME_RULES` (genre → style + palette), `themeForGenres()`, `ThemeSuggestion` (réponse de l'IA validée par zod), `reviewThemeSuggestion()`, `themeSelectionPrompt()`.
 - `docs/prompts/theme-selection.md` : instructions de l'IA pour classer un livre (générées depuis le code).

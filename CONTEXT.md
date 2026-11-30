@@ -42,13 +42,15 @@
 | `TODO.md` | Backlog et sprints |
 
 ## État actuel (mettre à jour)
-- **Date** : 30/11/2026 · **Version** : v0.2.0 + branche `design-themes` (non taguée) · **257 tests**, `pnpm check` vert.
+- **Date** : 30/11/2026 · **Version** : v0.2.0 + branche `design-themes` (non taguée) · **284 tests**, `pnpm check` vert.
 - **Sprint 0** ✅ (cadrage, monorepo). **Sprint 1** ✅ (branche `Sprint-1`, moteur jouable : DSL, effets, step, migrations, pack démo FR/EN, `pnpm sim`). **Sprint 2** ✅ (branche `Sprint-2`, app Ionic-Vue Vie libre, Web Worker, IndexedDB, PWA). Détails : `docs/sprints/S*.md`.
 - **Branche `design-themes`** (partie de `Sprint-2`) :
   - 3 styles d'interface complets (chronique, académie, rouleau) × 6 palettes, choisis par l'IA selon les genres ; décors SVG/pixel-art (version téléphone et version large), personnage, rangs G → S, polices embarquées ;
   - **version web** : mise en page ordinateur, PWA corrigée (`workbox-window`) ;
   - **version mobile** : projets Android/iOS, icônes et splash, barre d'état, bouton retour, vibration ;
-  - passage à Node 24.
+  - passage à Node 24 ;
+  - portraits des personnages en 3D (Blender + MakeHuman/MPFB, `tools/portraits/`), schéma `appearance`, orateur des événements, bouton « Effets » sous les choix ;
+  - **carrière Uma-like en avance (Sprint 6)** : schéma, moteur `career`, scénario démo, écran `/career`. Reste : deck limit break, événements de fin de tour, indices/compétences, rang du livre, Vétérans côté serveur.
 - **Assets libres** (hors dépôt) : `D:\Claude-Work\simulation\assets-libres\` → `game-icons/` (4 239 SVG, CC BY 3.0, crédit obligatoire), `kenney/` (10 packs CC0), `CREDITS.md`. Pas encore utilisés dans l'app.
 - **En attente côté Narovana** :
   - `pnpm install` (Node 24) ;

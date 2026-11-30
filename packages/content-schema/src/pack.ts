@@ -6,6 +6,7 @@ import { Character } from './characters.js';
 import { Artifact } from './artifacts.js';
 import { GameEvent, RollTable } from './events.js';
 import { DEFAULT_THEME, PackTheme } from './theme.js';
+import { CareerScenario, SupportCard } from './career.js';
 
 export const PackMeta = z.object({
   slug: ContentKey,
@@ -32,6 +33,8 @@ export const ContentPack = z
     artifacts: z.array(Artifact).default([]),
     events: z.array(GameEvent).default([]),
     tables: z.array(RollTable).default([]),
+    careerScenarios: z.array(CareerScenario).default([]),
+    supportCards: z.array(SupportCard).default([]),
   })
   .superRefine((p, ctx) => {
     const issue = (message: string) => ctx.addIssue({ code: 'custom', message });
@@ -82,6 +85,31 @@ export const ContentPack = z
 
     // Références des événements
     const characterKeys = new Set(p.characters.map((c) => c.key));
+
+    // Carrière : stats, personnages, objectifs dans la durée du scénario
+    for (const sc of p.careerScenarios) {
+      for (const f of sc.facilities) {
+        if (!statKeys.has(f.stat))
+          issue(`${sc.key} : installation ${f.key}, stat inconnue « ${f.stat} »`);
+        for (const k of Object.keys(f.gains))
+          if (!statKeys.has(k))
+            issue(`${sc.key} : installation ${f.key}, gain sur une stat inconnue « ${k} »`);
+      }
+      for (const o of sc.objectives) {
+        if (o.turn >= sc.turns)
+          issue(
+            `${sc.key} : objectif ${o.key} au tour ${o.turn}, après la fin (${sc.turns} tours)`,
+          );
+        for (const k of o.stats)
+          if (!statKeys.has(k)) issue(`${sc.key} : objectif ${o.key}, stat inconnue « ${k} »`);
+      }
+    }
+    for (const card of p.supportCards) {
+      if (!characterKeys.has(card.character))
+        issue(`carte ${card.key} : personnage inconnu « ${card.character} »`);
+      if (!statKeys.has(card.specialty))
+        issue(`carte ${card.key} : spécialité inconnue « ${card.specialty} »`);
+    }
     for (const ev of p.events) {
       if (ev.speaker && !characterKeys.has(ev.speaker))
         issue(`${ev.key} : personnage qui parle inconnu « ${ev.speaker} »`);

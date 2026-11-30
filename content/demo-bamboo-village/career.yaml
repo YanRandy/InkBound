@@ -1,0 +1,122 @@
+# Mode Carrière (esprit Uma Musume) : 2 ans au mont Qing, 24 demi-mois par an.
+careerScenarios:
+  - key: demo.career.qing_academy
+    title: demo.career.qing_academy.title
+    turns: 48
+    turnsPerYear: 24
+    statCap: 1200
+    retries: 1
+    facilities:
+      - {
+          key: demo.fac.peak,
+          label: demo.fac.peak,
+          stat: body,
+          gains: { body: 13, spirit: 4 },
+          energy: -21,
+        }
+      - {
+          key: demo.fac.library,
+          label: demo.fac.library,
+          stat: mind,
+          gains: { mind: 12, craft: 4 },
+          energy: -6,
+        }
+      - {
+          key: demo.fac.waterfall,
+          label: demo.fac.waterfall,
+          stat: spirit,
+          gains: { spirit: 12, body: 3, mind: 3 },
+          energy: -19,
+        }
+      - {
+          key: demo.fac.market,
+          label: demo.fac.market,
+          stat: luck,
+          gains: { luck: 11, craft: 4 },
+          energy: -15,
+        }
+      - {
+          key: demo.fac.forge,
+          label: demo.fac.forge,
+          stat: craft,
+          gains: { craft: 12, body: 4 },
+          energy: -18,
+        }
+    objectives:
+      - {
+          key: demo.obj.first_trial,
+          label: demo.obj.first_trial,
+          turn: 11,
+          stats: [body, spirit],
+          target: 240,
+        }
+      - {
+          key: demo.obj.sect_exam,
+          label: demo.obj.sect_exam,
+          turn: 23,
+          stats: [mind, spirit, craft],
+          target: 520,
+        }
+      - {
+          key: demo.obj.mountain_tribulation,
+          label: demo.obj.mountain_tribulation,
+          turn: 47,
+          stats: [body, mind, spirit, luck, craft],
+          target: 1350,
+        }
+
+supportCards:
+  - {
+      key: demo.card.master_hu,
+      character: master_hu,
+      rarity: SSR,
+      specialty: spirit,
+      trainingBonus: 0.15,
+      friendshipBonus: 0.35,
+      startBond: 20,
+    }
+  - {
+      key: demo.card.bao,
+      character: bao,
+      rarity: SR,
+      specialty: body,
+      trainingBonus: 0.1,
+      friendshipBonus: 0.25,
+      startBond: 15,
+    }
+  - {
+      key: demo.card.granny_su,
+      character: granny_su,
+      rarity: SR,
+      specialty: mind,
+      trainingBonus: 0.1,
+      friendshipBonus: 0.25,
+      startBond: 30,
+    }
+  - {
+      key: demo.card.lin,
+      character: lin,
+      rarity: SSR,
+      specialty: craft,
+      trainingBonus: 0.15,
+      friendshipBonus: 0.3,
+      startBond: 10,
+    }
+  - {
+      key: demo.card.zhu,
+      character: zhu,
+      rarity: R,
+      specialty: luck,
+      trainingBonus: 0.05,
+      friendshipBonus: 0.2,
+      startBond: 10,
+    }
+  - {
+      key: demo.card.xiao_long,
+      character: xiao_long,
+      rarity: SR,
+      specialty: body,
+      trainingBonus: 0.1,
+      friendshipBonus: 0.3,
+      startBond: 0,
+    }

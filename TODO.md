@@ -152,17 +152,17 @@
 ## EPIC G — Carrière (Uma-like)
 ### Sprint 6 — v0.6.0 · Carrière v1
 **Objectif** : une carrière complète, du deck de 6 cartes jusqu'au Vétéran classé.
-- [ ] (P1) `content.career_scenarios` (installations, objectifs, actions spéciales, note)
-- [ ] (P1) Moteur `career` : tours, énergie, motivation, entraînement, repos, sortie, épreuve, infirmerie
-- [ ] (P1) Formule de gain (croissance de la forme, cartes, amitié, motivation)
+- [x] (P1) `content.career_scenarios` (installations, objectifs, actions spéciales, note)
+- [x] (P1) Moteur `career` : tours, énergie, motivation, entraînement, repos, sortie, épreuve, infirmerie
+- [x] (P1) Formule de gain (croissance de la forme, cartes, amitié, motivation)
 - [ ] (P1) Deck **6 cartes : 5 à soi + 1 empruntée (PNJ)**, limit break 0–4 (MLB)
 - [ ] (P1) Événements de fin de tour (stagiaire, cartes, scénario)
-- [ ] (P1) Objectifs bloquants + 1 réessai
-- [ ] (P1) Note non linéaire → rang universel → rang affiché du livre
-- [ ] (P1) Fin de carrière → `player.veterans` (validation serveur par rejeu de la seed)
-- [ ] (P1) UI : préparation, écran de tour, calendrier, objectifs, résultats
+- [x] (P1) Objectifs bloquants + 1 réessai
+- [ ] (P1) Note non linéaire → rang universel → rang affiché du livre *(note et rang G→SS faits côté moteur ; rang du livre à faire)*
+- [ ] (P1) Fin de carrière → `player.veterans` *(`toVeteran()` fait ; stockage serveur au Sprint 3+)* (validation serveur par rejeu de la seed)
+- [x] (P1) UI : préparation, écran de tour, calendrier, objectifs, résultats
 - [ ] (P2) Indices (hints) et compétences achetables
-- [ ] (P2) Scénario démo « Tournoi du Village de Bambou » (48 tours)
+- [x] (P2) Scénario démo (48 tours) — « Académie du mont Qing »
 - [ ] Revue + rétro S6
 
 ---

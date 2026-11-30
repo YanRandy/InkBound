@@ -18,6 +18,12 @@ export function collectI18nKeys(pack: ContentPack): Set<string> {
     keys.add(e.text);
     e.choices.forEach((c) => keys.add(c.text));
   }
+  for (const sc of pack.careerScenarios) {
+    keys.add(sc.title);
+    sc.facilities.forEach((f) => keys.add(f.label));
+    sc.objectives.forEach((o) => keys.add(o.label));
+  }
+  pack.supportCards.forEach((c) => c.title && keys.add(c.title));
   return keys;
 }
 

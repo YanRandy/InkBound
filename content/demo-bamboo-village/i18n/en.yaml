@@ -130,3 +130,14 @@ demo.ev.illness.endure: Endure it alone
 
 demo.ev.old_age.text: Your strength is leaving you. The village gathers around you.
 demo.ev.old_age.accept: Close your eyes in peace
+
+# Career
+demo.career.qing_academy.title: Mount Qing Academy
+demo.fac.peak: Mountain peak
+demo.fac.library: Scroll library
+demo.fac.waterfall: Breath waterfall
+demo.fac.market: Village market
+demo.fac.forge: Bao's forge
+demo.obj.first_trial: The master's first trial
+demo.obj.sect_exam: Sect entrance exam
+demo.obj.mountain_tribulation: Mountain tribulation
