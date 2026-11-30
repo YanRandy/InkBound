@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">InkBound</string>
+    <string name="title_activity_main">InkBound</string>
+    <string name="package_name">io.github.yanrandy.inkbound</string>
+    <string name="custom_url_scheme">io.github.yanrandy.inkbound</string>
+</resources>

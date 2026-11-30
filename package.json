@@ -6,7 +6,7 @@
   "type": "module",
   "packageManager": "pnpm@9.15.0",
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
   "scripts": {
     "build": "pnpm -r --if-present build",
@@ -16,7 +16,12 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
-    "sim": "tsx packages/sim-cli/src/main.ts"
+    "sim": "tsx packages/sim-cli/src/main.ts",
+    "dev": "pnpm --filter @inkbound/game dev",
+    "web": "pnpm --filter @inkbound/game build",
+    "mobile:sync": "pnpm --filter @inkbound/game mobile:sync",
+    "android": "pnpm --filter @inkbound/game android",
+    "ios": "pnpm --filter @inkbound/game ios"
   },
   "devDependencies": {
     "@eslint/js": "^10",

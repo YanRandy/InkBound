@@ -3,3 +3,6 @@ dist
 coverage
 docs
 *.md
+# Projets natifs générés par Capacitor
+apps/game/android
+apps/game/ios

@@ -1,5 +1,7 @@
 # ── Sources protégées : NE JAMAIS VERSIONNER ─────────────────
 sources/
+# Exception : dossier Swift du projet iOS (Windows ignore la casse, « Sources/ » serait exclu)
+!apps/game/ios/App/CapApp-SPM/Sources/
 *.epub
 *.pdf
 *.mobi

@@ -10,9 +10,12 @@ export default defineConfig({
   plugins: [
     vue(),
     inkboundPacks(CONTENT),
-    // Installable sur téléphone + jouable hors ligne (tout est précaché, y compris le moteur).
+    // Version web : installable + jouable hors ligne (tout est précaché, y compris le moteur).
+    // L'enregistrement du service worker est fait dans main.ts, seulement hors Capacitor :
+    // l'app native embarque déjà ses fichiers.
     VitePWA({
       registerType: 'autoUpdate',
+      injectRegister: false,
       includeAssets: ['favicon.svg'],
       manifest: {
         name: 'InkBound',
@@ -21,9 +24,9 @@ export default defineConfig({
         lang: 'fr',
         start_url: '/',
         display: 'standalone',
-        orientation: 'portrait',
-        background_color: '#f4efe4',
-        theme_color: '#1b1a17',
+        orientation: 'any',
+        background_color: '#0e0c09',
+        theme_color: '#0e0c09',
         icons: [
           { src: 'pwa-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'pwa-512.png', sizes: '512x512', type: 'image/png' },

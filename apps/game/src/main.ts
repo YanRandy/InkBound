@@ -21,7 +21,8 @@ import '@fontsource/orbitron/600.css';
 import './theme/variables.css';
 import demo from 'virtual:inkbound/pack/demo-bamboo-village';
 import { ThemePreset } from '@inkbound/content-schema';
-import { applyTheme } from './theme/presets';
+import { applyTheme, resolveTheme, THEME_PRESETS } from './theme/presets';
+import { hideSplash, registerServiceWorker, syncSystemBars } from './lib/platform';
 
 import App from './App.vue';
 import { useEngine } from './engine/client';
@@ -31,7 +32,9 @@ import { provideLifeEngine, useLifeStore } from './stores/life';
 
 // Thème du pack (choisi selon le genre du livre). `?theme=scifi` force un préréglage pour l'aperçu.
 const forced = ThemePreset.safeParse(new URLSearchParams(location.search).get('theme'));
-applyTheme(forced.success ? { preset: forced.data } : demo.pack.meta.theme);
+const theme = forced.success ? { preset: forced.data } : demo.pack.meta.theme;
+applyTheme(theme);
+void syncSystemBars(resolveTheme(theme).colors.bg, THEME_PRESETS[theme.preset].dark);
 
 provideLifeEngine(useEngine);
 
@@ -39,4 +42,8 @@ const pinia = createPinia();
 const app = createApp(App).use(IonicVue, { mode: 'md' }).use(pinia).use(i18n).use(router);
 
 // Reprend la vie sauvegardée (IndexedDB) avant d'afficher quoi que ce soit.
-Promise.all([useLifeStore(pinia).hydrate(), router.isReady()]).finally(() => app.mount('#app'));
+Promise.all([useLifeStore(pinia).hydrate(), router.isReady()]).finally(() => {
+  app.mount('#app');
+  void hideSplash();
+  void registerServiceWorker();
+});
