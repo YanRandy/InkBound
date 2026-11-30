@@ -47,13 +47,13 @@
 **Objectif** : un moteur pur et déterministe qui exécute des événements à choix.
 - [x] (P1) `content-schema` : schémas zod (pack, stats, monnaies, power tiers, personnages, variantes, formes, événements)
 - [x] (P1) PRNG avec seed (`sfc32`) + sérialisation de son état
-- [~] (P1) `GameState` + `step(state, action, ctx)` (temps et aléa injectés). *État, sérialisation et hash faits ; `step` arrive avec le sélecteur d'événements*
+- [x] (P1) `GameState` + `step(state, action, pack)` : actions `draw`, `choose`, `advance` (aléa via le RNG de l'état)
 - [x] (P1) DSL de conditions : tokenizer → parseur (descente récursive) → compilation en fonctions. 76 tests
 - [x] (P1) Effets : `set_flag`, `stat_add`, `give`, `currency_add`, `relation_add`, `divergence`, `roll_table`, `goto`, `end` + lien DSL ↔ état (`stateContext`, `has()`, `seen()`)
-- [ ] (P1) Sélecteur d'événements (pré-index par mode, lieu et âge, puis DSL, poids, cooldown)
+- [x] (P1) Sélecteur d'événements : index par mode, conditions DSL, poids, cooldown, `once`. *(Index par lieu/âge : optimisation reportée, inutile tant que les packs sont petits)*
 - [ ] (P1) **Pack démo « Le Village de Bambou »** en YAML : 12 personnages, 20 événements, 1 table de démographie
 - [ ] (P1) `sim-cli` : `play --pack demo --seed 42` (interactif) et `auto --runs 1000`
-- [ ] (P1) Test de déterminisme (même seed → même hash d'état)
+- [x] (P1) Test de déterminisme (même seed → même hash d'état final, 200 graines → histoires variées)
 - [ ] (P2) i18n des textes du pack (clés + `fr.yaml` / `en.yaml`)
 - [ ] (P2) Migrations de sauvegarde (`engine_version`)
 - [ ] Revue + rétro S1
