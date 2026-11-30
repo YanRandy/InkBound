@@ -4,6 +4,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versions : 
 
 ## [Non publié]
 ### Ajouté — branche `design-themes`
+- **Portraits qui évoluent** : un personnage peut avoir des images d'étape (`<clé>@lv1.webp`, `@lv2`… ou `@20` pour un âge) ; le jeu affiche l'étape la plus avancée atteinte (`characterPortrait()`), avec un fondu lumineux. En Carrière, l'élève change de portrait à chaque épreuve réussie. Démo : Mei à 16, 19, 24 et 30 ans (`render_pack.py --character mei --stages lv1:19,lv2:24,lv3:30`). Guide Higgsfield : pas à pas et prompts de vieillissement.
 - **Animations adoucies** : compteurs animés pour les stats, l'énergie et la note (`TweenNumber`, `useTweenedNumber` dans `ui-kit`) ; les rangs apparaissent avec un petit rebond ; carte d'événement sans flou (trop lourd sur mobile) avec arrivée des choix en cascade ; pas de clignotement gris quand on clique un choix ; transitions entre les panneaux de la carrière ; tout est coupé si l'appareil demande moins d'animations.
 - **IA → Carrière** : `CareerSuggestion`, `reviewCareerSuggestion()`, `careerFromSuggestion()`, `careerPrompt()` et `docs/prompts/career.md`. L'IA décrit les lieux, épreuves et soutiens tirés du livre ; le jeu calcule seul les nombres d'équilibrage.
 - `docs/prompts/character-art-higgsfield.md` : prompts de portraits illustrés pour 12 personnages du tome 1 de Reverend Insanity, tirés des descriptions du livre.

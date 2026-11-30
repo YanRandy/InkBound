@@ -408,6 +408,29 @@
   opacity: 0;
 }
 
+/* Changement de portrait (étape d'évolution). */
+.cr-evolve-enter-active {
+  transition:
+    opacity 0.9s ease-out,
+    filter 1.2s ease-out,
+    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cr-evolve-leave-active {
+  position: absolute;
+  transition:
+    opacity 0.7s ease-in,
+    filter 0.7s ease-in;
+}
+.cr-evolve-enter-from {
+  opacity: 0;
+  filter: brightness(2.4) drop-shadow(0 0 24px #fff6c2);
+  transform: scale(1.04);
+}
+.cr-evolve-leave-to {
+  opacity: 0;
+  filter: brightness(2.4);
+}
+
 /* ── Panneau ── */
 .cr__panel {
   display: flex;
@@ -810,7 +833,9 @@
   .cr-pop-enter-active,
   .cr-pop-leave-active,
   .cr-gain-enter-active,
-  .cr-gain-leave-active {
+  .cr-gain-leave-active,
+  .cr-evolve-enter-active,
+  .cr-evolve-leave-active {
     transition: none;
   }
 }

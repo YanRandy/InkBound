@@ -9,6 +9,17 @@ Le jeu prend automatiquement l'image du pack quand elle existe.
 - **Où mettre les images** : `content/<pack>/art/characters/<clé-du-personnage>.webp`, 768 × 1024 (3:4), personnage cadré à mi-corps, tête dans le tiers haut.
   Convertir avec `cwebp -q 85` ou laisser Claude le faire.
 
+## Pas à pas (une image = une génération)
+
+Higgsfield fait **une image par prompt**. C'est normal d'avoir obtenu une seule image : c'était l'étape 1.
+
+1. **Image de style** : prompt n° 1 (Fang Yuan) + bloc de style → garde la meilleure. ✅ Fait le 01/12/2026 (`sources/Higgsfield/610dfb80…png`).
+2. **Un autre personnage** : nouvelle génération → clique sur l'ajout d'image (référence) et choisis l'image de Fang Yuan → colle la phrase « Match exactly… » + le prompt du personnage + le bloc de style → génère. Recommence pour chaque personnage (12 générations au total).
+3. **Évolution d'un personnage** (voir plus bas) : nouvelle génération avec **le portrait du même personnage** en référence + un prompt d'âge.
+4. Range chaque image dans `sources/Higgsfield/` avec un nom lisible (`fang_yuan.png`, `fang_yuan@lv1.png`…). Claude les recadre, les convertit et les met dans le pack.
+
+**Filigrane** : en offre gratuite, Higgsfield ajoute « HIGGSFIELD AI » en bas à droite. Ces images vont très bien pour essayer ; pour les images finales du jeu, il faut une offre qui les fournit sans filigrane (Claude ne l'efface pas).
+
 ## Réglages Higgsfield
 
 | Étape | Modèle | Pourquoi |
@@ -104,6 +115,36 @@ Chi Shan, a towering clan warrior in his twenties, almost two meters tall. Massi
 ```text
 Shang Yan Fei, the powerful lord of a merchant clan in his thirties, famously handsome. Long blood-red hair flowing down to his waist, sharp cold eyes, lips pressed together with decisive determination. Wears a black robe with gold-inlaid cuffs and a high collar, a jade seal at his belt. Faint scarlet flames curl from the tips of his hair.
 ```
+
+## Évolution : le personnage vieillit à chaque amélioration
+
+Le jeu choisit lui-même la bonne image (`apps/game/src/lib/portraits.ts`, `characterPortrait()`) :
+
+| Fichier dans `art/characters/` | Quand il s'affiche |
+|---|---|
+| `fang_yuan.webp` | au départ |
+| `fang_yuan@lv1.webp` | après la 1re amélioration (en Carrière : 1re épreuve réussie ; plus tard : ★ d'un Vétéran) |
+| `fang_yuan@lv2.webp`, `@lv3`… | après la 2e, la 3e… |
+| `fang_yuan@20.webp` | à partir de 20 ans (mode Vie) |
+
+Le jeu prend toujours l'étape la plus avancée déjà atteinte, avec un fondu lumineux au changement. Il manque une étape ? Il garde la précédente.
+
+Pour que ce soit **le même visage** qui vieillit, la référence est toujours le portrait de départ du personnage (pas l'image de style d'un autre). Prompts pour Fang Yuan :
+
+```text
+Same person as the reference image, same face shape, eyes, hairline and art style, same framing and background. Now about 18 years old: slightly taller and leaner, sharper jawline, colder and more confident gaze, hair still black in a topknot with a few longer loose strands. Wears a darker green clan robe with a black sash and a small jade token. A faint green-gold glow of power around one hand.
+```
+
+```text
+Same person as the reference image, same face and art style, same framing and background. Now in his early twenties: adult features, sharp cheekbones, calm unreadable eyes with a hint of menace, long black hair half tied up with a simple dark hairpin. Wears a black and deep-green layered robe with subtle gold embroidery, wide sleeves. Several tiny glowing insect-like spirits orbit him.
+```
+
+```text
+Same person as the reference image, same face and art style, same framing and background. Now a mature man around thirty: composed, dignified and dangerous, faint lines at the eyes, long black hair flowing loose over the shoulders. Wears an elegant dark robe with a high collar and immortal-style flowing outer cloak. A soft aura like distant stars behind him.
+```
+
+Pour un autre personnage, garde la même structure : « Same person as the reference image… Now about N years old: » + ce qui change (visage, cheveux, vêtements, aura).
+Les portraits 3D (Blender) savent aussi le faire : `python tools/portraits/render_pack.py content/<pack> --character <clé> --stages lv1:19,lv2:24,lv3:30`. Le vieillissement y est plus discret.
 
 ## Personnages suivants (tomes 2 à 5)
 

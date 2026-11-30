@@ -146,13 +146,16 @@
         </section>
 
         <section class="cr__stage">
-          <img
-            v-if="traineePortrait"
-            :key="traineePortrait"
-            class="cr__bust"
-            :src="traineePortrait"
-            :alt="traineeName"
-          />
+          <!-- Évolution : l'ancien portrait s'efface pendant que le nouveau apparaît dans un éclat. -->
+          <Transition name="cr-evolve">
+            <img
+              v-if="traineePortrait"
+              :key="traineePortrait"
+              class="cr__bust"
+              :src="traineePortrait"
+              :alt="traineeName"
+            />
+          </Transition>
           <!-- Résultat du dernier tour -->
           <Transition name="cr-pop">
             <div
@@ -317,6 +320,7 @@ import demo from 'virtual:inkbound/pack/demo-bamboo-village';
 import StyleBackdrop from '../components/StyleBackdrop.vue';
 import { usePackText } from '../i18n';
 import { tapFeedback } from '../lib/platform';
+import { characterPortrait } from '../lib/portraits';
 import { statRank } from '../lib/rank';
 import { randomSeed } from '../lib/seed';
 import { provideCareerPack, useCareerStore } from '../stores/career';
@@ -371,7 +375,14 @@ async function begin(): Promise<void> {
 }
 
 // ── Tour ──
-const traineePortrait = computed(() => (c.state ? demo.portraits[c.state.trainee] : undefined));
+/** Le portrait évolue à chaque épreuve réussie (`<clé>@lv1.webp`, `@lv2`… dans le pack). */
+const traineePortrait = computed(() =>
+  c.state
+    ? characterPortrait(c.state.trainee, demo.portraits, demo.portraitStages, {
+        level: c.state.objectivesPassed.length,
+      })
+    : undefined,
+);
 const traineeName = computed(() => (c.state ? charName(c.state.trainee) : ''));
 const dateLabel = computed(() => {
   if (!c.state || !scenario.value) return '';

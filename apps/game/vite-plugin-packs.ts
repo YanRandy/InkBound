@@ -31,19 +31,36 @@ export function inkboundPacks(contentDir: string): Plugin {
         }
       };
       watch(dir);
-      // Portraits générés (tools/portraits) : art/characters/<clé>.webp, importés comme fichiers.
+      // Portraits : art/characters/<clé>.webp (image de base) et <clé>@<étape>.webp|png
+      // (étapes d'évolution : `@lv2` = après la 2e amélioration, `@20` = à partir de 20 ans).
       const imports: string[] = [];
       const portraits: string[] = [];
-      loaded.pack.characters.forEach((c, i) => {
-        const file = join(dir, 'art', 'characters', `${c.key}.webp`);
-        if (existsSync(file)) {
-          this.addWatchFile(file);
-          imports.push(`import p${i} from ${JSON.stringify(file)};`);
-          portraits.push(`${JSON.stringify(c.key)}: p${i}`);
+      const stages: Record<string, string[]> = {};
+      const artDir = join(dir, 'art', 'characters');
+      const files = existsSync(artDir) ? readdirSync(artDir) : [];
+      let n = 0;
+      const add = (file: string): string => {
+        const full = join(artDir, file);
+        this.addWatchFile(full);
+        imports.push(`import p${n} from ${JSON.stringify(full)};`);
+        return `p${n++}`;
+      };
+      loaded.pack.characters.forEach((c) => {
+        const base = files.find((f) => f === `${c.key}.webp` || f === `${c.key}.png`);
+        if (base) portraits.push(`${JSON.stringify(c.key)}: ${add(base)}`);
+        const re = new RegExp(
+          `^${c.key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}@(lv\\d+|\\d+)\\.(webp|png)$`,
+        );
+        for (const f of files) {
+          const m = re.exec(f);
+          if (m) (stages[c.key] ??= []).push(`{ stage: ${JSON.stringify(m[1])}, url: ${add(f)} }`);
         }
       });
+      const stageCode = Object.entries(stages)
+        .map(([k, v]) => `${JSON.stringify(k)}: [${v.join(', ')}]`)
+        .join(', ');
       return `${imports.join('\n')}
-export default { ...${JSON.stringify({ pack: loaded.pack, i18n: loaded.i18n })}, portraits: { ${portraits.join(', ')} } };`;
+export default { ...${JSON.stringify({ pack: loaded.pack, i18n: loaded.i18n })}, portraits: { ${portraits.join(', ')} }, portraitStages: { ${stageCode} } };`;
     },
   };
 }

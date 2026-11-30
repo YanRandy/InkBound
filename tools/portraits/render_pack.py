@@ -80,6 +80,15 @@ def render_pack(pack_dir: Path, size: int) -> None:
         render(a, pack_dir / 'art' / 'characters' / f'{ch["key"]}.webp', size)
 
 
+def render_stages(pack_dir: Path, key: str, stages: str, size: int) -> None:
+    """Étapes d'évolution d'un personnage : `lv1:17,lv2:20` → <clé>@lv1.webp (17 ans), <clé>@lv2.webp (20 ans)."""
+    data = yaml.safe_load((pack_dir / 'characters.yaml').read_text(encoding='utf-8'))
+    ch = next(c for c in data['characters'] if c['key'] == key)
+    for part in stages.split(','):
+        stage, age = part.split(':')
+        render(aged(ch['appearance'], int(age)), pack_dir / 'art' / 'characters' / f'{key}@{stage}.webp', size)
+
+
 def render_protagonists(size: int) -> None:
     dest = ROOT / 'apps' / 'game' / 'src' / 'assets' / 'art' / 'protagonist'
     for key, base in PROTAGONISTS.items():
@@ -92,8 +101,12 @@ if __name__ == '__main__':
     ap.add_argument('pack', nargs='?')
     ap.add_argument('--protagonists', action='store_true')
     ap.add_argument('--size', type=int, default=384)
+    ap.add_argument('--character', help='clé du personnage (avec --stages)')
+    ap.add_argument('--stages', help='étapes d’évolution, ex. lv1:17,lv2:20,lv3:24')
     args = ap.parse_args()
-    if args.pack:
+    if args.pack and args.stages:
+        render_stages(ROOT / args.pack, args.character, args.stages, args.size)
+    elif args.pack:
         render_pack(ROOT / args.pack, args.size)
     if args.protagonists:
         render_protagonists(args.size)

@@ -34,3 +34,32 @@ export function protagonistPortrait(seed: string, age: number): string | undefin
   const key = `../assets/art/protagonist/${protagonistVariant(seed)}-${ageBand(age)}.webp`;
   return FILES[key];
 }
+
+export interface PortraitStage {
+  stage: string;
+  url: string;
+}
+
+/**
+ * Portrait d'un personnage du pack à une étape de sa progression.
+ * - `level` : nombre d'améliorations (épreuves réussies, ★ d'un Vétéran…) → fichier `<clé>@lv<n>`.
+ * - `age` : âge actuel → fichier `<clé>@<âge>` (à partir de cet âge).
+ * Prend l'étape la plus avancée déjà atteinte ; sinon l'image de base.
+ */
+export function characterPortrait(
+  key: string,
+  base: Record<string, string>,
+  stages: Record<string, readonly PortraitStage[]>,
+  at: { level?: number; age?: number } = {},
+): string | undefined {
+  let best: { n: number; url: string } | undefined;
+  for (const s of stages[key] ?? []) {
+    const lv = /^lv(\d+)$/.exec(s.stage);
+    const n = lv ? Number(lv[1]) : Number(s.stage);
+    const reached = lv
+      ? at.level !== undefined && n <= at.level
+      : at.age !== undefined && n <= at.age;
+    if (reached && (!best || n > best.n)) best = { n, url: s.url };
+  }
+  return best?.url ?? base[key];
+}
