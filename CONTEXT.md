@@ -37,7 +37,8 @@
 - **En attente côté Narovana** : placer `ci.yml` dans `.github/workflows/` (dossier protégé pour Claude), pousser `Sprint-0`.
 - **Méthode de travail de Claude** : le disque monté est trop lent pour `pnpm install`. Claude construit et teste dans son espace cloud, puis copie seulement les sources et le `pnpm-lock.yaml` dans le dépôt, et commite. Narovana lance `pnpm install` sur Windows.
 - **Questions tranchées** : Q1–Q4 (brief v0.3). **Reste à trancher** : Q16 (bonus de bienvenue unique ou par type), Q12 (licence), Q15 (nom du projet, « Inkbound » est provisoire).
-- **Prochaine étape** : finir le S0 (licence Q12, templates GitHub), puis **S1 cœur du moteur** : DSL de conditions, effets, sélecteur d'événements, pack démo « Village de Bambou », `sim-cli`.
+- **Sprint 1 terminé** (branche `Sprint-1`, 170 tests) : moteur jouable (DSL, effets, step, migrations), pack démo FR/EN, `pnpm sim play|auto`. Détail : `docs/sprints/S1.md`.
+- **Prochaine étape** : **Sprint 2**, app Ionic-Vue + Vie libre dans le navigateur (moteur en Web Worker, sauvegarde IndexedDB).
 
 ## Préférences de travail
 - Réponses et docs en **français**, termes techniques en anglais si besoin.

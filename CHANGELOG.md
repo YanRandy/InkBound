@@ -3,6 +3,19 @@
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versions : [SemVer](https://semver.org/lang/fr/) — une version mineure par sprint.
 
 ## [Non publié]
+
+## [0.1.0] — Sprint 1 (cœur du moteur) — branche `Sprint-1`
+### Ajouté
+- Moteur : `GameState` sérialisable + hash, `step()` (draw / choose / advance), sélecteur d'événements (mode, conditions, poids, cooldown, once).
+- DSL de conditions compilé sans eval (and/or/not, comparaisons, between, in, calculs, fonctions), erreurs FR avec position.
+- 9 effets de choix (drapeaux, stats, objets, monnaies, relations, divergence bornée, tables de tirage, goto, fin) + fonctions d'état `has()` / `seen()`.
+- Migrations de sauvegarde (`saveFormat`, chaîne n → n+1, `loadSave`).
+- Pack de démo « Le Village de Bambou » : 12 personnages, 20 événements, FR + EN.
+- `@inkbound/pack-tools` : chargement YAML multi-fichiers, contrôle des traductions.
+- `@inkbound/sim-cli` : `pnpm sim play` et `pnpm sim auto` (rapport d'équilibrage).
+### Corrigé
+- Pack démo : l'« année tranquille » pouvait précéder la naissance.
+
 ### Ajouté — Sprint 0 (code)
 - Monorepo pnpm 9 (workspaces `apps/*`, `packages/*`), TypeScript 6 strict, ESLint 10 avec règle de pureté du moteur, Prettier, EditorConfig, Node 22.
 - `@inkbound/content-schema` : schémas zod du content pack (puissance → ★, stats, monnaies, personnages/variantes/formes, artefacts, événements/effets, règles de bannière + préréglages v0.3) et validation croisée. 12 tests.

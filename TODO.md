@@ -56,7 +56,7 @@
 - [x] (P1) Test de déterminisme (même seed → même hash d'état final, 200 graines → histoires variées)
 - [x] (P2) i18n des textes du pack : `fr.yaml` + `en.yaml` complets, vérifiés par test (aucune clé manquante ni orpheline), `pnpm sim play --locale en`
 - [x] (P2) Migrations de sauvegarde : champ `saveFormat`, chaîne de migrations `n → n+1`, `loadSave()` renvoie les migrations appliquées
-- [ ] Revue + rétro S1
+- [x] Revue + rétro S1 → `docs/sprints/S1.md`
 
 ---
 
@@ -205,7 +205,7 @@
 - [ ] (P1) Ouverture aux `beta_tester` (flag), formulaire de feedback
 - [ ] (P2) Amis + carte empruntée réelle (Q14)
 - [ ] (P2) Défis / Tournois PNJ (classes hebdo)
-- [ ] Revue + rétro S10
+- [x] Revue + rétro S1 → `docs/sprints/S1.md`0
 
 ---
 

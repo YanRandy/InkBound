@@ -3,10 +3,12 @@
 **Un moteur de simulation RPG idle, à choix et à gacha, qui transforme n'importe quel livre (EPUB/PDF) en jeu jouable.**
 Premier livre : *Reverend Insanity*.
 
-> Statut : 🟡 **Sprint 0 — fondations** (v0.0.0). Monorepo en place, `content-schema` et le RNG du moteur sont testés (25 tests). Rien de jouable pour l'instant.
+> Statut : 🟢 **Sprint 1 terminé — v0.1.0**. Le moteur est jouable **dans le terminal** avec le pack de démo (170 tests). L'app arrive au Sprint 2.
 
 ```bash
 corepack enable && pnpm install && pnpm check
+pnpm sim play --seed 42        # jouer une vie au Village de Bambou
+pnpm sim auto --runs 1000      # simuler 1000 vies
 ```
 
 ## Le concept
