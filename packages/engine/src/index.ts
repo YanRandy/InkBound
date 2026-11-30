@@ -17,3 +17,8 @@ export * from './dsl/index.js';
 export { STATE_FUNCTION_NAMES, stateContext, stateFunctions } from './core/context.js';
 export { EffectError, applyEffects } from './core/effects.js';
 export type { EffectEnv, EffectResult } from './core/effects.js';
+
+export { PackCompileError, compilePack } from './core/pack.js';
+export type { CompiledChoice, CompiledEvent, CompiledPack } from './core/pack.js';
+export { StepError, availableChoices, availableEvents, step } from './core/step.js';
+export type { Action } from './core/step.js';

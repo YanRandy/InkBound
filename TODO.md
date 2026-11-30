@@ -55,7 +55,7 @@
 - [x] (P1) `sim-cli` : `pnpm sim play --seed 42` (interactif, textes FR) et `pnpm sim auto --runs 1000` (rapport : fins, stats, drapeaux, fréquence des événements, contenu jamais vu, `--json`)
 - [x] (P1) Test de déterminisme (même seed → même hash d'état final, 200 graines → histoires variées)
 - [x] (P2) i18n des textes du pack : `fr.yaml` + `en.yaml` complets, vérifiés par test (aucune clé manquante ni orpheline), `pnpm sim play --locale en`
-- [ ] (P2) Migrations de sauvegarde (`engine_version`)
+- [x] (P2) Migrations de sauvegarde : champ `saveFormat`, chaîne de migrations `n → n+1`, `loadSave()` renvoie les migrations appliquées
 - [ ] Revue + rétro S1
 
 ---
