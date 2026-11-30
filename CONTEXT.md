@@ -5,9 +5,9 @@
 
 ## Qui / quoi
 - **Porteur** : Narovana (GitHub `YanRandy`), étudiant en informatique, travaille en français (à l'aise en anglais technique).
-- **Projet** : « Inkbound » (titre de travail). Jeu web/mobile **Ionic-Vue** de simulation RPG **idle + choix + gacha**, sur un **moteur générique applicable à tout livre EPUB/PDF**. Premier livre : *Reverend Insanity* (RI).
+- **Projet** : « Inkbound » (titre de travail). Jeu **Ionic-Vue en deux versions** (web PWA + mobile Android/iOS via Capacitor) de simulation RPG **idle + choix + gacha**, sur un **moteur générique applicable à tout livre EPUB/PDF**. Premier livre : *Reverend Insanity* (RI).
 - **Dossier local** : `D:\Claude-Work\simulation`. Les EPUB de RI sont dans `sources/` (5 fichiers : c1–500, 501–1000, 1001–1500, 1501–2000, 2001–fin). **Jamais dans Git.**
-- **Dépôt GitHub** : `YanRandy/InkBound` (public), cloné dans `D:\Claude-Work\simulation\InkBound`. Branche de travail : `Sprint-0`. **Seul Narovana pousse.** Commits sans aucune mention de l'IA, auteur = identité Git de Narovana.
+- **Dépôt GitHub** : `YanRandy/InkBound` (public), cloné dans `D:\Claude-Work\simulation\InkBound`. Une branche par sprint (`Sprint-0`, `Sprint-1`, `Sprint-2`) + `design-themes` (branche actuelle). **Seul Narovana pousse.** Commits sans aucune mention de l'IA, auteur = identité Git de Narovana.
 
 ## Décisions clés (résumé, détail dans `docs/`)
 1. Moteur TS pur, déterministe (RNG avec seed), en Web Worker ; **livre = content pack** (données).
@@ -20,27 +20,39 @@
 8. Backend **choisi : Supabase** (Postgres, RLS, custom claims ; rôles admin / dev / beta_tester / user) ; tirages et monnaies **côté serveur**, historique en ajout seul, ledger, idempotence.
 9. Ingestion : EPUB (lingo-reader / epub2), PDF (unpdf), extraction par **l'API Claude** en 3 passes (Haiku 5.5 puis Sonnet 5.5, mode Batch) + relecture admin. RI mesuré : 2 339 chapitres, 4,93 M mots → ≈ 9,5 $ par extraction complète. **Plafond 13 $ par job, 2 jobs IA par jour.** **Pas de texte intégral stocké.**
 10. Méthode : **Scrum solo, sprints de 2 semaines, une version par sprint** (v0.0 → v1.0, voir `TODO.md`).
+11. **Deux versions de l'app, un seul code** (`apps/game`) : **web** (PWA hors ligne, mise en page ordinateur ≥ 960 px sur 3 colonnes) et **mobile** (projets `android/` et `ios/` Capacitor 9, versionnés). Tout le natif passe par `src/lib/platform.ts`. **Node 24** requis.
+12. **Thème par genre de livre** : `meta.theme.preset` dans le pack (`xianxia` « Encre & Or » pour RI, `fantasy` par défaut, `scifi`, `romance`, `modern`, `gothic` pour LotM), couleurs surchargeables. Les composants n'utilisent que les variables `--ink-*`.
 
 ## Fichiers importants
 | Fichier | Rôle |
 |---|---|
-| `docs/00-project-brief.md` | Brief versionné (actuellement **v0.2**) |
+| `docs/00-project-brief.md` | Brief versionné (actuellement **v0.4**) |
 | `docs/02-game-design.md` | Toutes les règles et formules |
 | `docs/03-database.md` | Schéma SQL brouillon |
-| `docs/06-ideas-and-questions.md` | **Questions ouvertes Q1–Q15**, à consulter avant chaque sprint |
+| `docs/06-ideas-and-questions.md` | **Questions ouvertes Q1–Q16**, à consulter avant chaque sprint |
+| `apps/game/src/theme/presets.ts` | Les 6 thèmes et `applyTheme()` |
+| `apps/game/src/lib/platform.ts` | Pont web ↔ natif |
+| `../assets-libres/CREDITS.md` | Images libres téléchargées (hors dépôt), liens et licences |
 | `TODO.md` | Backlog et sprints |
 
 ## État actuel (mettre à jour)
-- **Date** : 30/11/2026
-- **Sprint** : S0 (cadrage), version v0.0.0
-- **Fait** : docs complètes (brief v0.3) ; monorepo pnpm ; `content-schema` (12 tests) ; `engine` avec RNG SFC32 (13 tests) ; `pnpm check` vert.
-- **En attente côté Narovana** : placer `ci.yml` dans `.github/workflows/` (dossier protégé pour Claude), pousser `Sprint-0`.
-- **Méthode de travail de Claude** : le disque monté est trop lent pour `pnpm install`. Claude construit et teste dans son espace cloud, puis copie seulement les sources et le `pnpm-lock.yaml` dans le dépôt, et commite. Narovana lance `pnpm install` sur Windows.
-- **Questions tranchées** : Q1–Q4 (brief v0.3). **Reste à trancher** : Q16 (bonus de bienvenue unique ou par type), Q12 (licence), Q15 (nom du projet, « Inkbound » est provisoire).
-- **Sprint 1 terminé** (branche `Sprint-1`, 170 tests) : moteur jouable (DSL, effets, step, migrations), pack démo FR/EN, `pnpm sim play|auto`. Détail : `docs/sprints/S1.md`.
-- **Sprint 2 terminé** (branche `Sprint-2`, 219 tests) : app Ionic-Vue jouable (Vie libre), moteur en Web Worker, sauvegarde IndexedDB, FR/EN, PWA hors ligne. Détail : `docs/sprints/S2.md`.
-- **Copies vers le PC** : toujours via un dossier neuf + vérification SHA-256 sur le PC avant commit (un cache a déjà corrompu deux commits). Les images reçoivent un certificat C2PA (empreinte différente, normal).
-- **Prochaine étape** : **Sprint 3**, Supabase (migrations `core.*`, rôles via custom claims + RLS, sauvegardes cloud, seed des 4 comptes).
+- **Date** : 30/11/2026 · **Version** : v0.2.0 + branche `design-themes` (non taguée) · **224 tests**, `pnpm check` vert.
+- **Sprint 0** ✅ (cadrage, monorepo). **Sprint 1** ✅ (branche `Sprint-1`, moteur jouable : DSL, effets, step, migrations, pack démo FR/EN, `pnpm sim`). **Sprint 2** ✅ (branche `Sprint-2`, app Ionic-Vue Vie libre, Web Worker, IndexedDB, PWA). Détails : `docs/sprints/S*.md`.
+- **Branche `design-themes`** (partie de `Sprint-2`) :
+  - thèmes par genre (`meta.theme`) + refonte « Encre & Or » + polices embarquées ;
+  - **version web** : mise en page ordinateur, PWA corrigée (`workbox-window`) ;
+  - **version mobile** : projets Android/iOS, icônes et splash, barre d'état, bouton retour, vibration ;
+  - passage à Node 24.
+- **Assets libres** (hors dépôt) : `D:\Claude-Work\simulation\assets-libres\` → `game-icons/` (4 239 SVG, CC BY 3.0, crédit obligatoire), `kenney/` (10 packs CC0), `CREDITS.md`. Pas encore utilisés dans l'app.
+- **En attente côté Narovana** :
+  - `pnpm install` (Node 24) ;
+  - placer `ci.yml` (dossier `Claude outputs`) dans `.github/workflows/` ;
+  - pousser `Sprint-1`, `Sprint-2`, `design-themes` ;
+  - taguer `v0.1.0`, `v0.2.0` ;
+  - tester l'APK avec `pnpm mobile:sync && pnpm android`.
+- **Méthode de travail de Claude** : le disque monté est trop lent pour `pnpm install`. Claude construit et teste dans son espace cloud (Node 24 pour la CLI Capacitor), puis copie les sources et le `pnpm-lock.yaml` vers le PC via un dossier neuf, **vérifie chaque fichier par SHA-256 sur le PC**, puis commite (sans mention de l'IA, sans push).
+- **Questions** : Q1–Q4 et Q13 tranchées. **Reste** : Q12 (licence), Q15 (nom), Q16 (bonus de bienvenue unique ou par type).
+- **Prochaine étape** : **Sprint 3**, Supabase (migrations `core.*`, rôles via custom claims + RLS, sauvegardes cloud, seed des 4 comptes). Petites tâches possibles avant : écran « Crédits », sélecteur de thème.
 
 ## Préférences de travail
 - Réponses et docs en **français**, termes techniques en anglais si besoin.

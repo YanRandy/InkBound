@@ -6,7 +6,12 @@
 ```
 simulation/
 ├─ apps/
-│  ├─ game/                 # Ionic + Vue 3 (joueur) — web + Android via Capacitor
+│  ├─ game/                 # Ionic + Vue 3 (joueur) — version web (PWA) + mobile
+│  │  ├─ src/theme/         # préréglages de thème par genre, applyTheme()
+│  │  ├─ src/lib/platform.ts# pont web ↔ natif (barre d'état, splash, retour, vibration)
+│  │  ├─ android/           # projet Android Studio (généré par Capacitor, versionné)
+│  │  ├─ ios/               # projet Xcode (généré par Capacitor, versionné)
+│  │  └─ assets/            # sources des icônes et du splash natifs
 │  └─ admin/                # Vue 3 (admin/dev) — ou route protégée dans game/ au début
 ├─ packages/
 │  ├─ engine/               # ★ cœur : TypeScript pur, zéro dépendance UI

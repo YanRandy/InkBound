@@ -3,6 +3,21 @@
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versions : [SemVer](https://semver.org/lang/fr/) — une version mineure par sprint.
 
 ## [Non publié]
+### Ajouté — branche `design-themes`
+- **Thèmes par genre de livre** : `meta.theme` dans le content pack (`xianxia`, `fantasy`, `scifi`, `romance`, `modern`, `gothic`), couleurs hexadécimales et arrondi surchargeables, validation stricte. Le pack de démo est en `xianxia`.
+- `applyTheme()` / `themeToCssVars()` (`apps/game/src/theme/presets.ts`), aperçu par `?theme=<préréglage>`.
+- Refonte visuelle « Encre & Or » de l'interface et des composants `ui-kit`.
+- Polices embarquées (Cormorant Garamond, Inter, Orbitron — OFL-1.1).
+- **Version web** : mise en page ordinateur (jeu sur 3 colonnes avec le parcours de la vie, bilan sur 2 colonnes, accueil agrandi).
+- **Version mobile** : projets natifs `apps/game/android` et `apps/game/ios` (Capacitor 9), icônes et splash InkBound, plugins `app`, `haptics`, `splash-screen`, `status-bar` ; module `src/lib/platform.ts`.
+- Scripts : `pnpm dev`, `pnpm web`, `pnpm mobile:sync`, `pnpm android`, `pnpm ios`.
+### Modifié
+- **Node 24** requis (`.nvmrc`, `engines`), car la CLI Capacitor 9 l'exige.
+- Manifeste PWA : couleurs du thème xianxia, orientation libre (tablette et ordinateur).
+- Ionic : palette sombre pilotée par le thème (`dark.class.css`) au lieu du réglage du système.
+### Corrigé
+- PWA : le service worker ne s'enregistrait pas (`workbox-window` manquant). Il est maintenant enregistré seulement sur le web, jamais dans l'app native.
+- `TODO.md` : ligne de revue du Sprint 10 erronée.
 
 ## [0.2.0] — Sprint 2 (app + Vie libre) — branche `Sprint-2`
 ### Ajouté
@@ -29,7 +44,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versions : 
 - Pack démo : l'« année tranquille » pouvait précéder la naissance.
 
 ### Ajouté — Sprint 0 (code)
-- Monorepo pnpm 9 (workspaces `apps/*`, `packages/*`), TypeScript 6 strict, ESLint 10 avec règle de pureté du moteur, Prettier, EditorConfig, Node 22.
+- Monorepo pnpm 9 (workspaces `apps/*`, `packages/*`), TypeScript 6 strict, ESLint 10 avec règle de pureté du moteur, Prettier, EditorConfig, Node 22 (passé à Node 24 ensuite).
 - `@inkbound/content-schema` : schémas zod du content pack (puissance → ★, stats, monnaies, personnages/variantes/formes, artefacts, événements/effets, règles de bannière + préréglages v0.3) et validation croisée. 12 tests.
 - `@inkbound/engine` : RNG déterministe SFC32 à état sérialisable, `ENGINE_VERSION`. 13 tests.
 - Script `pnpm check`. Workflow CI fourni (à placer dans `.github/workflows/`).

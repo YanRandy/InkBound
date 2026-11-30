@@ -75,6 +75,22 @@
 
 ---
 
+## Hors sprint — Design & plateformes (branche `design-themes`)
+**Objectif** : une identité visuelle par genre de livre, et deux versions de l'app (web + mobile).
+- [x] (P1) `meta.theme` dans le content pack : 6 préréglages (xianxia, fantasy, scifi, romance, modern, gothic), couleurs et arrondi surchargeables, validation stricte
+- [x] (P1) `applyTheme()` : variables CSS posées au démarrage selon le pack, `?theme=<préréglage>` pour l'aperçu
+- [x] (P1) Refonte visuelle « Encre & Or » : cartes en dégradé + liseré lumineux, choix avec halo, barres dégradées, titre doré, fonds d'ambiance par genre
+- [x] (P1) Polices embarquées hors ligne (Cormorant Garamond, Inter, Orbitron — OFL-1.1), contraste WCAG AA testé pour chaque thème
+- [x] (P1) **Version web** : mise en page ordinateur (≥ 960 px) — jeu sur 3 colonnes (stats | carte | parcours), bilan sur 2 colonnes ; PWA corrigée (`workbox-window`, le service worker ne s'enregistrait pas)
+- [x] (P1) **Version mobile** : projets Android et iOS (Capacitor 9), icônes et splash InkBound, barre d'état aux couleurs du thème, bouton retour Android, vibration au choix, pas de service worker en natif
+- [x] (P1) Passage à **Node 24** (exigé par la CLI Capacitor 9)
+- [x] (P2) Assets libres téléchargés hors dépôt (`simulation/assets-libres/`, `CREDITS.md`)
+- [ ] (P1) Tester l'APK sur un vrai téléphone (Android Studio)
+- [ ] (P2) Écran « Crédits » dans l'app (attribution game-icons CC BY 3.0, polices OFL)
+- [ ] (P2) Sélecteur de thème dans les paramètres (aperçu des 6 genres)
+
+---
+
 ## EPIC D — Backend, comptes, rôles
 ### Sprint 3 — v0.3.0 · Backend, auth, rôles, sauvegardes cloud
 **Objectif** : des comptes, 4 rôles, des sauvegardes synchronisées.
@@ -191,7 +207,7 @@
 - [ ] (P1) Vie libre RI : démographie (régions, clans, aptitudes A–D, physiques rares)
 - [ ] (P1) Spoiler guard (pas d'infos au-delà du chapitre atteint)
 - [ ] (P2) Arbre des branches découvertes
-- [ ] (P2) Thème visuel RI (encre, sceaux)
+- [x] (P2) Thème visuel RI (encre, sceaux) → préréglage `xianxia` « Encre & Or » (branche `design-themes`)
 - [ ] Revue + rétro S9
 
 ---
@@ -205,13 +221,13 @@
 - [ ] (P1) Ouverture aux `beta_tester` (flag), formulaire de feedback
 - [ ] (P2) Amis + carte empruntée réelle (Q14)
 - [ ] (P2) Défis / Tournois PNJ (classes hebdo)
-- [x] Revue + rétro S1 → `docs/sprints/S1.md`0
+- [ ] Revue + rétro S10 → `docs/sprints/S10.md`
 
 ---
 
 ## EPIC L — Release
 ### Sprint 11 — v1.0.0 · Polish, Android, perfs, release
-- [ ] (P1) Build Android (Capacitor) + icône + splash
+- [~] (P1) Build Android (Capacitor) + icône + splash : projet Android, icônes et splash prêts (branche `design-themes`) ; reste à signer et publier l'APK
 - [ ] (P1) Perfs : < 2 ms par tour de carrière, chargement du pack < 1 s (cache)
 - [ ] (P1) Accessibilité (taille du texte, contraste), tests e2e Playwright des parcours clés
 - [ ] (P1) Déploiement web (Netlify/Vercel/Cloudflare Pages) + Supabase de prod
@@ -228,4 +244,4 @@
 - [ ] Chronique illustrée partageable
 - [ ] Codex débloquable
 - [ ] Lecture vocale (TTS) des scènes
-- [ ] iOS
+- [~] iOS : projet Xcode prêt (branche `design-themes`), à compiler sur un Mac

@@ -18,7 +18,7 @@
 | Q10 | Langue du jeu : FR, EN ou les deux dès le départ ? | i18n FR + EN dès le Sprint 2 | Sprint 2 |
 | Q11 | Projet **perso / portfolio**, ou sortie publique ? (droits des livres) | Perso / portfolio | Release |
 | Q12 | **Licence** du dépôt public (MIT pour le code ? contenu non distribué) | MIT pour le code, rien du livre | Sprint 0 |
-| Q13 | Art : placeholders procéduraux, ou assets / générés ? | Placeholders + thème encre | Sprint 2 |
+| Q13 | Art : placeholders procéduraux, ou assets / générés ? | ✅ Thèmes par genre + assets libres (Kenney CC0, game-icons CC BY 3.0) dans `simulation/assets-libres/` | Sprint 2 |
 | Q14 | Social : amis + carte empruntée **en v1**, ou PNJ seulement au début ? | PNJ en v0.6, amis en v0.10 | Sprint 6 |
 | Q15 | Nom du projet : « Inkbound » te va ? | À toi de voir | — |
 

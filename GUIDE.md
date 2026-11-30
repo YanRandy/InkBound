@@ -6,11 +6,12 @@
 | Outil | Version | Vérifier |
 |---|---|---|
 | Git | 2.40+ | `git --version` |
-| Node.js | 22 LTS | `node -v` |
+| Node.js | **24 LTS** (exigé par Capacitor 9) | `node -v` (voir `.nvmrc`) |
 | pnpm | 9+ | `corepack enable; pnpm -v` |
 | GitHub CLI | récente | `gh --version` (puis `gh auth login`) |
 | Supabase CLI | récente | `npx supabase --version` (Docker Desktop requis pour le local) |
-| Android Studio | (Sprint 11) | pour l'APK |
+| Android Studio + JDK 21 | récente | version mobile Android (`pnpm android`) |
+| Xcode (macOS) | 16+ | version mobile iOS (`pnpm ios`), impossible sous Windows |
 
 ## 2. Dépôt GitHub
 - Dépôt : **https://github.com/YanRandy/InkBound**, cloné dans `D:\Claude-Work\simulation\InkBound`.
@@ -30,8 +31,10 @@ Les livres (EPUB/PDF) restent dans un dossier `sources/` **hors du dépôt**.
 ## 4. Commandes courantes (cible)
 | Commande | Effet |
 |---|---|
-| `pnpm --filter @inkbound/game dev` | App joueur (Vite, http://localhost:5173) |
-| `pnpm --filter @inkbound/game build` | Build de production (PWA) dans `apps/game/dist` |
+| `pnpm dev` | Version web en développement (http://localhost:5173, `?theme=<préréglage>` pour l'aperçu) |
+| `pnpm web` | Build de production de la version web (PWA) dans `apps/game/dist` |
+| `pnpm mobile:sync` | Build web + copie dans les projets Android/iOS (`cap sync`) |
+| `pnpm android` / `pnpm ios` | Ouvre le projet natif dans Android Studio / Xcode |
 | `pnpm dev:admin` | Panel admin |
 | `pnpm test` | Tous les tests |
 | `pnpm sim play --pack demo --seed 42` | Jouer dans le terminal |
@@ -40,7 +43,18 @@ Les livres (EPUB/PDF) restent dans un dossier `sources/` **hors du dépôt**.
 | `pnpm ingest parse --book reverend-insanity` | Parse des EPUB/PDF de `sources/` |
 | `npx supabase start` / `db reset` | Base locale + migrations + seed |
 
-## 5. Workflow Git & Agile
+## 5. Version web et version mobile
+Un seul code (`apps/game`) donne les deux versions.
+- **Web** : `pnpm web`, puis héberger `apps/game/dist` (Netlify, Vercel, Cloudflare Pages…). PWA installable, hors ligne. Mise en page ordinateur à partir de 960 px.
+- **Mobile Android** :
+  1. `pnpm install` (une fois) puis `pnpm mobile:sync` à **chaque** changement du code web ou des dépendances (les chemins des plugins dépendent de `node_modules`).
+  2. `pnpm android` ouvre Android Studio → *Run* sur un téléphone (débogage USB) ou un émulateur. APK : *Build → Build APK(s)*.
+- **Mobile iOS** : même chose avec `pnpm ios`, sur un Mac avec Xcode.
+- Tout ce qui est propre au natif passe par `apps/game/src/lib/platform.ts` (sans effet sur le web). Ne pas appeler de plugin Capacitor ailleurs.
+- `android/` et `ios/` sont générés par Capacitor mais **versionnés** (icônes, réglages natifs). Ne pas modifier `ios/App/CapApp-SPM/Package.swift` à la main.
+- Icônes et splash : sources dans `apps/game/assets/` (icône 1024 px, splash 2732 px).
+
+## 6. Workflow Git & Agile
 - **Branches** : `main` (stable, taguée), `develop` (intégration), `feat/S<n>-<sujet>`, `fix/<sujet>`.
 - **Commits** : Conventional Commits (`feat(engine): add pity 60`, `fix(gacha): …`, `docs: …`).
 - **Une PR par story**, liée à l'issue GitHub correspondante.
@@ -50,24 +64,27 @@ Les livres (EPUB/PDF) restent dans un dossier `sources/` **hors du dépôt**.
   3. Si le périmètre change : incrémenter la version du brief (`docs/00-project-brief.md`).
   4. Fusionner `develop` → `main`, `git tag v0.N.0`, `git push --tags`.
 
-## 6. Ajouter un nouveau livre (procédure cible)
+## 7. Ajouter un nouveau livre (procédure cible)
 1. Déposer les EPUB/PDF dans `sources/<slug>/` (jamais dans Git).
 2. Admin → **Livres** → créer le livre et son ou ses éditions → uploader les fichiers (bucket privé).
 3. Lancer **Parse** → vérifier le rapport (chapitres, trous, chevauchements).
 4. Lancer **Extract** (vérifier l'estimation de coût) → **Merge**.
 5. **Revue** : valider les personnages, lieux et objets majeurs. Marquer les jouables. Proposer des variantes.
 6. **Calibrage** : paliers de puissance → ★ (pas obligé d'atteindre ★10), stats, monnaies (soft, premium…).
+   **Thème** : choisir `meta.theme.preset` selon le genre (`xianxia`, `fantasy`, `scifi`, `romance`, `modern`, `gothic`), surcharger quelques couleurs si besoin, vérifier avec `?theme=`.
 7. Créer les scénarios de carrière, les arcs d'histoire, la démographie de la Vie libre.
 8. **Compiler & publier** la version du pack → planifier les premières bannières.
 
-## 7. Conventions de code
+## 8. Conventions de code
 - TypeScript **strict**. Pas de `any` dans `packages/engine`.
 - Le moteur est **pur** : pas de `Math.random`, de `Date.now`, de `fetch` ni de DOM.
 - Les clés de contenu sont en `snake_case` avec un préfixe de livre (`ri.events.awakening`).
 - Les textes affichés passent toujours par une **clé i18n**.
 - Tests à côté du code (`*.test.ts`).
 
-## 8. Ce qu'il ne faut jamais faire
+## 9. Ce qu'il ne faut jamais faire
 - ❌ Committer `sources/`, `.env`, des clés API ou des exports de texte de livre.
 - ❌ Écrire en base directement depuis le client pour les monnaies ou le gacha (toujours des RPC serveur).
 - ❌ Mettre du vocabulaire d'un livre dans `packages/engine`.
+- ❌ Mettre des couleurs en dur dans les composants : toujours les variables `--ink-*` du thème.
+- ❌ Ajouter une image sans vérifier sa licence (voir `../assets-libres/CREDITS.md`).

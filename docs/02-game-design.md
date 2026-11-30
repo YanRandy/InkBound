@@ -378,4 +378,15 @@ choices:
 8. **Profil** : succès, statistiques, paramètres, langue.
 9. **Admin / Dev** (selon le rôle) : voir `03-database.md` §9 et `TODO.md` Sprint 4.
 
-**Direction artistique** : une identité par livre (thème de couleurs et typographies du content pack). RI : encre, papier de riz, sceaux rouges, ambiance sombre.
+**Direction artistique** : une identité par livre, choisie dans le content pack (`meta.theme`). Six préréglages selon le genre :
+
+| Préréglage | Ambiance | Exemples |
+|---|---|---|
+| `xianxia` | Encre & Or : fond encre, or, sceau rouge, jade | Reverend Insanity, wuxia, cultivation |
+| `fantasy` | Parchemin & Émeraude, clair | fantasy occidentale, isekai médiéval |
+| `scifi` | Néon & Acier, grille lumineuse | science-fiction, cyberpunk |
+| `romance` | Rose & Nacre, clair, très arrondi | romance, harem, slice of life |
+| `modern` | Ardoise & Ambre | monde moderne, urbain, thriller |
+| `gothic` | Sang & Ébène, angles vifs | dark fantasy, horreur, Lord of the Mysteries |
+
+Un pack peut surcharger 9 couleurs (hexadécimal seulement) et l'arrondi des cartes. Les polices restent liées au préréglage. Le contraste du texte est vérifié par test (WCAG AA) pour chaque préréglage.

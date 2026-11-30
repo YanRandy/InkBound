@@ -3,14 +3,31 @@
 **Un moteur de simulation RPG idle, à choix et à gacha, qui transforme n'importe quel livre (EPUB/PDF) en jeu jouable.**
 Premier livre : *Reverend Insanity*.
 
-> Statut : 🟢 **Sprint 2 terminé — v0.2.0**. La **Vie libre est jouable dans le navigateur** (et hors ligne, installable sur téléphone) avec le pack de démo. 219 tests.
+> Statut : 🟢 **Sprint 2 terminé — v0.2.0**, plus la branche `design-themes` : **thèmes par genre de livre**, **version web** (ordinateur + PWA hors ligne) et **version mobile** (Android/iOS). 224 tests.
 
 ```bash
-corepack enable && pnpm install && pnpm check
-pnpm sim play --seed 42        # jouer une vie au Village de Bambou
+corepack enable && pnpm install && pnpm check   # Node 24 requis
+pnpm sim play --seed 42        # jouer une vie au Village de Bambou (terminal)
 pnpm sim auto --runs 1000      # simuler 1000 vies
-pnpm --filter @inkbound/game dev   # l'app → http://localhost:5173
+pnpm dev                       # version web → http://localhost:5173
+pnpm mobile:sync && pnpm android   # version mobile → Android Studio
 ```
+
+## Deux versions, un seul code
+| Version | Comment | Détails |
+|---|---|---|
+| **Web** | `pnpm web` → `apps/game/dist` (à héberger tel quel) | PWA installable et jouable hors ligne. Sur ordinateur (≥ 960 px) : stats, carte et parcours de la vie sur 3 colonnes |
+| **Mobile** | `pnpm mobile:sync` puis `pnpm android` (Android Studio) ou `pnpm ios` (Xcode, Mac) | Application native Capacitor : icône et splash InkBound, barre d'état aux couleurs du thème, bouton retour Android, vibration aux choix |
+
+## Un thème par livre
+Chaque content pack choisit son ambiance selon son genre, dans `pack.yaml` :
+```yaml
+meta:
+  theme:
+    preset: xianxia      # xianxia | fantasy | scifi | romance | modern | gothic
+    colors: { accent: '#E2BE6A' }   # optionnel : 9 couleurs surchargeables
+```
+Aperçu de n'importe quel thème : `http://localhost:5173/?theme=gothic`.
 
 ## Le concept
 | Inspiration | Ce qu'on en prend |
@@ -30,7 +47,7 @@ pnpm --filter @inkbound/game dev   # l'app → http://localhost:5173
 - **Idle** : produire des ressources pour faire monter ses Vétérans.
 
 ## Stack
-Ionic + Vue 3 + TypeScript · moteur TypeScript pur et déterministe (Web Worker) · Supabase (PostgreSQL, Auth, RLS) · monorepo pnpm · Vitest.
+Ionic + Vue 3 + TypeScript · Capacitor 9 (Android/iOS) · PWA · moteur TypeScript pur et déterministe (Web Worker) · Supabase (PostgreSQL, Auth, RLS) · monorepo pnpm · Vitest · Node 24.
 
 ## Documentation
 | Doc | Contenu |
@@ -49,6 +66,10 @@ Ionic + Vue 3 + TypeScript · moteur TypeScript pur et déterministe (Web Worker
 
 ## Droits d'auteur
 Ce dépôt **ne contient aucun livre**. Les fichiers EPUB/PDF restent en local (`sources/`, ignoré par Git). Les content packs ne contiennent que des données structurées et des résumés courts. Les œuvres appartiennent à leurs auteurs. Projet personnel et non commercial.
+
+## Crédits des ressources
+- Polices : Cormorant Garamond, Inter, Orbitron — SIL Open Font License 1.1.
+- Assets libres à venir (hors dépôt pour l'instant) : Kenney (CC0), game-icons.net (CC BY 3.0, attribution obligatoire). Détail dans `../assets-libres/CREDITS.md`.
 
 ## Licence
 À définir (voir la question Q12). Proposition : MIT pour le code.
