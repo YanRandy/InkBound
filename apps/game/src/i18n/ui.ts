@@ -13,6 +13,8 @@ export const uiMessages = {
       age: 'Âge : {n} | Âge : {n} an | Âge : {n} ans',
       stats: 'Stats',
       thinking: 'Le destin se décide…',
+      journey: 'Parcours',
+      journeyEmpty: 'Ta vie commence.',
     },
     summary: {
       title: 'Bilan de la vie',
@@ -35,7 +37,13 @@ export const uiMessages = {
       seedHint: 'The same seed gives the same birth. Leave empty for randomness.',
       start: 'Be born',
     },
-    play: { age: 'Age: {n}', stats: 'Stats', thinking: 'Fate is deciding…' },
+    play: {
+      age: 'Age: {n}',
+      stats: 'Stats',
+      thinking: 'Fate is deciding…',
+      journey: 'Journey',
+      journeyEmpty: 'Your life begins.',
+    },
     summary: {
       title: 'Life summary',
       age: 'age {n}',

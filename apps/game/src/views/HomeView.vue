@@ -100,4 +100,19 @@ function onLang(e: CustomEvent<{ value?: string | number }>): void {
   max-width: 10rem;
   margin: 0 auto;
 }
+@media (min-width: 960px) {
+  .home {
+    max-width: 34rem;
+    margin-top: 18vh;
+  }
+  .home__title {
+    font-size: 5rem;
+  }
+  .home__tagline {
+    font-size: 1.15rem;
+  }
+  .home__actions {
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  }
+}
 </style>

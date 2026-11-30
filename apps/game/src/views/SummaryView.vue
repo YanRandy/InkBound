@@ -27,7 +27,7 @@
           </p>
         </section>
 
-        <section>
+        <section class="summary__timeline">
           <h2>{{ t('summary.timeline') }}</h2>
           <LifeTimeline :entries="timeline" />
         </section>
@@ -122,5 +122,23 @@ h2 {
 .summary__actions {
   display: grid;
   gap: 0.5rem;
+}
+
+/* Ordinateur : bilan à gauche, frise de la vie à droite. */
+@media (min-width: 960px) {
+  .summary {
+    max-width: 64rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem 3rem;
+    align-items: start;
+  }
+  .summary__end {
+    grid-column: 1 / -1;
+    font-size: 2rem;
+  }
+  .summary__timeline {
+    grid-column: 2;
+    grid-row: 2 / span 4;
+  }
 }
 </style>
