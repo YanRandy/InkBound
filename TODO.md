@@ -67,8 +67,8 @@
 - [x] (P1) Le moteur tourne dans un **Web Worker** (Comlink) : façade `EngineCore` testée, packs YAML importés via un plugin Vite (validés au build)
 - [ ] (P1) Écrans : Accueil, Nouvelle vie, Tour de vie (carte d'événement + choix), Bilan de vie
 - [ ] (P1) Sauvegarde locale (IndexedDB) + reprise
-- [ ] (P1) Thème de base (variables CSS par pack) + composants `ui-kit` (EventCard, StatBar, ChoiceButton, Timeline)
-- [ ] (P2) Animations des cartes d'événement (transitions Vue), formatage des nombres compacts
+- [x] (P1) Thème de base (variables CSS `--ink-*`) + composants `ui-kit` : EventCard, ChoiceButton, StatBar, LifeTimeline
+- [x] (P2) Animations des cartes d'événement (transition, respecte « réduire les animations »), nombres compacts (`formatCompact` : 12,3 k / 4,2 M)
 - [ ] (P2) i18n FR/EN (vue-i18n)
 - [ ] (P3) PWA (installable, hors ligne)
 - [ ] Revue + rétro S2

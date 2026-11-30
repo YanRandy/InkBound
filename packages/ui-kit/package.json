@@ -1,0 +1,25 @@
+{
+  "name": "@inkbound/ui-kit",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Composants Vue partagés (carte d'événement, choix, barres de stats, journal) et utilitaires d'affichage.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "vue-tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "vue": "^3.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6",
+    "@vue/test-utils": "^2",
+    "happy-dom": "^21.0.4",
+    "vue-tsc": "^3"
+  }
+}

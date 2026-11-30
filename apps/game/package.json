@@ -15,6 +15,7 @@
     "@capacitor/core": "^9",
     "@inkbound/content-schema": "workspace:^",
     "@inkbound/engine": "workspace:^",
+    "@inkbound/ui-kit": "workspace:^",
     "@ionic/vue": "^9",
     "@ionic/vue-router": "^9",
     "comlink": "^4",
