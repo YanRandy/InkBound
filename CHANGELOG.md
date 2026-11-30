@@ -4,6 +4,9 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versions : 
 
 ## [Non publié]
 ### Ajouté — branche `design-themes`
+- **Animations adoucies** : compteurs animés pour les stats, l'énergie et la note (`TweenNumber`, `useTweenedNumber` dans `ui-kit`) ; les rangs apparaissent avec un petit rebond ; carte d'événement sans flou (trop lourd sur mobile) avec arrivée des choix en cascade ; pas de clignotement gris quand on clique un choix ; transitions entre les panneaux de la carrière ; tout est coupé si l'appareil demande moins d'animations.
+- **IA → Carrière** : `CareerSuggestion`, `reviewCareerSuggestion()`, `careerFromSuggestion()`, `careerPrompt()` et `docs/prompts/career.md`. L'IA décrit les lieux, épreuves et soutiens tirés du livre ; le jeu calcule seul les nombres d'équilibrage.
+- `docs/prompts/character-art-higgsfield.md` : prompts de portraits illustrés pour 12 personnages du tome 1 de Reverend Insanity, tirés des descriptions du livre.
 - **Carrière (esprit Uma Musume)**, première version jouable du Sprint 6 :
   - schéma `careerScenarios` (installations, objectifs bloquants, plafond de stats, réessais) et `supportCards` (rareté R/SR/SSR, spécialité, bonus d'entraînement et d'amitié), validés contre les stats et les personnages du pack ;
   - moteur pur et déterministe `modes/career.ts` : tours et calendrier, énergie, motivation (5 niveaux), blessure, niveau des installations, taux d'échec, cartes réparties au hasard, amitié (lien ≥ 80 dans sa spécialité), épreuves avec chance de réussite, réessai, note non linéaire et rang G → SS, conversion en Vétéran ;

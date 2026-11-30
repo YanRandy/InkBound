@@ -61,7 +61,10 @@
           </p>
           <img v-if="traineePortrait" class="cr__result-img" :src="traineePortrait" alt="" />
           <div class="cr__grade" :aria-label="`${t('career.grade')} ${c.grade}`">{{ c.grade }}</div>
-          <p class="cr__score">{{ t('career.score') }} {{ formatCompact(c.score, locale) }}</p>
+          <p class="cr__score">
+            {{ t('career.score') }}
+            <TweenNumber :value="c.score" :locale="locale" :duration="1400" />
+          </p>
           <p class="cr__vet">{{ t('career.veteran', { name: traineeName }) }}</p>
           <ul class="cr__stats cr__stats--end" :aria-label="t('play.stats')">
             <li
@@ -71,7 +74,7 @@
             >
               <span class="cr__stat-n">{{ st.label }}</span>
               <span class="cr__stat-r">{{ st.rank }}</span>
-              <span class="cr__stat-v">{{ st.value }}</span>
+              <TweenNumber class="cr__stat-v" :value="st.value" :compact="false" />
             </li>
           </ul>
           <h2 class="cr__h2">{{ t('career.objectives') }}</h2>
@@ -134,7 +137,7 @@
           >
             <span class="cr__lbl">{{ t('career.energy') }}</span>
             <span class="cr__bar"><i :style="{ width: c.state.energy + '%' }"></i></span>
-            <b>{{ c.state.energy }}</b>
+            <TweenNumber tag="b" class="cr__energy-v" :value="c.state.energy" :compact="false" />
           </div>
           <span class="cr__mot" :data-m="c.state.motivation">
             {{ t('career.motivation') }} · <b>{{ motivationLabel }}</b>
@@ -176,116 +179,127 @@
             >
               <span class="cr__stat-n">{{ s.label }}</span>
               <span class="cr__stat-r">{{ s.rank }}</span>
-              <span class="cr__stat-v">{{ s.value }}</span>
-              <span v-if="s.gain" class="cr__stat-g">+{{ s.gain }}</span>
+              <TweenNumber class="cr__stat-v" :value="s.value" :compact="false" />
+              <Transition name="cr-gain">
+                <span v-if="s.gain" :key="s.gain" class="cr__stat-g">+{{ s.gain }}</span>
+              </Transition>
             </li>
           </ul>
 
           <!-- Épreuve (tour d'objectif) -->
-          <div v-if="c.objective" class="cr__trialbox">
-            <p class="cr__trial-n">{{ pt(c.objective.label) }}</p>
-            <p class="cr__trial-c">{{ t('career.chance', { n: Math.round(c.chance * 100) }) }}</p>
-            <div class="cr__trial-actions">
-              <button
-                v-if="c.actions.includes('trial')"
-                type="button"
-                class="cr__act cr__act--trial"
-                @click="play({ type: 'trial' })"
-              >
-                {{ t('career.trial') }}
-              </button>
-              <template v-else>
+          <Transition name="cr-swap" mode="out-in">
+            <div v-if="c.objective" key="trial" class="cr__trialbox">
+              <p class="cr__trial-n">{{ pt(c.objective.label) }}</p>
+              <p class="cr__trial-c">{{ t('career.chance', { n: Math.round(c.chance * 100) }) }}</p>
+              <div class="cr__trial-actions">
                 <button
+                  v-if="c.actions.includes('trial')"
                   type="button"
                   class="cr__act cr__act--trial"
-                  @click="play({ type: 'retry' })"
+                  @click="play({ type: 'trial' })"
                 >
-                  {{ t('career.retry', { n: c.state.retriesLeft }) }}
+                  {{ t('career.trial') }}
+                </button>
+                <template v-else>
+                  <button
+                    type="button"
+                    class="cr__act cr__act--trial"
+                    @click="play({ type: 'retry' })"
+                  >
+                    {{ t('career.retry', { n: c.state.retriesLeft }) }}
+                  </button>
+                  <button
+                    type="button"
+                    class="cr__act cr__act--ghost"
+                    @click="play({ type: 'giveup' })"
+                  >
+                    {{ t('career.giveup') }}
+                  </button>
+                </template>
+              </div>
+            </div>
+
+            <!-- Choix de l'installation -->
+            <div v-else-if="training" key="fac" class="cr__facilities">
+              <p class="cr__hint">{{ t('career.pickFacility') }}</p>
+              <div class="cr__fac-row">
+                <button
+                  v-for="(f, i) in facilities"
+                  :key="f.key"
+                  type="button"
+                  class="cr__fac"
+                  :class="{
+                    'is-sel': selected === f.key,
+                    'is-rainbow': f.pv.friendship.length > 0,
+                  }"
+                  :style="{ '--c': `var(--ink-stat-${(f.statIndex % 6) + 1})` }"
+                  :aria-pressed="selected === f.key"
+                  @click="selectFacility(f.key)"
+                >
+                  <span class="cr__fac-cards">
+                    <span
+                      v-for="card in f.cards"
+                      :key="card.key"
+                      class="cr__fac-card"
+                      :class="{ max: card.bond >= 80 }"
+                    >
+                      <img v-if="card.portrait" :src="card.portrait" alt="" />
+                      <i :style="{ width: card.bond + '%' }"></i>
+                    </span>
+                  </span>
+                  <span class="cr__fac-name">{{ f.label }}</span>
+                  <span class="cr__fac-lv">{{ t('career.level', { n: f.pv.level }) }}</span>
+                  <span v-if="f.pv.failRate > 0" class="cr__fac-fail">{{
+                    t('career.fail', { n: f.pv.failRate })
+                  }}</span>
+                  <span v-else class="cr__fac-sum">+{{ f.sum }}</span>
+                  <span v-if="i < 9" class="cr__fac-key" aria-hidden="true">{{ i + 1 }}</span>
+                </button>
+              </div>
+              <div class="cr__fac-actions">
+                <button type="button" class="cr__act cr__act--ghost" @click="training = false">
+                  {{ t('career.back') }}
                 </button>
                 <button
                   type="button"
-                  class="cr__act cr__act--ghost"
-                  @click="play({ type: 'giveup' })"
+                  class="cr__act cr__act--train"
+                  :disabled="!selected"
+                  @click="confirmTraining"
                 >
-                  {{ t('career.giveup') }}
+                  {{ t('career.confirm') }}
                 </button>
-              </template>
+              </div>
             </div>
-          </div>
 
-          <!-- Choix de l'installation -->
-          <div v-else-if="training" class="cr__facilities">
-            <p class="cr__hint">{{ t('career.pickFacility') }}</p>
-            <div class="cr__fac-row">
-              <button
-                v-for="(f, i) in facilities"
-                :key="f.key"
-                type="button"
-                class="cr__fac"
-                :class="{ 'is-sel': selected === f.key, 'is-rainbow': f.pv.friendship.length > 0 }"
-                :style="{ '--c': `var(--ink-stat-${(f.statIndex % 6) + 1})` }"
-                :aria-pressed="selected === f.key"
-                @click="selectFacility(f.key)"
-              >
-                <span class="cr__fac-cards">
-                  <span
-                    v-for="card in f.cards"
-                    :key="card.key"
-                    class="cr__fac-card"
-                    :class="{ max: card.bond >= 80 }"
-                  >
-                    <img v-if="card.portrait" :src="card.portrait" alt="" />
-                    <i :style="{ width: card.bond + '%' }"></i>
-                  </span>
-                </span>
-                <span class="cr__fac-name">{{ f.label }}</span>
-                <span class="cr__fac-lv">{{ t('career.level', { n: f.pv.level }) }}</span>
-                <span v-if="f.pv.failRate > 0" class="cr__fac-fail">{{
-                  t('career.fail', { n: f.pv.failRate })
-                }}</span>
-                <span v-else class="cr__fac-sum">+{{ f.sum }}</span>
-                <span v-if="i < 9" class="cr__fac-key" aria-hidden="true">{{ i + 1 }}</span>
-              </button>
-            </div>
-            <div class="cr__fac-actions">
-              <button type="button" class="cr__act cr__act--ghost" @click="training = false">
-                {{ t('career.back') }}
+            <!-- Actions du tour -->
+            <div v-else key="act" class="cr__actions">
+              <button type="button" class="cr__act cr__act--rest" @click="play({ type: 'rest' })">
+                {{ t('career.rest') }}
               </button>
               <button
                 type="button"
-                class="cr__act cr__act--train"
-                :disabled="!selected"
-                @click="confirmTraining"
+                class="cr__act cr__act--train cr__act--big"
+                @click="training = true"
               >
-                {{ t('career.confirm') }}
+                {{ t('career.train') }}
+              </button>
+              <button
+                type="button"
+                class="cr__act cr__act--outing"
+                @click="play({ type: 'outing' })"
+              >
+                {{ t('career.outing') }}
+              </button>
+              <button
+                v-if="c.actions.includes('infirmary')"
+                type="button"
+                class="cr__act cr__act--infirmary"
+                @click="play({ type: 'infirmary' })"
+              >
+                {{ t('career.infirmary') }}
               </button>
             </div>
-          </div>
-
-          <!-- Actions du tour -->
-          <div v-else class="cr__actions">
-            <button type="button" class="cr__act cr__act--rest" @click="play({ type: 'rest' })">
-              {{ t('career.rest') }}
-            </button>
-            <button
-              type="button"
-              class="cr__act cr__act--train cr__act--big"
-              @click="training = true"
-            >
-              {{ t('career.train') }}
-            </button>
-            <button type="button" class="cr__act cr__act--outing" @click="play({ type: 'outing' })">
-              {{ t('career.outing') }}
-            </button>
-            <button
-              v-if="c.actions.includes('infirmary')"
-              type="button"
-              class="cr__act cr__act--infirmary"
-              @click="play({ type: 'infirmary' })"
-            >
-              {{ t('career.infirmary') }}
-            </button>
-          </div>
+          </Transition>
         </section>
       </main>
     </ion-content>
@@ -295,7 +309,7 @@
 <script setup lang="ts">
 import { IonButton, IonContent, IonPage } from '@ionic/vue';
 import type { CareerAction } from '@inkbound/engine';
-import { formatCompact } from '@inkbound/ui-kit';
+import { TweenNumber } from '@inkbound/ui-kit';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';

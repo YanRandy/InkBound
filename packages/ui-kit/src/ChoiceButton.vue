@@ -49,7 +49,8 @@ const emit = defineEmits<{ select: [] }>();
     border-color 0.2s,
     box-shadow 0.2s,
     background 0.2s,
-    transform 0.1s;
+    opacity 0.2s 0.15s,
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .ink-choice:hover:not(:disabled),
 .ink-choice:focus-visible {
@@ -63,7 +64,8 @@ const emit = defineEmits<{ select: [] }>();
   outline-offset: 2px;
 }
 .ink-choice:active:not(:disabled) {
-  transform: scale(0.985);
+  transform: scale(0.98);
+  transition-duration: 0.06s;
 }
 .ink-choice:disabled {
   opacity: 0.5;

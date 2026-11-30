@@ -242,12 +242,13 @@
   /* La barre « arc-en-ciel » rétrécit : le dégradé reste fixé sur toute la largeur. */
   background: linear-gradient(90deg, #ff6b6b, #ffb347 25%, #ffe66d 45%, #7be495 70%, #4fc3f7);
   background-size: 100cqw 100%;
-  transition: width 0.45s ease;
+  transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .cr__bar {
   container-type: inline-size;
 }
-.cr__energy b {
+.cr__energy-v {
+  font-weight: 800;
   min-width: 2.2em;
   text-align: right;
   font-family: var(--ink-font-mono);
@@ -337,16 +338,74 @@
   color: var(--ink-seal);
   font-weight: 700;
 }
-.cr-pop-enter-active,
+.cr-pop-enter-active {
+  transition:
+    opacity 0.25s ease-out,
+    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
 .cr-pop-leave-active {
   transition:
-    opacity 0.25s,
-    transform 0.25s;
+    opacity 0.3s ease-in,
+    transform 0.3s ease-in;
 }
-.cr-pop-enter-from,
+.cr-pop-enter-from {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.9);
+}
 .cr-pop-leave-to {
   opacity: 0;
-  transform: translateY(-8px) scale(0.96);
+  transform: translateY(-14px);
+}
+/* Bascule entre « actions », « installations » et « épreuve ». */
+.cr-swap-enter-active {
+  transition:
+    opacity 0.22s ease-out,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cr-swap-leave-active {
+  pointer-events: none; /* pas de double clic pendant la sortie */
+  transition:
+    opacity 0.12s ease-in,
+    transform 0.12s ease-in;
+}
+.cr-swap-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.cr-swap-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+.cr-swap-enter-active .cr__fac {
+  animation: cr-rise 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.cr-swap-enter-active .cr__fac:nth-child(2) {
+  animation-delay: 0.03s;
+}
+.cr-swap-enter-active .cr__fac:nth-child(3) {
+  animation-delay: 0.06s;
+}
+.cr-swap-enter-active .cr__fac:nth-child(4) {
+  animation-delay: 0.09s;
+}
+.cr-swap-enter-active .cr__fac:nth-child(5) {
+  animation-delay: 0.12s;
+}
+.cr-gain-enter-active {
+  transition:
+    opacity 0.18s ease-out,
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.cr-gain-leave-active {
+  transition: opacity 0.12s ease-in;
+  position: absolute;
+}
+.cr-gain-enter-from {
+  opacity: 0;
+  transform: translateY(6px) scale(0.6);
+}
+.cr-gain-leave-to {
+  opacity: 0;
 }
 
 /* ── Panneau ── */
@@ -412,7 +471,7 @@
   font-weight: 800;
   color: #fff;
   background: var(--ink-jade);
-  animation: cr-bob 0.9s ease-in-out infinite alternate;
+  animation: cr-bob 1.4s ease-in-out infinite alternate;
 }
 
 .cr__actions {
@@ -437,7 +496,8 @@
     transform 0.1s,
     filter 0.15s;
 }
-.cr__act:active {
+.cr__act:active:not(:disabled) {
+  transition-duration: 0.05s;
   transform: translateY(2px);
   box-shadow: inset 0 -1px 0 #0003;
 }
@@ -495,7 +555,10 @@
   font: inherit;
   cursor: pointer;
   border-bottom: 4px solid var(--c);
-  transition: transform 0.15s;
+  transition:
+    transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s ease,
+    border-color 0.2s ease;
 }
 .cr__fac.is-sel {
   transform: translateY(-6px);
@@ -701,6 +764,12 @@
   }
 }
 
+@keyframes cr-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
 @keyframes cr-pulse {
   50% {
     box-shadow: 0 0 0 4px color-mix(in srgb, var(--ink-seal) 25%, transparent);
@@ -732,7 +801,16 @@
   .cr__stat-g,
   .cr__fac.is-rainbow,
   .cr__goal--now,
-  .cr__grade {
+  .cr__grade,
+  .cr-swap-enter-active .cr__fac {
     animation: none;
+  }
+  .cr-swap-enter-active,
+  .cr-swap-leave-active,
+  .cr-pop-enter-active,
+  .cr-pop-leave-active,
+  .cr-gain-enter-active,
+  .cr-gain-leave-active {
+    transition: none;
   }
 }

@@ -77,3 +77,19 @@ describe('composants', () => {
     expect(w.findAll('li').map((li) => li.text())).toEqual(['0 anNaissance', '5 ansRivière']);
   });
 });
+
+describe('useTweenedNumber', () => {
+  it('suit la source et finit sur la valeur exacte', async () => {
+    const { ref, nextTick } = await import('vue');
+    const { useTweenedNumber, easeOutQuart } = await import('./tween');
+    expect(easeOutQuart(0)).toBe(0);
+    expect(easeOutQuart(1)).toBe(1);
+    const src = ref(10);
+    const shown = useTweenedNumber(() => src.value, 50);
+    expect(shown.value).toBe(10);
+    src.value = 90;
+    await nextTick();
+    await new Promise((r) => setTimeout(r, 200));
+    expect(shown.value).toBe(90);
+  });
+});

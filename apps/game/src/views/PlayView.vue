@@ -123,6 +123,7 @@
             <StatTiles
               :stats="tiles"
               :variant="style === 'academie' ? 'tile' : 'seal'"
+              :locale="locale"
               :label="t('play.stats')"
               :rank-word="t('play.rank')"
             />
@@ -323,6 +324,7 @@ const tiles = computed(() =>
       label: pt(s.label),
       rank: statRank(v, RANK_CAP),
       formatted: formatCompact(v, locale.value),
+      value: v,
     };
   }),
 );

@@ -7,18 +7,32 @@
       :style="{ '--c': `var(--ink-stat-${(i % 6) + 1})` }"
     >
       <span class="tile__name">{{ s.label }}</span>
-      <span class="tile__rank" :aria-label="`${rankWord} ${s.rank}`">{{ s.rank }}</span>
-      <span class="tile__value">{{ s.formatted }}</span>
+      <Transition name="tile-rank" mode="out-in">
+        <span :key="s.rank" class="tile__rank" :aria-label="`${rankWord} ${s.rank}`">{{
+          s.rank
+        }}</span>
+      </Transition>
+      <TweenNumber
+        v-if="s.value !== undefined"
+        class="tile__value"
+        :value="s.value"
+        :locale="locale"
+      />
+      <span v-else class="tile__value">{{ s.formatted }}</span>
     </li>
   </ul>
 </template>
 
 <script setup lang="ts">
+import { TweenNumber } from '@inkbound/ui-kit';
+
 export interface TileStat {
   key: string;
   label: string;
   rank: string;
   formatted: string;
+  /** Valeur brute : si présente, le chiffre est animé (compteur). */
+  value?: number;
 }
 
 defineProps<{
@@ -27,6 +41,7 @@ defineProps<{
   variant: 'tile' | 'seal';
   label: string;
   rankWord: string;
+  locale?: string;
 }>();
 </script>
 
@@ -122,5 +137,26 @@ defineProps<{
   order: 1;
   font-size: 10.5px;
   color: var(--ink-muted);
+}
+.tile-rank-enter-active {
+  transition:
+    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.2s ease-out;
+}
+.tile-rank-leave-active {
+  transition: opacity 0.12s ease-in;
+}
+.tile-rank-enter-from {
+  opacity: 0;
+  transform: scale(1.8);
+}
+.tile-rank-leave-to {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile-rank-enter-active,
+  .tile-rank-leave-active {
+    transition: none;
+  }
 }
 </style>

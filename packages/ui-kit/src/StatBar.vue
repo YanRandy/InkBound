@@ -8,7 +8,7 @@
     :aria-valuemax="max"
   >
     <span class="ink-stat__label">{{ label }}</span>
-    <span class="ink-stat__value">{{ formatted }}</span>
+    <TweenNumber class="ink-stat__value" :value="value" :locale="locale" />
     <span class="ink-stat__track"
       ><span class="ink-stat__fill" :style="{ width: pct + '%' }"
     /></span>
@@ -17,7 +17,8 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
-import { formatCompact, percentOf } from './format';
+import { percentOf } from './format';
+import TweenNumber from './TweenNumber.vue';
 
 const props = withDefaults(
   defineProps<{ label: string; value: number; max?: number; locale?: string }>(),
@@ -26,7 +27,6 @@ const props = withDefaults(
     locale: 'fr',
   },
 );
-const formatted = computed(() => formatCompact(props.value, props.locale));
 const pct = computed(() => percentOf(props.value, props.max));
 </script>
 
@@ -59,7 +59,7 @@ const pct = computed(() => percentOf(props.value, props.max));
   border-radius: inherit;
   background: linear-gradient(90deg, var(--ink-jade, #2f7d6b), var(--ink-gold, #b8892b));
   box-shadow: 0 0 10px var(--ink-glow, transparent);
-  transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 @media (prefers-reduced-motion: reduce) {
   .ink-stat__fill {

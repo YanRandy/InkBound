@@ -73,26 +73,53 @@ defineProps<{
   display: grid;
   gap: 0.55rem;
 }
-.ink-card-enter-active,
+.ink-card-enter-active {
+  transition:
+    opacity 0.32s ease-out,
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
 .ink-card-leave-active {
   transition:
-    opacity 0.3s ease,
-    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
-    filter 0.3s ease;
+    opacity 0.16s ease-in,
+    transform 0.16s ease-in;
 }
 .ink-card-enter-from {
   opacity: 0;
-  transform: translateY(14px) scale(0.98);
-  filter: blur(4px);
+  transform: translateY(12px) scale(0.985);
 }
 .ink-card-leave-to {
   opacity: 0;
-  transform: translateY(-8px);
+  transform: translateY(-6px);
+}
+/* Les choix arrivent l'un après l'autre, sans flou (le flou coûte cher sur mobile). */
+.ink-card-enter-active .ink-card__choices > * {
+  animation: ink-choice-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.ink-card-enter-active .ink-card__choices > :nth-child(2) {
+  animation-delay: 0.05s;
+}
+.ink-card-enter-active .ink-card__choices > :nth-child(3) {
+  animation-delay: 0.1s;
+}
+.ink-card-enter-active .ink-card__choices > :nth-child(4) {
+  animation-delay: 0.15s;
+}
+.ink-card-enter-active .ink-card__choices > :nth-child(n + 5) {
+  animation-delay: 0.2s;
+}
+@keyframes ink-choice-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .ink-card-enter-active,
   .ink-card-leave-active {
     transition: none;
+  }
+  .ink-card-enter-active .ink-card__choices > * {
+    animation: none;
   }
 }
 </style>

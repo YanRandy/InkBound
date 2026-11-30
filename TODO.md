@@ -83,7 +83,7 @@
 - [x] (P1) Polices embarquées hors ligne (OFL-1.1), contraste WCAG AA testé pour chaque thème
 - [x] (P1) **3 styles d'interface** (retour : la v1 était trop uniforme) : `chronique` (1in8billion : scène pixel-art, fiche du destin, barres multicolores, Zilla Slab + IBM Plex Mono), `academie` (Uma Musume : décor lumineux, personnage, dialogue, rangs G → S, M PLUS Rounded), `rouleau` (lavis, calligraphie Ma Shan Zheng, sceaux, Cinzel) — sur accueil, nouvelle vie, jeu et bilan, téléphone et ordinateur
 - [x] (P1) Style + palette **choisis par l'IA selon les genres** : `BookGenre` (23 genres), `THEME_RULES`, `ThemeSuggestion` (zod), `reviewThemeSuggestion()`, instructions générées (`docs/prompts/theme-selection.md`)
-- [ ] (P1) Brancher la classification dans `packages/ingest` (Sprint 8) + écran de revue admin du thème (Sprint 4)
+- [ ] (P1) Brancher la classification (thème, apparence, carrière : `docs/prompts/`) dans `packages/ingest` (Sprint 8) + écran de revue admin du thème (Sprint 4)
 - [ ] (P2) Art fourni par le pack (scène pixel-art, portrait, personnage) à la place des dessins par défaut
 - [x] (P1) **Version web** : mise en page ordinateur (≥ 960 px) — jeu sur 3 colonnes (stats | carte | parcours), bilan sur 2 colonnes ; PWA corrigée (`workbox-window`, le service worker ne s'enregistrait pas)
 - [x] (P1) **Version mobile** : projets Android et iOS (Capacitor 9), icônes et splash InkBound, barre d'état aux couleurs du thème, bouton retour Android, vibration au choix, pas de service worker en natif
