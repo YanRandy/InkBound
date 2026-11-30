@@ -55,6 +55,12 @@ describe('play (terminal)', () => {
     expect(end.log[0]).toEqual({ turn: 0, event: 'demo.ev.birth', choice: 'sleep' });
   });
 
+  it('--locale en affiche les textes anglais', async () => {
+    const { out, io } = scriptedIO();
+    await play(demo, io, { mode: 'life', seed: 7, locale: 'en' });
+    expect(out.join('\n')).toContain('You are born in Bamboo Village');
+  });
+
   it('« q » interrompt la partie', async () => {
     const { out, io } = scriptedIO(['q']);
     const s = await play(demo, io, { mode: 'life', seed: 7 });

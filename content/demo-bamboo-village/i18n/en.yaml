@@ -1,0 +1,120 @@
+# EN texts for the demo pack.
+demo.tier.villager: Villager
+demo.tier.apprentice: Apprentice
+demo.tier.adept: Adept
+demo.tier.master: Master
+demo.tier.grandmaster: Grandmaster
+
+demo.stat.body: Body
+demo.stat.mind: Mind
+demo.stat.spirit: Breath
+demo.stat.luck: Luck
+demo.stat.craft: Craft
+
+demo.cur.coin: Copper coins
+demo.cur.jade: Jade
+demo.cur.lantern: Wish lantern
+demo.cur.bamboo_slip: Bamboo slip
+demo.cur.shard: Exchange shard
+demo.cur.herb: Medicinal herb
+
+demo.char.mei.village: Mei — Village girl
+demo.char.mei.festival: Mei — Night of Lanterns
+demo.char.master_hu: Master Hu, the hermit
+demo.char.bao: Bao, the smith
+demo.char.lin: Lin, the healer
+demo.char.zhu: Zhu, the merchant
+demo.char.xiao_long: Xiao Long, the rival
+demo.char.granny_su: Granny Su
+demo.char.ferryman_wen: Wen, the ferryman
+demo.char.black_kite: Black Kite, bandit chief
+demo.char.hill_bandits: Hill bandits
+demo.char.giant_panda: The grove panda
+demo.char.mist_fox: The mist fox
+
+demo.ev.birth.text: You are born in Bamboo Village, under the spring rain.
+demo.ev.birth.cry: Let out a loud cry
+demo.ev.birth.sleep: Fall asleep right away
+
+demo.ev.river.text: The village children are playing by the river.
+demo.ev.river.swim: Dive in with them
+demo.ev.river.watch: Watch the fish from the bank
+
+demo.ev.granny_tea.text: Granny Su invites you into her tea house.
+demo.ev.granny_tea.listen: Listen to her old stories
+demo.ev.granny_tea.help: Help her serve the customers
+
+demo.ev.family_trade.text: Your family wants to teach you its trade.
+demo.ev.family_trade.farm: Work the rice paddies
+demo.ev.family_trade.forge: Learn the forge
+demo.ev.family_trade.heal: Prepare remedies
+demo.ev.family_trade.trade: Keep the shop
+demo.ev.family_trade.study: Copy the elders' scrolls
+demo.ev.family_trade.rebel: Refuse and go explore the forest
+
+demo.ev.meet_rival.text: A boy named Xiao Long stares at you defiantly.
+demo.ev.meet_rival.befriend: Offer him your hand
+demo.ev.meet_rival.compete: Challenge him to a race
+
+demo.ev.awakening.text: A strange warmth rises within you. Your breath seeks to awaken.
+demo.ev.awakening.open: Let the breath open
+demo.ev.awakening.refuse: Hold it back and remain a villager
+
+demo.ev.awakening_result.text: The breath awakens. Its strength depends on your talent.
+demo.ev.awakening_result.a: A torrent! (talent A)
+demo.ev.awakening_result.b: A lively river (talent B)
+demo.ev.awakening_result.c: A steady stream (talent C)
+demo.ev.awakening_result.d: A thin trickle (talent D)
+
+demo.ev.master_test.text: Master Hu, the mountain hermit, offers to test you.
+demo.ev.master_test.accept: Accept the trial
+demo.ev.master_test.decline: Politely decline
+
+demo.ev.master_trial.text: The master asks you to lift a leaf with your breath.
+demo.ev.master_trial.pass: Focus your breath
+demo.ev.master_trial.fail: Try with all your might
+
+demo.ev.training.text: Another day of training with Master Hu.
+demo.ev.training.body: Carry water buckets up the mountain
+demo.ev.training.mind: Meditate on the scrolls
+demo.ev.training.spirit: Guide your breath
+
+demo.ev.lantern_festival.text: It's the lantern festival in the village.
+demo.ev.lantern_festival.dance: Dance in the square
+demo.ev.lantern_festival.buy: Buy a paper lantern (2 coins)
+
+demo.ev.market.text: Zhu the merchant has set up his stall.
+demo.ev.market.sell: Sell your handicrafts
+demo.ev.market.herbs: Buy medicinal herbs (3 coins)
+demo.ev.market.leave: Walk on by
+
+demo.ev.bandit_raid.text: The hill bandits are attacking the village!
+demo.ev.bandit_raid.fight: Drive them back
+demo.ev.bandit_raid.rush: Throw yourself into the fray
+demo.ev.bandit_raid.hide: Hide in the granary
+
+demo.ev.injury.text: You are wounded in the fight.
+demo.ev.injury.rest: Rest to heal
+
+demo.ev.black_kite_offer.text: Black Kite, the bandit chief, admires your courage and asks you to join him.
+demo.ev.black_kite_offer.join: Join his band
+demo.ev.black_kite_offer.refuse: Drive him out of the village
+
+demo.ev.panda_grove.text: The grove panda is munching on bamboo shoots.
+demo.ev.panda_grove.feed: Bring it fresh shoots
+demo.ev.panda_grove.play: Play with it
+
+demo.ev.mist_fox.text: A silver-eyed fox appears in the mist and stares at you.
+demo.ev.mist_fox.follow: Follow it into the mist
+demo.ev.mist_fox.ignore: Head back to the village
+
+demo.ev.quiet_year.text: A peaceful year passes in the village.
+demo.ev.quiet_year.rest: Take care of your health
+demo.ev.quiet_year.study: Read a few scrolls
+
+demo.ev.illness.text: A fever keeps you in bed.
+demo.ev.illness.healer: Call Lin the healer (5 coins)
+demo.ev.illness.endure: Endure it alone
+
+demo.ev.old_age.text: Your strength is leaving you. The village gathers around you.
+demo.ev.old_age.accept: Close your eyes in peace

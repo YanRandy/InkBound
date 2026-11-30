@@ -54,7 +54,7 @@
 - [x] (P1) **Pack démo « Le Village de Bambou »** en YAML : 12 personnages (toutes catégories), 20 événements, 2 tables (famille, talent) + `packages/pack-tools` (chargement YAML, vérification i18n)
 - [x] (P1) `sim-cli` : `pnpm sim play --seed 42` (interactif, textes FR) et `pnpm sim auto --runs 1000` (rapport : fins, stats, drapeaux, fréquence des événements, contenu jamais vu, `--json`)
 - [x] (P1) Test de déterminisme (même seed → même hash d'état final, 200 graines → histoires variées)
-- [~] (P2) i18n des textes du pack : `fr.yaml` complet et vérifié par test ; `en.yaml` à faire
+- [x] (P2) i18n des textes du pack : `fr.yaml` + `en.yaml` complets, vérifiés par test (aucune clé manquante ni orpheline), `pnpm sim play --locale en`
 - [ ] (P2) Migrations de sauvegarde (`engine_version`)
 - [ ] Revue + rétro S1
 

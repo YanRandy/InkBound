@@ -60,13 +60,17 @@ describe('Pack de démo « Le Village de Bambou »', () => {
     ]);
   });
 
-  it('a toutes ses traductions FR, sans clé orpheline', () => {
-    const fr = demo.i18n.fr;
-    expect(fr).toBeDefined();
-    const report = checkI18n(demo.pack, fr!);
+  it.each(['fr', 'en'])('a toutes ses traductions %s, sans clé orpheline', (locale) => {
+    const report = checkI18n(demo.pack, demo.i18n[locale] ?? {});
     expect(report.missing).toEqual([]);
     expect(report.unused).toEqual([]);
+  });
+
+  it('les libellés FR sont bien ceux attendus', () => {
+    const fr = demo.i18n.fr;
+    expect(fr).toBeDefined();
     expect(t(fr!, 'demo.stat.body')).toBe('Corps');
+    expect(t(demo.i18n.en!, 'demo.stat.body')).toBe('Body');
     expect(t(fr!, 'demo.nope')).toBe('⟦demo.nope⟧');
   });
 
