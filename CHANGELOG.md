@@ -1,0 +1,16 @@
+# Changelog
+
+Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versions : [SemVer](https://semver.org/lang/fr/) — une version mineure par sprint.
+
+## [Non publié]
+### Modifié — brief v0.3 (30/11/2026)
+- Backend **Supabase** confirmé.
+- Gacha : bonus de bienvenue 1 fois par compte (bannières limitées seulement), persos 50/50, artefacts 75/25, garantie après une perte. Tickets **limité** et **standard** séparés (table `gacha.account_flags`, règles par bannière).
+- Ingestion : API Claude (Haiku 5.5 + Sonnet 5.5, Batch), mesure réelle de RI (2 339 chapitres, 4,93 M mots), budget ≈ 9,5 $ par livre, plafond 13 $ par job, quota 2 jobs par jour (`source.ai_usage_daily`).
+
+## [0.0.0] — 2026-11-30 — Sprint 0 (cadrage)
+### Ajouté
+- Brief du projet **v0.2** (remplace la v0.1 en anglais) : moteur générique, 1–10★, formes et variantes, gacha pity 60, équipe MC + 4, deck de 6, stats longues, idle, Histoire Basique et Interactive, rôles.
+- Recherche approfondie (`docs/01-research.md`).
+- Game design (`docs/02-game-design.md`), schéma BDD (`docs/03-database.md`), architecture (`docs/04-engine-architecture.md`), pipeline d'ingestion (`docs/05-ingestion-pipeline.md`), idées et questions (`docs/06-ideas-and-questions.md`).
+- `README.md`, `GUIDE.md`, `TODO.md` (12 sprints, v0.0 → v1.0), `CONTEXT.md`, `CLAUDE.md`, `.gitignore`.
