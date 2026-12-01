@@ -99,16 +99,16 @@
 ### Sprint 3 — v0.3.0 · Backend, auth, rôles, sauvegardes cloud
 **Objectif** : des comptes, 4 rôles, des sauvegardes synchronisées.
 - [x] (P1) Trancher Q1 → **Supabase**
-- [ ] (P1) Projet Supabase local (`supabase start`) + distant
-- [ ] (P1) Migrations : `core.*` (profiles, user_roles, permissions, role_permissions)
-- [ ] (P1) Custom Access Token Hook (claim `user_roles`) + fonction `core.authorize()` + RLS
-- [ ] (P1) Trigger d'inscription → profil + rôle `user`
-- [ ] (P1) `player.saves` + synchronisation (le dernier écrit gagne, conflit signalé)
-- [ ] (P1) `supabase/seed.sql` : admin@, dev@, beta@, user@ + sauvegardes de démo
-- [ ] (P1) Écrans Connexion / Inscription / Profil
-- [ ] (P2) `ops.feature_flags` + composable `useFeature('x')`
-- [ ] (P2) `ops.audit_log` + `ops.bug_reports` (bouton « Signaler un bug » pour `beta_tester`)
-- [ ] (P2) Tests RLS (pgTAP ou tests d'intégration)
+- [x] (P1) Projet Supabase local (`supabase/config.toml`, `pnpm db:start`) — **distant à créer**
+- [x] (P1) Migrations : `core.*` (profiles, user_roles, permissions, role_permissions)
+- [x] (P1) Custom Access Token Hook (claim `user_roles`) + fonction `core.authorize()` + RLS
+- [x] (P1) Trigger d'inscription → profil + rôle `user`
+- [x] (P1) `player.saves` + synchronisation (le dernier écrit gagne, conflit signalé)
+- [x] (P1) `supabase/seed.sql` : admin@, dev@, beta@, user@ + sauvegardes de démo
+- [x] (P1) Écrans Connexion / Inscription / Profil
+- [x] (P2) `ops.feature_flags` + composable `useFeature('x')`
+- [x] (P2) `ops.audit_log` + `ops.bug_reports` (bouton « Signaler un bug » pour `beta_tester`)
+- [x] (P2) Tests RLS (pgTAP ou tests d'intégration)
 - [ ] Revue + rétro S3
 
 ---

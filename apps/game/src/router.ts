@@ -10,6 +10,7 @@ const routes: RouteRecordRaw[] = [
     name: 'life-summary',
     component: () => import('./views/SummaryView.vue'),
   },
+  { path: '/account', name: 'account', component: () => import('./views/AccountView.vue') },
   { path: '/career', name: 'career', component: () => import('./views/CareerView.vue') },
   { path: '/:pathMatch(.*)*', redirect: '/' },
 ];

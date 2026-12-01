@@ -306,6 +306,17 @@
         </section>
       </main>
     </ion-content>
+    <BugReportButton
+      v-if="c.state"
+      :context="
+        () => ({
+          mode: 'career',
+          seed: c.state?.seed,
+          turn: c.state?.turn,
+          energy: c.state?.energy,
+        })
+      "
+    />
   </ion-page>
 </template>
 
@@ -317,6 +328,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import demo from 'virtual:inkbound/pack/demo-bamboo-village';
+import BugReportButton from '../components/BugReportButton.vue';
 import StyleBackdrop from '../components/StyleBackdrop.vue';
 import { usePackText } from '../i18n';
 import { tapFeedback } from '../lib/platform';

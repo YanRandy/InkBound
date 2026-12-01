@@ -202,6 +202,16 @@
         </aside>
       </main>
     </ion-content>
+    <BugReportButton
+      :context="
+        () => ({
+          mode: 'life',
+          seed: life.view?.state.seed,
+          turn: life.view?.state.turn,
+          event: life.view?.event?.key,
+        })
+      "
+    />
   </ion-page>
 </template>
 
@@ -213,6 +223,7 @@ import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import demo from 'virtual:inkbound/pack/demo-bamboo-village';
 import ChibiPortrait from '../components/ChibiPortrait.vue';
+import BugReportButton from '../components/BugReportButton.vue';
 import StatTiles from '../components/StatTiles.vue';
 import StyleBackdrop from '../components/StyleBackdrop.vue';
 import avatarUrl from '../assets/art/avatar-pixel.png';

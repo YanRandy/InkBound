@@ -21,13 +21,20 @@
     "web": "pnpm --filter @inkbound/game build",
     "mobile:sync": "pnpm --filter @inkbound/game mobile:sync",
     "android": "pnpm --filter @inkbound/game android",
-    "ios": "pnpm --filter @inkbound/game ios"
+    "ios": "pnpm --filter @inkbound/game ios",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "db:test": "supabase test db",
+    "db:test:nodocker": "bash tools/db/test-local.sh",
+    "db:seed": "tsx tools/db/gen-seed-saves.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10",
     "eslint": "^10",
     "eslint-config-prettier": "^10",
     "prettier": "^3",
+    "supabase": "^3.4.0",
     "tsx": "^4",
     "typescript": "~6.0",
     "typescript-eslint": "^8",

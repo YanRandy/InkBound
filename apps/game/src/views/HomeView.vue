@@ -3,6 +3,15 @@
     <StyleBackdrop :style="style" />
     <ion-content class="styled-content" :fullscreen="true">
       <main class="home">
+        <button
+          type="button"
+          class="home__account"
+          :aria-label="t('home.account')"
+          @click="router.push('/account')"
+        >
+          <span class="home__account-dot" aria-hidden="true">{{ accountInitial }}</span>
+          <span class="home__account-name">{{ accountName }}</span>
+        </button>
         <div class="home__hero">
           <img v-if="style === 'chronique'" class="home__scene" :src="sceneUrl" alt="" />
           <ChibiPortrait
@@ -29,6 +38,7 @@
             {{ t('home.newLife') }}
           </ion-button>
           <ion-button
+            v-if="careerOn"
             expand="block"
             fill="clear"
             class="home__career"
@@ -64,6 +74,7 @@ import StyleBackdrop from '../components/StyleBackdrop.vue';
 import sceneUrl from '../assets/art/scene-chronique.png';
 import { setLocale, usePackText } from '../i18n';
 import { LOCALES, type Locale } from '../i18n/ui';
+import { useAccountStore, useFeature } from '../stores/account';
 import { useLifeStore } from '../stores/life';
 import { currentTheme } from '../theme/presets';
 
@@ -71,6 +82,14 @@ const { t, locale } = useI18n();
 const pt = usePackText();
 const router = useRouter();
 const life = useLifeStore();
+const account = useAccountStore();
+const careerOn = useFeature('career');
+const accountName = computed(() =>
+  account.signedIn ? (account.profile?.display_name ?? account.email ?? '') : t('account.guest'),
+);
+const accountInitial = computed(() =>
+  account.signedIn ? accountName.value.charAt(0).toUpperCase() : '?',
+);
 
 const style = computed(() => currentTheme.value.style);
 const packName = computed(() => pt(demo.pack.meta.title));
@@ -217,5 +236,44 @@ function onLang(e: CustomEvent<{ value?: string | number }>): void {
   .home-page--rouleau .home__hero {
     margin-top: 34vh;
   }
+}
+.home__account {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 10px);
+  right: 12px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 50%;
+  padding: 4px 12px 4px 4px;
+  border: 1px solid var(--ink-border);
+  border-radius: 999px;
+  color: var(--ink-ink);
+  background: color-mix(in srgb, var(--ink-paper) 85%, transparent);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.home__account:hover,
+.home__account:focus-visible {
+  transform: scale(1.04);
+}
+.home__account-dot {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  color: var(--ink-paper);
+  background: linear-gradient(135deg, var(--ink-gold), var(--ink-seal));
+}
+.home__account-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 </style>

@@ -41,7 +41,7 @@ Les livres (EPUB/PDF) restent dans un dossier `sources/` **hors du dépôt**.
 | `pnpm sim auto --pack demo --runs 1000` | Simulation headless |
 | `pnpm sim gacha --banner demo-char --pulls 100000` | Vérifier les taux |
 | `pnpm ingest parse --book reverend-insanity` | Parse des EPUB/PDF de `sources/` |
-| `npx supabase start` / `db reset` | Base locale + migrations + seed |
+| `pnpm db:start` / `pnpm db:reset` | Base locale + migrations + seed (voir §5 bis) |
 
 ## 5. Version web et version mobile
 Un seul code (`apps/game`) donne les deux versions.
@@ -53,6 +53,31 @@ Un seul code (`apps/game`) donne les deux versions.
 - Tout ce qui est propre au natif passe par `apps/game/src/lib/platform.ts` (sans effet sur le web). Ne pas appeler de plugin Capacitor ailleurs.
 - `android/` et `ios/` sont générés par Capacitor mais **versionnés** (icônes, réglages natifs). Ne pas modifier `ios/App/CapApp-SPM/Package.swift` à la main.
 - Icônes et splash : sources dans `apps/game/assets/` (icône 1024 px, splash 2732 px).
+
+## 5 bis. Backend Supabase (Sprint 3)
+Le jeu marche **sans serveur** : sans `apps/game/.env.local`, tout reste sur l'appareil.
+1. Installer et lancer **Docker Desktop**.
+2. `pnpm db:start` : démarre Supabase en local, applique `supabase/migrations/` et `supabase/seed.sql`, puis affiche l'URL de l'API et les clés.
+3. Copier `apps/game/.env.example` en `apps/game/.env.local`, coller `API URL` et la clé **Publishable** (ou `anon`). **Jamais** la clé `service_role`.
+4. `pnpm dev`, puis le bouton en haut à droite de l'accueil → se connecter.
+
+| Compte local | Rôle | Mot de passe |
+|---|---|---|
+| `admin@inkbound.local` | admin | `inkbound-local` |
+| `dev@inkbound.local` | dev | `inkbound-local` |
+| `beta@inkbound.local` | beta_tester (bouton « Signaler un bug ») | `inkbound-local` |
+| `user@inkbound.local` | user | `inkbound-local` |
+
+| Commande | Effet |
+|---|---|
+| `pnpm db:reset` | Recrée la base locale (migrations + seed) |
+| `pnpm db:test` | Tests pgTAP (`supabase/tests/`) |
+| `pnpm db:test:nodocker` | Mêmes tests sur un PostgreSQL 16 nu (Linux, CI) |
+| `pnpm db:seed` | Régénère `supabase/seed.sql` avec le moteur actuel |
+| `pnpm db:stop` | Arrête Supabase |
+
+Studio (interface de la base) : http://127.0.0.1:54323. E-mails envoyés en local : http://127.0.0.1:54324.
+**Projet distant** (plus tard) : `npx supabase link --project-ref <ref>` puis `npx supabase db push`, et activer le hook `core.custom_access_token_hook` dans *Authentication → Hooks*. Ne jamais lancer le seed sur le projet distant.
 
 ## 6. Workflow Git & Agile
 - **Branches** : `main` (stable, taguée), `develop` (intégration), `feat/S<n>-<sujet>`, `fix/<sujet>`.

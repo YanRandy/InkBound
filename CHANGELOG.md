@@ -3,6 +3,12 @@
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versions : [SemVer](https://semver.org/lang/fr/) — une version mineure par sprint.
 
 ## [Non publié]
+### Ajouté — Sprint 3 (branche `Sprint-3`)
+- **Supabase** : `supabase/config.toml`, 3 migrations (`core`, `player`, `ops`), `seed.sql` (4 comptes locaux + 2 parties de démo générées par le moteur), 34 tests pgTAP (`pnpm db:test`, ou `pnpm db:test:nodocker`).
+- **Comptes et rôles** : profils, rôles `admin` / `dev` / `beta_tester` / `user`, 14 permissions ; Custom Access Token Hook (claim `user_roles`), `core.authorize()`, RLS sur toutes les tables ; trigger d'inscription (profil + rôle `user`).
+- **Sauvegardes dans le cloud** : RPC `player.put_save` (le dernier qui écrit gagne, conflit signalé, version écrasée gardée) ; dans l'app, IndexedDB d'abord puis envoi groupé, récupération à la connexion.
+- **Écran Compte** (connexion, inscription, profil, état de la synchro) et bouton compte sur l'accueil. Sans serveur configuré, le jeu reste 100 % hors ligne.
+- **Feature flags** (`ops.feature_flags`, `ops.my_features()`, `useFeature()`), **journal d'audit** (flags et rôles), **rapports de bug** avec bouton « Signaler un bug » pour bêta, dev et admin.
 ### Ajouté — branche `design-themes`
 - **Portraits qui évoluent** : un personnage peut avoir des images d'étape (`<clé>@lv1.webp`, `@lv2`… ou `@20` pour un âge) ; le jeu affiche l'étape la plus avancée atteinte (`characterPortrait()`), avec un fondu lumineux. En Carrière, l'élève change de portrait à chaque épreuve réussie. Démo : Mei à 16, 19, 24 et 30 ans (`render_pack.py --character mei --stages lv1:19,lv2:24,lv3:30`). Guide Higgsfield : pas à pas et prompts de vieillissement.
 - **Animations adoucies** : compteurs animés pour les stats, l'énergie et la note (`TweenNumber`, `useTweenedNumber` dans `ui-kit`) ; les rangs apparaissent avec un petit rebond ; carte d'événement sans flou (trop lourd sur mobile) avec arrivée des choix en cascade ; pas de clignotement gris quand on clique un choix ; transitions entre les panneaux de la carrière ; tout est coupé si l'appareil demande moins d'animations.

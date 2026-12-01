@@ -35,7 +35,17 @@ import App from './App.vue';
 import { useEngine } from './engine/client';
 import { i18n } from './i18n';
 import { router } from './router';
-import { provideLifeEngine, useLifeStore } from './stores/life';
+import { provideLifeEngine, provideSaveRepo, useLifeStore, LIFE_SAVE_KEY } from './stores/life';
+import {
+  CAREER_SAVE_KEY,
+  provideCareerPack,
+  provideCareerRepo,
+  useCareerStore,
+} from './stores/career';
+import { useAccountStore } from './stores/account';
+import { createSyncedRepo } from './lib/cloud-sync';
+import { idbRepo } from './lib/save-repo';
+import { ENGINE_VERSION } from '@inkbound/engine';
 
 // Thème du pack (style + palette, choisis selon le genre du livre).
 // Aperçu : `?style=academie&theme=romance` force un style et/ou une palette.
@@ -52,11 +62,70 @@ const resolved = resolveTheme(theme);
 void syncSystemBars(resolved.colors.bg, resolved.dark);
 
 provideLifeEngine(useEngine);
+provideCareerPack(demo.pack);
 
 const pinia = createPinia();
 const app = createApp(App).use(IonicVue, { mode: 'md' }).use(pinia).use(i18n).use(router);
+const account = useAccountStore(pinia);
 
-// Reprend la vie sauvegardée (IndexedDB) avant d'afficher quoi que ce soit.
+// Sauvegardes : IndexedDB d'abord (hors ligne), copie dans le cloud quand un compte est connecté.
+const packKey = demo.pack.meta.slug;
+const saves = createSyncedRepo(
+  idbRepo,
+  [
+    {
+      key: LIFE_SAVE_KEY,
+      mode: 'life',
+      slot: 0,
+      packKey,
+      describe: (v) => {
+        try {
+          const e = JSON.parse((v as { engine: string }).engine) as {
+            seed?: string;
+            engineVersion?: string;
+          };
+          return { seed: e.seed ?? null, engineVersion: e.engineVersion ?? ENGINE_VERSION };
+        } catch {
+          return { seed: null, engineVersion: ENGINE_VERSION };
+        }
+      },
+    },
+    {
+      key: CAREER_SAVE_KEY,
+      mode: 'career',
+      slot: 0,
+      packKey,
+      describe: (v) => ({
+        seed: (v as { seed?: string }).seed ?? null,
+        engineVersion: ENGINE_VERSION,
+      }),
+    },
+  ],
+  {
+    cloud: () => account.cloudSaves(),
+    events: {
+      onSynced: (at) => (account.syncedAt = at),
+      onConflict: () => (account.conflict = true),
+    },
+  },
+);
+provideSaveRepo(saves);
+provideCareerRepo(saves);
+
+/** À la connexion : récupère les parties plus récentes d'un autre appareil. */
+async function pullSaves(): Promise<void> {
+  const changed = await saves.pull();
+  if (changed.includes(LIFE_SAVE_KEY)) await useLifeStore(pinia).hydrate();
+  if (changed.includes(CAREER_SAVE_KEY)) await useCareerStore(pinia).hydrate();
+}
+// Avant de fermer l'onglet ou de passer l'app en arrière-plan : envoie ce qui attend.
+addEventListener(
+  'visibilitychange',
+  () => document.visibilityState === 'hidden' && void saves.flush(),
+);
+
+// Reprend la vie sauvegardée (IndexedDB) avant d'afficher quoi que ce soit ; le compte se charge à côté.
+void account.init(pullSaves);
 Promise.all([useLifeStore(pinia).hydrate(), router.isReady()]).finally(() => {
   app.mount('#app');
   void hideSplash();

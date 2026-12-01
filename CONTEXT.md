@@ -42,8 +42,8 @@
 | `TODO.md` | Backlog et sprints |
 
 ## État actuel (mettre à jour)
-- **Date** : 30/11/2026 · **Version** : v0.2.0 + branche `design-themes` (non taguée) · **284 tests**, `pnpm check` vert.
-- **Sprint 0** ✅ (cadrage, monorepo). **Sprint 1** ✅ (branche `Sprint-1`, moteur jouable : DSL, effets, step, migrations, pack démo FR/EN, `pnpm sim`). **Sprint 2** ✅ (branche `Sprint-2`, app Ionic-Vue Vie libre, Web Worker, IndexedDB, PWA). Détails : `docs/sprints/S*.md`.
+- **Date** : 01/12/2026 · **Version** : v0.2.0 + branche `design-themes` (non taguée) · **302 tests + 34 tests pgTAP**, `pnpm check` vert.
+- **Sprint 0** ✅ (cadrage, monorepo). **Sprint 1** ✅ (branche `Sprint-1`, moteur jouable : DSL, effets, step, migrations, pack démo FR/EN, `pnpm sim`). **Sprint 2** ✅ (branche `Sprint-2`, app Ionic-Vue Vie libre, Web Worker, IndexedDB, PWA). **Sprint 3** ✅ (branche `Sprint-3`, Supabase : comptes, 4 rôles, RLS, sauvegardes cloud, flags, audit, bugs ; projet distant pas encore créé). Détails : `docs/sprints/S*.md`.
 - **Branche `design-themes`** (partie de `Sprint-2`) :
   - 3 styles d'interface complets (chronique, académie, rouleau) × 6 palettes, choisis par l'IA selon les genres ; décors SVG/pixel-art (version téléphone et version large), personnage, rangs G → S, polices embarquées ;
   - **version web** : mise en page ordinateur, PWA corrigée (`workbox-window`) ;
@@ -53,14 +53,14 @@
   - **carrière Uma-like en avance (Sprint 6)** : schéma, moteur `career`, scénario démo, écran `/career`. Reste : deck limit break, événements de fin de tour, indices/compétences, rang du livre, Vétérans côté serveur.
 - **Assets libres** (hors dépôt) : `D:\Claude-Work\simulation\assets-libres\` → `game-icons/` (4 239 SVG, CC BY 3.0, crédit obligatoire), `kenney/` (10 packs CC0), `CREDITS.md`. Pas encore utilisés dans l'app.
 - **En attente côté Narovana** :
-  - `pnpm install` (Node 24) ;
+  - `pnpm install` (Node 24) ; Docker Desktop puis `pnpm db:start` pour tester les comptes (GUIDE §5 bis) ;
   - placer `ci.yml` (dossier `Claude outputs`) dans `.github/workflows/` ;
-  - pousser `Sprint-1`, `Sprint-2`, `design-themes` ;
+  - pousser `Sprint-1`, `Sprint-2`, `design-themes`, `Sprint-3` ;
   - taguer `v0.1.0`, `v0.2.0` ;
   - tester l'APK avec `pnpm mobile:sync && pnpm android`.
 - **Méthode de travail de Claude** : le disque monté est trop lent pour `pnpm install`. Claude construit et teste dans son espace cloud (Node 24 pour la CLI Capacitor), puis copie les sources et le `pnpm-lock.yaml` vers le PC via un dossier neuf, **vérifie chaque fichier par SHA-256 sur le PC**, puis commite (sans mention de l'IA, sans push).
 - **Questions** : Q1–Q4 et Q13 tranchées. **Reste** : Q12 (licence), Q15 (nom), Q16 (bonus de bienvenue unique ou par type).
-- **Prochaine étape** : **Sprint 3**, Supabase (migrations `core.*`, rôles via custom claims + RLS, sauvegardes cloud, seed des 4 comptes). Petites tâches possibles avant : écran « Crédits », sélecteur de style, art fourni par le pack (scène, portrait).
+- **Prochaine étape** : **Sprint 4**, modèle de contenu `content.*` + panel admin v1 (et y gérer rôles et flags). Avant : créer le projet Supabase distant si besoin (GUIDE §5 bis).
 
 ## Préférences de travail
 - Réponses et docs en **français**, termes techniques en anglais si besoin.
