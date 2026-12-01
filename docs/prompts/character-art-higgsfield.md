@@ -20,6 +20,35 @@ Higgsfield fait **une image par prompt**. C'est normal d'avoir obtenu une seule 
 
 **Filigrane** : en offre gratuite, Higgsfield ajoute « HIGGSFIELD AI » en bas à droite. Ces images vont très bien pour essayer ; pour les images finales du jeu, il faut une offre qui les fournit sans filigrane (Claude ne l'efface pas).
 
+## Avec le connecteur Higgsfield (Claude génère lui-même)
+
+Depuis le 01/12/2026, Claude lance les générations directement (modèle Nano Banana 2, 3:4, 1k, image de référence = un ancien résultat de ton historique Higgsfield, cité par son identifiant de job).
+
+1. Claude génère et affiche le résultat dans la conversation.
+2. **Toi** : enregistre chaque image dans `sources/Higgsfield/` sous le nom `<clé>.png` ou `<clé>@lv1.png` (le réseau de Claude et celui du dossier partagé ne peuvent pas télécharger depuis Higgsfield).
+3. **Claude** : `python tools/portraits/import_art.py ../sources/Higgsfield content/<pack>` → recadrage 3:4, 768 × 1024, WebP, dans `art/characters/`. Les noms inconnus du pack sont ignorés.
+
+| Job Higgsfield | Image | Fichier attendu |
+|---|---|---|
+| `3b8e41cb-…` (30/11) | Fang Yuan, 15 ans — **image de style** | `fang_yuan.png` (déjà copiée) |
+| `5f79a230-…` (01/12) | Fang Zheng | `fang_zheng.png` |
+| `225d7f37-…` (01/12) | Fang Yuan vers 18 ans | `fang_yuan@lv1.png` |
+
+## Budget : 100 crédits par mois (offre Lite annuelle)
+
+Une image Nano Banana 2 en 1k coûte **1,5 crédit** → environ **66 images par mois**. Ordre de priorité :
+
+| Priorité | Quoi | Images | Crédits |
+|---|---|---|---|
+| 1 | Casting du tome 1 de Reverend Insanity (portraits de base, prompts ci-dessous) | 12 | 18 |
+| 2 | Évolutions des 3 personnages principaux (`@lv1` à `@lv3`) | 9 | 14 |
+| 3 | Pack démo : remplacer les 10 portraits 3D les plus vus (Mei, Maître Hu, Lin…) | 10 | 15 |
+| 4 | Réserve pour refaire les ratés (≈ 1 sur 3) | ~13 | 20 |
+| — | **Total** | ~44 | **≈ 67** |
+
+Le reste (≈ 30 crédits) sert le mois suivant aux personnages des tomes 2 à 5 ou aux décors.
+Règles : **une** variante par génération (pas 4), 1k seulement (2k ou 4k coûte plus), et les portraits 3D Blender restent l'image par défaut de tout personnage sans illustration.
+
 ## Réglages Higgsfield
 
 | Étape | Modèle | Pourquoi |
