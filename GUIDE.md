@@ -79,6 +79,12 @@ Le jeu marche **sans serveur** : sans `apps/game/.env.local`, tout reste sur l'a
 Studio (interface de la base) : http://127.0.0.1:54323. E-mails envoyés en local : http://127.0.0.1:54324.
 **Projet distant** (plus tard) : `npx supabase link --project-ref <ref>` puis `npx supabase db push`, et activer le hook `core.custom_access_token_hook` dans *Authentication → Hooks*. Ne jamais lancer le seed sur le projet distant.
 
+## 5 ter. Panel admin (Sprint 4)
+- `pnpm dev:admin` → http://localhost:5174. Sans `apps/admin/.env.local`, l'admin s'ouvre en **mode démo** : le pack YAML en mémoire, rien n'est enregistré.
+- Avec Supabase local : copier `apps/admin/.env.example` en `.env.local` (mêmes valeurs que le jeu), puis se connecter avec `admin@inkbound.local` (publie) ou `dev@inkbound.local` (modifie, ne publie pas).
+- Travail type : **Créer un brouillon** → modifier Puissance / Stats et monnaies / Personnages (enregistrement automatique) → **Publier** (vérification par le code du jeu, SemVer, notes).
+- Une version publiée est figée ; pour la changer, on crée un nouveau brouillon.
+
 ## 6. Workflow Git & Agile
 - **Branches** : `main` (stable, taguée), `develop` (intégration), `feat/S<n>-<sujet>`, `fix/<sujet>`.
 - **Commits** : Conventional Commits (`feat(engine): add pity 60`, `fix(gacha): …`, `docs: …`).

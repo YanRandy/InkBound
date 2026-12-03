@@ -9,12 +9,13 @@
 | ~~Q2~~ | ✅ Tranché : **API Claude**, budget calculé (≈ 9,5 $ par livre en Batch), **2 jobs par jour** max | — | — |
 | ~~Q3~~ | ✅ Tranché : bonus de bienvenue **une seule fois par compte**, sur n'importe quelle bannière limitée, **jamais sur la standard** | — | — |
 | ~~Q4~~ | ✅ Tranché : artefacts **75/25**, personnages **50/50**, garantie après une perte dans les deux cas | — | — |
-| Q16 | Le bonus de bienvenue est **unique pour tout le compte** (si ton 1er haut rang limité est un artefact, la bannière perso n'en a plus), ou **un pour les persos + un pour les artefacts** ? | Unique pour tout le compte (lecture littérale) | Sprint 5 |
-| Q5 | Le MC est-il **offert** (forme de base) et ses **variantes** au gacha ? | Oui | Sprint 4 |
+| Q16 | (appliqué par défaut au Sprint 5, réversible) Le bonus de bienvenue est **unique pour tout le compte** (si ton 1er haut rang limité est un artefact, la bannière perso n'en a plus), ou **un pour les persos + un pour les artefacts** ? | Unique pour tout le compte (lecture littérale) | Sprint 5 |
+| ~~Q5~~ | ✅ Tranché (04/12) : le **MC est offert** (forme de base) ; ses **variantes** passent au gacha, comme les alts d'Uma Musume | — | — |
 | Q6 | Équipe : « MC + 4 » = l'équipe de **Vétérans** (puissance d'équipe et idle). Les 4 sont libres parmi ta collection ? | Oui | Sprint 7 |
 | Q7 | Cartes de deck : **artefacts seulement**, ou aussi des **personnages en mode soutien** (comme Uma) ? | Les deux | Sprint 6 |
-| Q8 | RI atteint-il **★10** (Vénérables) ou plafonne-t-il à ★9 ? | ★9 pour les Vénérables, ★10 réservé aux cas « hors univers » | Sprint 4 |
-| Q9 | Nom de la **monnaie premium** de RI ? | « Essence immortelle » | Sprint 4 |
+| ~~Q8~~ | ✅ Tranché (04/12, provisoire) : **★9 pour les Vénérables**, ★10 réservé aux cas « hors univers » | — | — |
+| ~~Q9~~ | ✅ Tranché (04/12) : monnaie premium de RI = **« Essence immortelle »**, utilisée d'abord pour les **bannières limitées** (test) | — | — |
+| Q17 | Monnaie de la **bannière standard** de RI ? | **Pierres primordiales** (元石), l'argent courant de tout Maître Gu, gagné en jouant | Sprint 8 (pack RI) |
 | Q10 | Langue du jeu : FR, EN ou les deux dès le départ ? | i18n FR + EN dès le Sprint 2 | Sprint 2 |
 | Q11 | Projet **perso / portfolio**, ou sortie publique ? (droits des livres) | Perso / portfolio | Release |
 | Q12 | **Licence** du dépôt public (MIT pour le code ? contenu non distribué) | MIT pour le code, rien du livre | Sprint 0 |

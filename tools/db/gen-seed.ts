@@ -1,14 +1,17 @@
 /**
  * Génère les sauvegardes de démo de supabase/seed.sql avec le vrai moteur
  * (elles restent donc toujours chargeables). Usage : pnpm db:seed
+ * Écrit aussi le pack de démo dans les tables content.* (version publiée).
  */
 import { careerAct, newCareer, ENGINE_VERSION } from '../../packages/engine/src/index';
 import { loadPackDir } from '../../packages/pack-tools/src/index';
 import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { EngineCore } from '../../apps/game/src/engine/core';
+import { rowsToSql, splitPack } from '../../packages/content-db/src/index';
 
-const pack = loadPackDir(resolve(import.meta.dirname, '../../content/demo-bamboo-village')).pack;
+const loaded = loadPackDir(resolve(import.meta.dirname, '../../content/demo-bamboo-village'));
+const pack = loaded.pack;
 const core = new EngineCore(pack);
 
 // Vie libre : 6 choix (toujours le premier).
@@ -74,8 +77,8 @@ const USERS = [
 export const SEED_PASSWORD = 'inkbound-local';
 
 const out: string[] = [];
-out.push(`-- Généré par tools/db/gen-seed-saves.ts (moteur ${ENGINE_VERSION}). Ne pas modifier à la main.
--- Données de développement LOCALES : 4 comptes (mot de passe « ${SEED_PASSWORD} ») et 2 sauvegardes de démo.
+out.push(`-- Généré par tools/db/gen-seed.ts (moteur ${ENGINE_VERSION}). Ne pas modifier à la main.
+-- Données de développement LOCALES : 4 comptes (mot de passe « ${SEED_PASSWORD} »), 2 sauvegardes de démo et le pack de démo publié.
 -- Appliqué par « supabase db reset » ; jamais sur le projet distant.
 `);
 for (const u of USERS) {
@@ -96,5 +99,16 @@ insert into player.saves (user_id, mode, slot, pack_key, seed, state, engine_ver
   ('${USERS[3]!.id}', 'life', 0, 'demo-bamboo-village', 'seed-demo-life', ${q(JSON.stringify(life))}, '${ENGINE_VERSION}', 'seed'),
   ('${USERS[2]!.id}', 'career', 0, 'demo-bamboo-village', 'seed-demo-career', ${q(JSON.stringify(c))}, '${ENGINE_VERSION}', 'seed');
 `);
-writeFileSync(resolve(import.meta.dirname, '../../supabase/seed.sql'), out.join('\n'));
+// Contenu : le pack de démo, publié (0.x), tel que l'admin le verra au premier lancement.
+out.push(`
+-- ── Contenu : pack de démo publié ──`);
+out.push(
+  rowsToSql(
+    pack.meta.slug,
+    splitPack(pack, loaded.i18n),
+    { ...pack, i18n: loaded.i18n },
+    '00000000-0000-4000-b000-000000000001',
+  ),
+);
+writeFileSync(resolve(import.meta.dirname, '../../supabase/seed.sql'), out.join('\n') + '\n');
 console.log('supabase/seed.sql écrit');

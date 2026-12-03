@@ -116,15 +116,15 @@
 ## EPIC E — Contenu & panel admin
 ### Sprint 4 — v0.4.0 · Modèle de contenu + admin v1
 **Objectif** : gérer depuis l'admin le système de puissance, les personnages, les variantes, les formes et les monnaies.
-- [ ] (P1) Migrations `content.*` (packs, versions, power_tiers, stat_defs, currency_defs, characters, variants, forms, artifacts, skills)
-- [ ] (P1) Admin : CRUD Power tiers + **mapping ★1–10** (aperçu « Rang 3 · Pic → ★3 »)
-- [ ] (P1) Admin : registre de stats et monnaies (rôles soft, premium…)
-- [ ] (P1) Admin : personnages → variantes → formes (★ de base, ★ max, stats utilisées, croissance)
-- [ ] (P1) Catégories (MC, principal, secondaire, PNJ, antagoniste, fodder collectif, bête)
-- [ ] (P1) Publication d'une version de pack (brouillon → publié, SemVer, compilation JSON)
-- [ ] (P1) Trancher Q5, Q8, Q9
-- [ ] (P2) Console dev : changer la seed, éditer l'état, forcer un événement
-- [ ] (P2) Recherche (pg_trgm) dans les entités et personnages
+- [x] (P1) Migrations `content.*` (packs, versions, power_tiers, stat_defs, currency_defs, characters, variants, forms, artifacts, skills)
+- [x] (P1) Admin : CRUD Power tiers + **mapping ★1–10** (aperçu « Rang 3 · Pic → ★3 »)
+- [x] (P1) Admin : registre de stats et monnaies (rôles soft, premium…)
+- [x] (P1) Admin : personnages → variantes → formes (★ de base, ★ max, stats utilisées, croissance)
+- [x] (P1) Catégories (MC, principal, secondaire, PNJ, antagoniste, fodder collectif, bête)
+- [x] (P1) Publication d'une version de pack (brouillon → publié, SemVer, compilation JSON)
+- [x] (P1) Trancher Q5, Q8, Q9
+- [ ] (P2) Console dev : changer la seed, éditer l'état, forcer un événement *(reportée au Sprint 5)*
+- [x] (P2) Recherche (pg_trgm) dans les entités et personnages
 - [ ] Revue + rétro S4
 
 ---
@@ -145,6 +145,8 @@
 - [ ] (P1) Admin bannières : créer, planifier, mise en avant, rerun, **calendrier** à partir du roster
 - [ ] (P2) Simulateur de bannière dans l'admin (distribution des tirages)
 - [ ] (P2) Bannière débutant (pity 40)
+- [ ] (P1) Le jeu télécharge la dernière version publiée du pack (`compiled` + traductions), repli sur le pack embarqué
+- [ ] (P2) Admin : rôles et feature flags ; console dev (reportées du Sprint 4)
 - [ ] Revue + rétro S5
 
 ---

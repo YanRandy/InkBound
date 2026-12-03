@@ -11,6 +11,8 @@ begin
 end $$;
 
 create schema if not exists extensions;
+-- Comme sur Supabase : les rôles de l’API peuvent appeler les fonctions des extensions.
+grant usage on schema extensions to anon, authenticated, service_role;
 create schema if not exists auth;
 grant usage on schema auth to anon, authenticated, service_role, supabase_auth_admin;
 

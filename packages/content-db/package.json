@@ -1,0 +1,23 @@
+{
+  "name": "@inkbound/content-db",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Passage entre un content pack et les tables content.* de Supabase (découpage, assemblage, versions), partagé par l'admin et les outils.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@inkbound/content-schema": "workspace:^"
+  },
+  "devDependencies": {
+    "@inkbound/pack-tools": "workspace:^",
+    "@types/node": "^22"
+  }
+}

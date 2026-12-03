@@ -7,6 +7,7 @@ import { Artifact } from './artifacts.js';
 import { GameEvent, RollTable } from './events.js';
 import { DEFAULT_THEME, PackTheme } from './theme.js';
 import { CareerScenario, SupportCard } from './career.js';
+import { Skill } from './skills.js';
 
 export const PackMeta = z.object({
   slug: ContentKey,
@@ -31,6 +32,7 @@ export const ContentPack = z
     flags: z.array(FlagDef).default([]),
     characters: z.array(Character).min(1),
     artifacts: z.array(Artifact).default([]),
+    skills: z.array(Skill).default([]),
     events: z.array(GameEvent).default([]),
     tables: z.array(RollTable).default([]),
     careerScenarios: z.array(CareerScenario).default([]),
@@ -61,6 +63,13 @@ export const ContentPack = z
         issue(`monnaie manquante pour le rôle « ${role} »`);
     }
 
+    // Compétences
+    const skillKeys = new Set<string>();
+    for (const sk of p.skills) {
+      if (skillKeys.has(sk.key)) issue(`compétence en double : ${sk.key}`);
+      skillKeys.add(sk.key);
+    }
+
     // Références des variantes
     const variantKeys = new Set<string>();
     for (const c of p.characters) {
@@ -69,8 +78,12 @@ export const ContentPack = z
         variantKeys.add(v.key);
         for (const s of v.statsUsed)
           if (!statKeys.has(s)) issue(`${v.key} : stat inconnue « ${s} »`);
-        for (const f of v.forms)
+        for (const f of v.forms) {
           if (!tierKeys.has(f.powerTier)) issue(`${v.key} : palier inconnu « ${f.powerTier} »`);
+          for (const sk of f.skills)
+            if (!skillKeys.has(sk))
+              issue(`${v.key} : forme ${f.index}, compétence inconnue « ${sk} »`);
+        }
       }
     }
 

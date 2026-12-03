@@ -3,6 +3,12 @@
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versions : [SemVer](https://semver.org/lang/fr/) — une version mineure par sprint.
 
 ## [Non publié]
+### Ajouté — Sprint 4 (branche `Sprint-4`)
+- **Contenu en base** : migration `content.*` (packs, versions brouillon → publiée → archivée, paliers, stats, monnaies, drapeaux, personnages, variantes et formes, artefacts, compétences, événements/tables/carrière/cartes, textes), versions publiées figées, `create_draft`, `publish_version` (permission `pack.publish`, SemVer croissante, audit), `search` (pg_trgm). 22 tests pgTAP.
+- **`packages/content-db`** : passage pack ↔ lignes sans perte (`splitPack`, `compileRows`), aperçu ★1–10, SemVer, SQL de seed. Le seed importe le pack de démo (0.1.0 publiée).
+- **Panel admin** `apps/admin` (`pnpm dev:admin`) : connexion admin/dev, mode démo sans serveur, packs et versions, Puissance (paliers et ★), Stats et monnaies, Personnages (variantes, stats utilisées, croissance, formes), Publier.
+- Schéma : compétences (`Skill`, `pack.skills`).
+- Décisions : Q5 (MC offert, variantes au gacha), Q8 (★9 Vénérables), Q9 (Essence immortelle, bannières limitées).
 ### Ajouté — Sprint 3 (branche `Sprint-3`)
 - **Supabase** : `supabase/config.toml`, 3 migrations (`core`, `player`, `ops`), `seed.sql` (4 comptes locaux + 2 parties de démo générées par le moteur), 34 tests pgTAP (`pnpm db:test`, ou `pnpm db:test:nodocker`).
 - **Comptes et rôles** : profils, rôles `admin` / `dev` / `beta_tester` / `user`, 14 permissions ; Custom Access Token Hook (claim `user_roles`), `core.authorize()`, RLS sur toutes les tables ; trigger d'inscription (profil + rôle `user`).

@@ -10,3 +10,4 @@ export * from './theme.js';
 export * from './appearance.js';
 export * from './career.js';
 export * from './career-ai.js';
+export * from './skills.js';
