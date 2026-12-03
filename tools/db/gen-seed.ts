@@ -8,7 +8,8 @@ import { loadPackDir } from '../../packages/pack-tools/src/index';
 import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { EngineCore } from '../../apps/game/src/engine/core';
-import { rowsToSql, splitPack } from '../../packages/content-db/src/index';
+import { bannerPool, rowsToSql, splitPack } from '../../packages/content-db/src/index';
+import { BANNER_PRESETS, BannerRules } from '../../packages/content-schema/src/index';
 
 const loaded = loadPackDir(resolve(import.meta.dirname, '../../content/demo-bamboo-village'));
 const pack = loaded.pack;
@@ -110,5 +111,55 @@ out.push(
     '00000000-0000-4000-b000-000000000001',
   ),
 );
+// Économie et gacha de démo : bundle de bienvenue, une limitée, la standard, la boutique du mois.
+const slug = pack.meta.slug;
+const cur = (role: string) => pack.currencies.find((c) => c.role === role)!.key;
+out.push(`
+-- ── Économie et gacha de démo ──
+insert into economy.starter_grants (pack_slug, currency_key, amount) values
+  ('${slug}', '${cur('premium')}', 1600), ('${slug}', '${cur('pull_ticket_limited')}', 10),
+  ('${slug}', '${cur('pull_ticket_standard')}', 10), ('${slug}', '${cur('soft')}', 5000);`);
+const banners = [
+  {
+    id: '00000000-0000-4000-c000-000000000001',
+    key: 'lanterns_2026',
+    title: { fr: 'Nuit des lanternes', en: 'Night of Lanterns' },
+    spec: {
+      type: 'char_limited' as const,
+      featuredHigh: 'mei.lantern_festival',
+      featuredMid: ['zhu.merchant', 'xiao_long.rival', 'mist_fox.spirit'],
+    },
+  },
+  {
+    id: '00000000-0000-4000-c000-000000000002',
+    key: 'standard',
+    title: { fr: 'Appel du village', en: 'Call of the Village' },
+    spec: { type: 'standard' as const, limitedOnly: ['mei.lantern_festival'] },
+  },
+];
+for (const b of banners) {
+  const { pool, catalog, problems } = bannerPool(pack, b.spec);
+  if (problems.length) throw new Error(`${b.key} : ${problems.join(', ')}`);
+  const rules = BannerRules.parse(BANNER_PRESETS[b.spec.type]);
+  out.push(`insert into gacha.banners (id, pack_slug, key, type, title, rules, pool, catalog, starts_at, ends_at) values
+  ('${b.id}', '${slug}', '${b.key}', '${b.spec.type}', ${q(JSON.stringify(b.title))}, ${q(JSON.stringify(rules))}, ${q(JSON.stringify(pool))}, ${q(JSON.stringify(catalog))},
+   now() - interval '1 day', ${b.spec.type === 'standard' ? 'null' : "now() + interval '21 days'"});`);
+}
+const std = bannerPool(pack, banners[1]!.spec).catalog;
+const shop: [string, string, number, string, number, number | null, unknown][] = [
+  ['currency', cur('pull_ticket_limited'), 1, cur('premium'), 160, null, null],
+  ['currency', cur('pull_ticket_standard'), 1, cur('premium'), 160, null, null],
+  ['currency', cur('pull_ticket_limited'), 1, cur('exchange'), 80, 5, null],
+  ['copy', 'master_hu.hermit', 1, cur('exchange'), 160, 1, std['master_hu.hermit']],
+  ['copy', 'zhu.merchant', 1, cur('exchange'), 40, 5, std['zhu.merchant']],
+  ['copy', 'giant_panda.grove', 1, cur('exchange'), 40, 5, std['giant_panda.grove']],
+];
+out.push(`insert into economy.shop_items (pack_slug, month, kind, item_key, amount, price_currency, price, per_user_limit, ord, catalog) values
+${shop
+  .map(
+    ([kind, key, amount, pc, price, lim, catalog], i) =>
+      `  ('${slug}', date_trunc('month', now())::date, '${kind}', '${key}', ${amount}, '${pc}', ${price}, ${lim ?? 'null'}, ${i}, ${catalog ? `${q(JSON.stringify(catalog))}::jsonb` : 'null'})`,
+  )
+  .join(',\n')};`);
 writeFileSync(resolve(import.meta.dirname, '../../supabase/seed.sql'), out.join('\n') + '\n');
 console.log('supabase/seed.sql écrit');

@@ -133,20 +133,20 @@
 ### Sprint 5 — v0.5.0 · Gacha + économie
 **Objectif** : des tirages serveur fiables, une pity transparente, des copies qui font monter les formes.
 - [x] (P1) Trancher Q3, Q4 → bonus de bienvenue 1 fois par compte (limitées seulement), persos 50/50, artefacts 75/25
-- [ ] (P1) Trancher Q16 (bonus de bienvenue unique ou par type)
-- [ ] (P1) Moteur `gacha` pur : taux de base, soft pity (dès 46, +7 %), hard pity 60, rang moyen à 10, bonus de bienvenue, 50/50 persos, 75/25 artefacts, garantie
-- [ ] (P1) Tickets **limité** et **standard** séparés (+ achat avec premium, sources distinctes)
-- [ ] (P1) Tests de propriété (fast-check) + simulation de 100 000 tirages (taux consolidé ≈ 2,5 %)
-- [ ] (P1) Migrations `gacha.*` + `economy.*` (balances, ledger, shops)
-- [ ] (P1) RPC `gacha.pull(banner, count, idempotency_key)` (transaction, verrous, ledger, collection)
-- [ ] (P1) Copies → **forme +1** ; au-delà du max → **Éclats d'échange**
-- [ ] (P1) Écran Gacha : bannières, taux affichés, compteur de pity, animation x1/x10, historique
-- [ ] (P1) Boutique d'échange (rotation mensuelle, pas de vente d'un personnage déjà au max)
-- [ ] (P1) Admin bannières : créer, planifier, mise en avant, rerun, **calendrier** à partir du roster
-- [ ] (P2) Simulateur de bannière dans l'admin (distribution des tirages)
-- [ ] (P2) Bannière débutant (pity 40)
-- [ ] (P1) Le jeu télécharge la dernière version publiée du pack (`compiled` + traductions), repli sur le pack embarqué
-- [ ] (P2) Admin : rôles et feature flags ; console dev (reportées du Sprint 4)
+- [x] (P1) Trancher Q16 (bonus de bienvenue unique ou par type) *(unique par compte, par défaut)*
+- [x] (P1) Moteur `gacha` pur : taux de base, soft pity (dès 46, +7 %), hard pity 60, rang moyen à 10, bonus de bienvenue, 50/50 persos, 75/25 artefacts, garantie
+- [x] (P1) Tickets **limité** et **standard** séparés (+ achat avec premium, sources distinctes)
+- [x] (P1) Tests de propriété (fast-check) + simulation de 100 000 tirages (taux consolidé ≈ 2,5 %)
+- [x] (P1) Migrations `gacha.*` + `economy.*` (balances, ledger, shops)
+- [x] (P1) RPC `gacha.pull(banner, count, idempotency_key)` (transaction, verrous, ledger, collection)
+- [x] (P1) Copies → **forme +1** ; au-delà du max → **Éclats d'échange**
+- [x] (P1) Écran Gacha : bannières, taux affichés, compteur de pity, animation x1/x10, historique
+- [x] (P1) Boutique d'échange (rotation mensuelle, pas de vente d'un personnage déjà au max)
+- [x] (P1) Admin bannières : créer, planifier, mise en avant, rerun, **calendrier** à partir du roster
+- [x] (P2) Simulateur de bannière dans l'admin (distribution des tirages)
+- [ ] (P2) Bannière débutant (pity 40) *(règles + admin faits ; limite 20 tirages / 1 fois par compte à faire)*
+- [x] (P1) Le jeu télécharge la dernière version publiée du pack (`compiled` + traductions), repli sur le pack embarqué
+- [ ] (P2) Admin : rôles et feature flags ; console dev *(reportées au Sprint 7)*
 - [ ] Revue + rétro S5
 
 ---

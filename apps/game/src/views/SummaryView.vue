@@ -74,7 +74,7 @@ import { currentTheme } from '../theme/presets';
 import { computed, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
-import demo from 'virtual:inkbound/pack/demo-bamboo-village';
+import { active as demo } from '../lib/active-pack';
 import { usePackText } from '../i18n';
 import { useLifeStore } from '../stores/life';
 

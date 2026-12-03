@@ -24,6 +24,7 @@
           <p class="muted">{{ p.book ? `Livre : ${p.book}` : 'Pack de démonstration' }}</p>
         </div>
         <div class="toolbar">
+          <RouterLink class="btn" :to="`/banners/${p.slug}`">Bannières</RouterLink>
           <RouterLink
             v-if="draftOf(p)"
             class="btn btn--gold"

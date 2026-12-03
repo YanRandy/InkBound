@@ -26,7 +26,9 @@ import '@fontsource/cinzel/600.css';
 import '@fontsource/cinzel/700.css';
 
 import './theme/variables.css';
-import demo from 'virtual:inkbound/pack/demo-bamboo-village';
+import { active as demo, bundled, setActivePack } from './lib/active-pack';
+import { resolvePack, supabasePackFetcher } from './lib/pack-source';
+import { supabase } from './lib/supabase';
 import { ThemePreset, ThemeStyle, type PackTheme } from '@inkbound/content-schema';
 import { applyTheme, resolveTheme } from './theme/presets';
 import { hideSplash, registerServiceWorker, syncSystemBars } from './lib/platform';
@@ -46,6 +48,15 @@ import { useAccountStore } from './stores/account';
 import { createSyncedRepo } from './lib/cloud-sync';
 import { idbRepo } from './lib/save-repo';
 import { ENGINE_VERSION } from '@inkbound/engine';
+
+// Pack : la dernière version publiée si le serveur répond vite (2,5 s), sinon le cache, sinon celui de l'app.
+const loaded = await resolvePack({
+  bundled,
+  ...(supabase ? { fetchRemote: supabasePackFetcher(supabase) } : {}),
+  cache: idbRepo,
+});
+setActivePack(loaded);
+if (loaded.source !== 'bundled') void useEngine().usePack(loaded.pack);
 
 // Thème du pack (style + palette, choisis selon le genre du livre).
 // Aperçu : `?style=academie&theme=romance` force un style et/ou une palette.

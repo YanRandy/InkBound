@@ -67,3 +67,24 @@ export type {
   TrainingPreview,
   Veteran,
 } from './modes/career.js';
+export {
+  PITY_OF,
+  SHARDS,
+  applyCopies,
+  expectedPullsPerHigh,
+  highChance,
+  newGachaAccount,
+  pull,
+  pullOnce,
+} from './modes/gacha.js';
+export type {
+  BannerPool,
+  CatalogItem,
+  Collection,
+  CopyOutcome,
+  GachaAccount,
+  PityGroup,
+  PityState,
+  PullResult,
+  Rank,
+} from './modes/gacha.js';

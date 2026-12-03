@@ -221,7 +221,7 @@ import { ChoiceButton, EventCard, LifeTimeline, StatBar, formatCompact } from '@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
-import demo from 'virtual:inkbound/pack/demo-bamboo-village';
+import { active as demo } from '../lib/active-pack';
 import ChibiPortrait from '../components/ChibiPortrait.vue';
 import BugReportButton from '../components/BugReportButton.vue';
 import StatTiles from '../components/StatTiles.vue';

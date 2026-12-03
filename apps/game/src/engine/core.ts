@@ -31,10 +31,16 @@ export interface PackInfo {
  * Classe pure (aucun accès au DOM, aux workers ou au stockage) : testable directement.
  */
 export class EngineCore {
-  private readonly cp: CompiledPack;
+  private cp: CompiledPack;
 
   constructor(pack: ContentPack) {
     this.cp = compilePack(pack);
+  }
+
+  /** Remplace le pack (version publiée téléchargée au démarrage). Les parties en cours restent valides tant que les clés existent. */
+  usePack(pack: ContentPack): PackInfo {
+    this.cp = compilePack(pack);
+    return this.info();
   }
 
   info(): PackInfo {

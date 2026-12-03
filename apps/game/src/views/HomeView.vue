@@ -46,6 +46,19 @@
           >
             {{ t('home.career') }}
           </ion-button>
+          <div class="home__row">
+            <ion-button
+              expand="block"
+              fill="outline"
+              class="home__gacha"
+              @click="router.push('/gacha')"
+            >
+              {{ t('home.gacha') }}
+            </ion-button>
+            <ion-button expand="block" fill="outline" @click="router.push('/shop')">{{
+              t('home.shop')
+            }}</ion-button>
+          </div>
         </div>
 
         <ion-segment
@@ -68,7 +81,7 @@ import { IonButton, IonContent, IonPage, IonSegment, IonSegmentButton } from '@i
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
-import demo from 'virtual:inkbound/pack/demo-bamboo-village';
+import { active as demo } from '../lib/active-pack';
 import ChibiPortrait from '../components/ChibiPortrait.vue';
 import StyleBackdrop from '../components/StyleBackdrop.vue';
 import sceneUrl from '../assets/art/scene-chronique.png';
@@ -236,6 +249,11 @@ function onLang(e: CustomEvent<{ value?: string | number }>): void {
   .home-page--rouleau .home__hero {
     margin-top: 34vh;
   }
+}
+.home__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
 }
 .home__account {
   position: absolute;

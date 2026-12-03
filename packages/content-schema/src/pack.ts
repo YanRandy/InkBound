@@ -143,7 +143,16 @@ export const ContentPack = z
         }
       }
     }
-  });
+  })
+  // Q5 (04/12/2026) : la variante de base du MC est offerte ; seules ses autres variantes vont au gacha.
+  .transform((p) => ({
+    ...p,
+    characters: p.characters.map((c) =>
+      c.category === 'mc'
+        ? { ...c, variants: c.variants.map((v, i) => (i === 0 ? { ...v, isGacha: false } : v)) }
+        : c,
+    ),
+  }));
 export type ContentPack = z.infer<typeof ContentPack>;
 
 /** Valide un objet brut (issu du YAML compilé) et renvoie le pack typé, ou lève une erreur lisible. */

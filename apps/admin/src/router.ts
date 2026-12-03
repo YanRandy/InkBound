@@ -5,6 +5,12 @@ const routes: RouteRecordRaw[] = [
   { path: '/login', name: 'login', component: () => import('./views/LoginView.vue') },
   { path: '/', name: 'packs', component: () => import('./views/PacksView.vue') },
   {
+    path: '/banners/:slug',
+    name: 'banners',
+    component: () => import('./views/BannersView.vue'),
+    props: true,
+  },
+  {
     path: '/v/:slug/:id',
     component: () => import('./views/VersionLayout.vue'),
     props: true,

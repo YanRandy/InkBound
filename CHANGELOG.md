@@ -3,6 +3,14 @@
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versions : [SemVer](https://semver.org/lang/fr/) — une version mineure par sprint.
 
 ## [Non publié]
+### Ajouté — Sprint 5 (branche `Sprint-5`)
+- **Moteur gacha pur** (`packages/engine/src/modes/gacha.ts`) : taux de base, soft pity dès 46, hard pity 60, rang moyen garanti à 10, bonus de bienvenue, 50/50 persos et 75/25 artefacts avec garantie, copies → forme +1 puis éclats. 100 000 tirages simulés + tests de propriété (fast-check).
+- **Économie et gacha serveur** : migration `economy.*` / `gacha.*` (soldes, journal append-only, dons de départ, collection, bannières, pity, tirages idempotents, boutique mensuelle) ; RPC `gacha.pull`, `gacha.my_state`, `economy.buy`, `economy.my_wallet`, `economy.admin_grant`. 30 tests pgTAP dont 3 600 vrais tirages.
+- **Écran Invocation** `/gacha` (bannières, taux, pity, sceau d'encre puis cartes retournées, historique, mode essai hors ligne) et **Boutique** `/shop`.
+- **Admin : Bannières** : calendrier, roster des hauts rangs, proposition de 4 cycles de 3 semaines, édition, **simulateur** (20 000 joueurs : moyenne, médiane, 90 %, pire cas, histogramme).
+- **Le jeu charge la dernière version publiée** du pack (2,5 s max), la garde en cache et retombe sur le cache puis sur le pack de l'app.
+- Schéma : la 1re variante du MC n'est jamais au gacha (Q5) ; préréglage débutant corrigé (soft pity 26 < pity 40).
+- Décisions : Q16 appliquée par défaut (bonus de bienvenue unique par compte), Q17 proposée (tickets standard / limité nommés pour RI).
 ### Ajouté — Sprint 4 (branche `Sprint-4`)
 - **Contenu en base** : migration `content.*` (packs, versions brouillon → publiée → archivée, paliers, stats, monnaies, drapeaux, personnages, variantes et formes, artefacts, compétences, événements/tables/carrière/cartes, textes), versions publiées figées, `create_draft`, `publish_version` (permission `pack.publish`, SemVer croissante, audit), `search` (pg_trgm). 22 tests pgTAP.
 - **`packages/content-db`** : passage pack ↔ lignes sans perte (`splitPack`, `compileRows`), aperçu ★1–10, SemVer, SQL de seed. Le seed importe le pack de démo (0.1.0 publiée).

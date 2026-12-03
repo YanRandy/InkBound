@@ -16,6 +16,7 @@
     "@fontsource/ibm-plex-mono": "^5.3.0",
     "@inkbound/content-db": "workspace:^",
     "@inkbound/content-schema": "workspace:^",
+    "@inkbound/engine": "workspace:^",
     "@supabase/supabase-js": "^2.120.0",
     "pinia": "^4",
     "vue": "^3.5",

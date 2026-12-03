@@ -23,6 +23,8 @@ characters:
       - key: mei.village
         name: demo.char.mei.village
         pullClass: high
+        # Q5 : la forme de base du MC est offerte, pas tirée au gacha.
+        isGacha: false
         baseStar: 1
         maxStar: 5
         statsUsed: [body, mind, spirit, luck]

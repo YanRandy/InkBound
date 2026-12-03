@@ -33,17 +33,18 @@
 | `docs/00-project-brief.md` | Brief versionné (actuellement **v0.4**) |
 | `docs/02-game-design.md` | Toutes les règles et formules |
 | `docs/03-database.md` | Schéma SQL brouillon |
-| `docs/06-ideas-and-questions.md` | **Questions ouvertes Q1–Q16**, à consulter avant chaque sprint |
+| `docs/06-ideas-and-questions.md` | **Questions ouvertes Q1–Q17**, à consulter avant chaque sprint |
 | `packages/content-schema/src/theme.ts` | Styles, palettes, genres, `THEME_RULES`, format de réponse de l'IA |
 | `docs/prompts/theme-selection.md` | Instructions données à l'IA pour classer un livre (générées depuis le code) |
 | `apps/game/src/theme/presets.ts` | Bases des 3 styles × 6 palettes, `applyTheme()` |
 | `apps/game/src/lib/platform.ts` | Pont web ↔ natif |
 | `../assets-libres/CREDITS.md` | Images libres téléchargées (hors dépôt), liens et licences |
 | `TODO.md` | Backlog et sprints |
+| `docs/MAP.md` | **Carte du code** : packages, exports, tables/RPC, routes, relations, pièges. À tenir à jour |
 
 ## État actuel (mettre à jour)
-- **Date** : 04/12/2026 · **Version** : v0.2.0 + branche `design-themes` (non taguée) · **317 tests + 56 tests pgTAP**, `pnpm check` vert.
-- **Sprint 0** ✅ (cadrage, monorepo). **Sprint 1** ✅ (branche `Sprint-1`, moteur jouable : DSL, effets, step, migrations, pack démo FR/EN, `pnpm sim`). **Sprint 2** ✅ (branche `Sprint-2`, app Ionic-Vue Vie libre, Web Worker, IndexedDB, PWA). **Sprint 3** ✅ (branche `Sprint-3`, Supabase : comptes, 4 rôles, RLS, sauvegardes cloud, flags, audit, bugs ; projet distant pas encore créé). **Sprint 4** ✅ (branche `Sprint-4`, contenu en base `content.*`, panel admin v1, publication de versions). Détails : `docs/sprints/S*.md`.
+- **Date** : 04/12/2026 · **Version** : v0.5.0 (branche `Sprint-5`, non committée tant que le PC manque de place) · **348 tests + 86 tests pgTAP**, `pnpm check` vert.
+- **Sprint 0** ✅ (cadrage, monorepo). **Sprint 1** ✅ (branche `Sprint-1`, moteur jouable : DSL, effets, step, migrations, pack démo FR/EN, `pnpm sim`). **Sprint 2** ✅ (branche `Sprint-2`, app Ionic-Vue Vie libre, Web Worker, IndexedDB, PWA). **Sprint 3** ✅ (branche `Sprint-3`, Supabase : comptes, 4 rôles, RLS, sauvegardes cloud, flags, audit, bugs ; projet distant pas encore créé). **Sprint 4** ✅ (branche `Sprint-4`, contenu en base `content.*`, panel admin v1, publication de versions). **Sprint 5** ✅ (branche `Sprint-5`, gacha + économie : moteur, `gacha.*` / `economy.*`, écrans Invocation et Boutique, bannières et simulateur dans l'admin, le jeu lit le pack publié). Détails : `docs/sprints/S*.md`.
 - **Branche `design-themes`** (partie de `Sprint-2`) :
   - 3 styles d'interface complets (chronique, académie, rouleau) × 6 palettes, choisis par l'IA selon les genres ; décors SVG/pixel-art (version téléphone et version large), personnage, rangs G → S, polices embarquées ;
   - **version web** : mise en page ordinateur, PWA corrigée (`workbox-window`) ;
@@ -55,12 +56,12 @@
 - **En attente côté Narovana** :
   - `pnpm install` (Node 24) ; Docker Desktop puis `pnpm db:start` pour tester les comptes (GUIDE §5 bis) ;
   - placer `ci.yml` (dossier `Claude outputs`) dans `.github/workflows/` ;
-  - pousser `Sprint-1`, `Sprint-2`, `design-themes`, `Sprint-3`, `Sprint-4` ;
+  - pousser `Sprint-1`, `Sprint-2`, `design-themes`, `Sprint-3`, `Sprint-4`, `Sprint-5` ;
   - taguer `v0.1.0`, `v0.2.0` ;
   - tester l'APK avec `pnpm mobile:sync && pnpm android`.
 - **Méthode de travail de Claude** : le disque monté est trop lent pour `pnpm install`. Claude construit et teste dans son espace cloud (Node 24 pour la CLI Capacitor), puis copie les sources et le `pnpm-lock.yaml` vers le PC via un dossier neuf, **vérifie chaque fichier par SHA-256 sur le PC**, puis commite (sans mention de l'IA, sans push).
 - **Questions** : Q1–Q4 et Q13 tranchées. **Reste** : Q12 (licence), Q15 (nom), Q16 (bonus de bienvenue unique ou par type).
-- **Prochaine étape** : **Sprint 5**, gacha + économie (moteur pur, `gacha.*` / `economy.*`, RPC de tirage, écran Gacha, boutique d'échange, bannières dans l'admin) + le jeu lit le pack publié.
+- **Prochaine étape** : **Sprint 6**, carrière v1 (deck 6 cartes et limit break, événements de fin de tour, rang du livre, Vétérans côté serveur). Restes P2 du Sprint 5 : limite de la bannière débutant, console dev, écran rôles/flags.
 
 ## Préférences de travail
 - Réponses et docs en **français**, termes techniques en anglais si besoin.

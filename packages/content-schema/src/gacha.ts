@@ -68,6 +68,8 @@ export const BANNER_PRESETS = {
   beginner: {
     type: 'beginner',
     hardPity: 40,
+    // Même rampe que les autres (14 tirages de soft pity avant le plafond).
+    softStart: 26,
     featuredRate: null,
     welcomeGuaranteeEligible: false,
     costCurrencyRole: 'pull_ticket_standard',

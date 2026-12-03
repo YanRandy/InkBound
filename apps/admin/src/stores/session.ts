@@ -4,6 +4,7 @@ import { computed, shallowRef } from 'vue';
 import { memoryRepo } from '../lib/memory-repo';
 import type { ContentRepo } from '../lib/repo';
 import { supabaseRepo } from '../lib/supabase-repo';
+import { memoryBanners, supabaseBanners, type BannerRepo } from '../lib/banners';
 
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const key = import.meta.env.VITE_SUPABASE_KEY as string | undefined;
@@ -29,6 +30,14 @@ export function rolesFromToken(token: string | undefined): Role[] {
 }
 
 let demoRepo: ContentRepo | null = null;
+let demoBanners: BannerRepo | null = null;
+async function demoBannerRepo(): Promise<BannerRepo> {
+  if (!demoBanners) {
+    const { default: d } = await import('virtual:inkbound/pack/demo-bamboo-village');
+    demoBanners = memoryBanners(d.pack);
+  }
+  return demoBanners;
+}
 /** Mode démo : le pack YAML chargé en mémoire (rien n'est enregistré). */
 async function demo(): Promise<ContentRepo> {
   if (!demoRepo) {
@@ -47,6 +56,7 @@ async function demo(): Promise<ContentRepo> {
 export const useSession = defineStore('session', () => {
   const session = shallowRef<Session | null>(null);
   const repo = shallowRef<ContentRepo | null>(null);
+  const banners = shallowRef<BannerRepo | null>(null);
   const error = shallowRef<string | null>(null);
   const roles = computed<Role[]>(() =>
     client ? rolesFromToken(session.value?.access_token) : ['admin'],
@@ -59,11 +69,15 @@ export const useSession = defineStore('session', () => {
   async function init(): Promise<void> {
     if (!client) {
       repo.value = await demo();
+      banners.value = await demoBannerRepo();
       return;
     }
     session.value = (await client.auth.getSession()).data.session;
     client.auth.onAuthStateChange((_e, s) => (session.value = s));
-    if (session.value && isStaff.value) repo.value = supabaseRepo(client);
+    if (session.value && isStaff.value) {
+      repo.value = supabaseRepo(client);
+      banners.value = supabaseBanners(client);
+    }
   }
 
   async function signIn(mail: string, password: string): Promise<boolean> {
@@ -84,6 +98,7 @@ export const useSession = defineStore('session', () => {
       return false;
     }
     repo.value = supabaseRepo(client);
+    banners.value = supabaseBanners(client);
     return true;
   }
 
@@ -91,10 +106,12 @@ export const useSession = defineStore('session', () => {
     if (client) await client.auth.signOut();
     session.value = null;
     repo.value = client ? null : await demo();
+    banners.value = client ? null : await demoBannerRepo();
   }
 
   return {
     session,
+    banners,
     repo,
     error,
     roles,

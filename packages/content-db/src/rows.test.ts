@@ -84,3 +84,31 @@ describe('pack ↔ lignes de tables', () => {
     expect(sql.match(/insert into content\.characters/g)).toHaveLength(1);
   });
 });
+
+describe('pool de bannière', () => {
+  it('limitée de personnages : mis en avant à part, MC de base exclu', async () => {
+    const { bannerPool, gachaCatalog } = await import('./gacha.js');
+    const cat = gachaCatalog(pack);
+    expect(cat['mei.village']).toBeUndefined();
+    expect(cat['mei.lantern_festival']).toEqual({
+      kind: 'variant',
+      rank: 'high',
+      maxSteps: 3,
+      star: 2,
+    });
+    const b = bannerPool(pack, {
+      type: 'char_limited',
+      featuredHigh: 'mei.lantern_festival',
+      featuredMid: ['zhu.merchant'],
+    });
+    expect(b.problems).toEqual([]);
+    expect(b.pool.high).not.toContain('mei.lantern_festival');
+    expect(b.pool.high).toContain('master_hu.hermit');
+    expect(b.pool.mid).not.toContain('zhu.merchant');
+    expect(Object.keys(b.catalog)).toContain('granny_su.tea_house');
+    expect(
+      bannerPool(pack, { type: 'char_limited', featuredHigh: 'zhu.merchant' }).problems[0],
+    ).toContain('pas un haut rang');
+    expect(bannerPool(pack, { type: 'char_limited' }).problems[0]).toContain('mis en avant');
+  });
+});

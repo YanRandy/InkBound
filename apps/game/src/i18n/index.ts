@@ -1,6 +1,6 @@
 import { computed } from 'vue';
 import { createI18n, useI18n } from 'vue-i18n';
-import demo from 'virtual:inkbound/pack/demo-bamboo-village';
+import { active as demo } from '../lib/active-pack';
 import { LOCALES, uiMessages, type Locale } from './ui';
 
 const saved = (globalThis.localStorage?.getItem('inkbound.locale') ?? '') as Locale;

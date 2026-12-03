@@ -40,6 +40,7 @@ function validPack() {
             key: 'mei.village',
             name: 'demo.char.mei',
             pullClass: 'high',
+            isGacha: false,
             baseStar: 1,
             maxStar: 4,
             statsUsed: ['body', 'mind', 'luck'],
@@ -76,7 +77,13 @@ describe('ContentPack', () => {
     const p = parsePack(validPack());
     expect(p.artifacts).toEqual([]);
     expect(p.events[0]?.weight).toBe(100);
-    expect(p.characters[0]?.variants[0]?.isGacha).toBe(true);
+    expect(p.characters[0]?.variants[0]?.isGacha).toBe(false);
+  });
+
+  it('Q5 : la variante de base du MC est toujours offerte, jamais au gacha', () => {
+    const raw = validPack();
+    raw.characters[0]!.variants[0]!.isGacha = true;
+    expect(parsePack(raw).characters[0]!.variants[0]!.isGacha).toBe(false);
   });
 
   it('exige exactement un MC', () => {

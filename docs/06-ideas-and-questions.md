@@ -15,7 +15,7 @@
 | Q7 | Cartes de deck : **artefacts seulement**, ou aussi des **personnages en mode soutien** (comme Uma) ? | Les deux | Sprint 6 |
 | ~~Q8~~ | ✅ Tranché (04/12, provisoire) : **★9 pour les Vénérables**, ★10 réservé aux cas « hors univers » | — | — |
 | ~~Q9~~ | ✅ Tranché (04/12) : monnaie premium de RI = **« Essence immortelle »**, utilisée d'abord pour les **bannières limitées** (test) | — | — |
-| Q17 | Monnaie de la **bannière standard** de RI ? | **Pierres primordiales** (元石), l'argent courant de tout Maître Gu, gagné en jouant | Sprint 8 (pack RI) |
+| Q17 | Monnaie de la **bannière standard** de RI ? (proposé le 04/12) | Un **ticket standard** comme pour la démo, nommé **« Jeton du clan »** (les ressources distribuées par le clan Gu Yue) ; ticket limité = **« Sceau du Destin »** ; les deux s'achètent avec l'Essence immortelle (160 = 1). Les **Pierres primordiales** restent la monnaie courante (boutique, progression), avec quelques Jetons du clan par mois en boutique | Sprint 8 (pack RI) |
 | Q10 | Langue du jeu : FR, EN ou les deux dès le départ ? | i18n FR + EN dès le Sprint 2 | Sprint 2 |
 | Q11 | Projet **perso / portfolio**, ou sortie publique ? (droits des livres) | Perso / portfolio | Release |
 | Q12 | **Licence** du dépôt public (MIT pour le code ? contenu non distribué) | MIT pour le code, rien du livre | Sprint 0 |
